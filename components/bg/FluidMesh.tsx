@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 
 // Background-only colors: foreground and glass-material tokens stay unchanged.
 const FIELDS = [
-  { x: 0.12, y: 0.18, rx: 0.88, ry: 0.78, color: "--background-blue", alpha: 0.32, period: 66, phase: 0 },
-  { x: 0.88, y: 0.48, rx: 0.86, ry: 0.94, color: "--background-teal", alpha: 0.3, period: 78, phase: 2.1 },
-  { x: 0.3, y: 0.96, rx: 0.95, ry: 0.76, color: "--background-blue", alpha: 0.2, period: 90, phase: 4.2 },
+  { x: 0.12, y: 0.18, rx: 0.88, ry: 0.78, color: "--background-blue", alpha: 0.2, period: 66, phase: 0 },
+  { x: 0.88, y: 0.48, rx: 0.86, ry: 0.94, color: "--background-teal", alpha: 0.18, period: 78, phase: 2.1 },
+  { x: 0.3, y: 0.96, rx: 0.95, ry: 0.76, color: "--background-blue", alpha: 0.12, period: 90, phase: 4.2 },
 ];
 
 export default function FluidMesh() {
@@ -18,11 +18,13 @@ export default function FluidMesh() {
     if (!canvas || !ctx) return;
 
     const rootStyle = getComputedStyle(document.documentElement);
-    const base = rootStyle.getPropertyValue("--background-pearl").trim() || "#fbfcfe";
+    const base = rootStyle.getPropertyValue("--background-pearl").trim() || "#f3f1ec";
+    // Dark backgrounds need a stronger wash to stay visible at all.
+    const boost = document.documentElement.dataset.theme === "dark" ? 2 : 1;
     const fields = FIELDS.map(field => {
       const hex = rootStyle.getPropertyValue(field.color).trim().slice(1);
       const rgb = [0, 2, 4].map(offset => parseInt(hex.slice(offset, offset + 2), 16));
-      return { ...field, rgb: rgb.join(",") };
+      return { ...field, alpha: field.alpha * boost, rgb: rgb.join(",") };
     });
 
     // A fixed, seeded tile breaks up quantization contours without sparkling.

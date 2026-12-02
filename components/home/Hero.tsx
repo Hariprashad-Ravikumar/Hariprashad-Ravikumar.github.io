@@ -44,8 +44,9 @@ export default function Hero() {
           transition={sectionRevealTransition}
           className="text-[var(--ink-900)]"
           style={{
+            fontFamily: "var(--font-serif), Georgia, serif",
             fontSize: "clamp(22px, 6.4vw, 64px)",
-            fontWeight: 700,
+            fontWeight: 600,
             letterSpacing: "-0.02em",
             lineHeight: 1.05,
             whiteSpace: "nowrap",

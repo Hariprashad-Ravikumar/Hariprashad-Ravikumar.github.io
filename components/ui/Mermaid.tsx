@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import mermaid from "mermaid";
 import { prefersReducedMotion } from "@/lib/motion";
 import { ICONS, type IconKey } from "@/components/ui/brand-icons";
@@ -117,13 +117,24 @@ function enhanceDiagram(container: HTMLDivElement) {
   }
 }
 
+function subscribeTheme(onChange: () => void) {
+  window.addEventListener("themechange", onChange);
+  return () => window.removeEventListener("themechange", onChange);
+}
+
 export default function Mermaid({ children }: { children: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Re-render the diagram with Mermaid's matching theme when the site theme flips.
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.dataset.theme === "dark",
+    () => false,
+  );
 
   useEffect(() => {
     mermaid.initialize({
       startOnLoad: false,
-      theme: "default",
+      theme: dark ? "dark" : "default",
       securityLevel: "loose",
       // mermaid 12 defaults to the ELK layout; keep dagre so the diagram's
       // compact layout and curved "basis" edges stay as designed.
@@ -184,7 +195,7 @@ export default function Mermaid({ children }: { children: string }) {
     return () => {
       cancelled = true;
     };
-  }, [children]);
+  }, [children, dark]);
 
   return (
     <div

@@ -37,7 +37,7 @@ export default function TalkList() {
           onClick={() => setActive(null)}
           className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
             active === null
-              ? "border-[var(--brand-900)] bg-[var(--brand-900)] text-white"
+              ? "border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-fg)]"
               : "border-[var(--glass-border)] text-[var(--ink-700)] hover:bg-[var(--surface-50)]"
           }`}
         >
@@ -50,7 +50,7 @@ export default function TalkList() {
             onClick={() => setActive(topic)}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               active === topic
-                ? "border border-[var(--brand-900)] bg-[var(--brand-900)] text-white"
+                ? "border border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-fg)]"
                 : "material-trim text-[var(--ink-700)] hover:brightness-110"
             }`}
           >

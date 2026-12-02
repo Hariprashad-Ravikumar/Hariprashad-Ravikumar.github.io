@@ -1,4 +1,4 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import FluidMeshBackground from "@/components/bg/FluidMeshBackground";
 import Nav from "@/components/layout/Nav";
@@ -10,6 +10,12 @@ import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
   display: "swap",
 });
@@ -30,6 +36,9 @@ export const metadata = {
     image: "/og/home.png",
   }),
 };
+
+// Runs before first paint so the page never flashes the wrong theme.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
 // §11: JSON-LD Person schema.
 const PERSON_JSON_LD = {
@@ -74,18 +83,31 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable} h-full`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
+        />
+      </head>
       <body className="flex min-h-full flex-col antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
         />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[var(--r-sm)] focus:bg-[var(--cta-bg)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--cta-fg)]"
+        >
+          Skip to content
+        </a>
         <FluidMeshBackground />
         <Nav />
         <PageTransition>
-          <main data-ai-content className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1} data-ai-content className="flex-1 focus:outline-none">{children}</main>
         </PageTransition>
         <Footer />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNHPM3N7SY" />

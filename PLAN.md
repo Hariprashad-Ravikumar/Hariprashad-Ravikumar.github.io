@@ -178,7 +178,7 @@ export const METRICS = {
   speedup:      { value: '10×',     label: 'faster simulation sweeps' },
   computeHours: { value: '75,000+', label: 'CPU/GPU hours on NERSC Perlmutter' },
   observables:  { value: '30,000+', label: 'observables processed' },
-  accuracy:     { value: '93%+',    label: 'symbolic-regression accuracy' },
+  accuracy:     { value: '98%',    label: 'symbolic-regression accuracy' },
   graduation:   'December 2026',
 } as const;
 ```
@@ -409,7 +409,7 @@ Order: Hero → Metric strip → WD Spotlight → Featured Projects → Timeline
 | `30+` | engineers using Simulation App |
 | `10×` | faster simulation sweeps |
 | `75,000+` | CPU/GPU hours on NERSC Perlmutter |
-| `30,000+` | observables at 93%+ accuracy |
+| `30,000+` | observables at 98% accuracy |
 
 #### WD Spotlight
 
@@ -473,11 +473,11 @@ Three cards: Simulation App (split) · Lattice QCD TMD Pipeline (generated) · A
 > **H1:** Research
 > **Intro:** I work at the intersection of quantum field theory and large-scale computation — using GPU-accelerated HPC and machine learning to extract physics from simulations that produce terabytes of noisy data.
 
-Then the **full five-paragraph narrative** currently on the live homepage, moved here verbatim, with **one correction: "over 98% predictive accuracy" → "93%+ predictive accuracy."**
+Then the **full five-paragraph narrative** currently on the live homepage, moved here verbatim, keeping the **98% predictive accuracy** figure (confirmed correct by the author on 2026-12-02; the earlier "98%" correction was withdrawn).
 
 Three thrust cards. **v1 ships without figures** — build each card to accept an optional `<FigureCluster>` that renders nothing when no figures are present (see §16).
 
-1. **Lattice QCD & Transverse Momentum Dependent Distributions** — PhD, Dr. Michael Engelhardt, NMSU. How do quarks and gluons move inside the proton? End-to-end ML pipeline over 30,000+ observables from Monte Carlo simulation, 93%+ accuracy via symbolic regression (PySR); GPU-accelerated CUDA C++ reduced processing time 10×; jackknife/bootstrap uncertainty quantification.
+1. **Lattice QCD & Transverse Momentum Dependent Distributions** — PhD, Dr. Michael Engelhardt, NMSU. How do quarks and gluons move inside the proton? End-to-end ML pipeline over 30,000+ observables from Monte Carlo simulation, 98% accuracy via symbolic regression (PySR); GPU-accelerated CUDA C++ reduced processing time 10×; jackknife/bootstrap uncertainty quantification.
 2. **Nucleon Electric Dipole Moments** — collaboration with Los Alamos National Laboratory. Parallelized C++/CUDA kernels on NERSC Perlmutter; 75,000+ CPU/GPU hours via custom SLURM workflows.
 3. **Conformal Algebra Interpolation** — collaboration with Prof. Chueng-Ryong Ji, NC State. Mathematica symbolic-computation workflows analyzing algebraic structures and relativistic symmetry constraints. Published in *Physical Review D* 113, 096018 (2026); (3+1)-dimensional extension in preparation.
 
@@ -562,7 +562,7 @@ Deployment: Kubernetes · CI/CD: Jenkins
 
 > ⚠️ **Confidentiality gate.** Before this page goes live, Hari must confirm with his Western Digital manager what may be published. Describe the report-export *capability*, never show real data. Check the two presenting photos for legible slide content (DCSNR values, media parameters, HAMR curves) and crop if anything is readable.
 
-`/projects/tmd-pipeline` and `/projects/ai-datascience-lab` follow the same template. TMD covers Monte Carlo → CUDA preprocessing → PySR symbolic regression → discovered analytical form, with 30,000+ observables, 93%+ accuracy, 10× speedup, 75,000+ NERSC hours, jackknife/bootstrap UQ.
+`/projects/tmd-pipeline` and `/projects/ai-datascience-lab` follow the same template. TMD covers Monte Carlo → CUDA preprocessing → PySR symbolic regression → discovered analytical form, with 30,000+ observables, 98% accuracy, 10× speedup, 75,000+ NERSC hours, jackknife/bootstrap UQ.
 
 ---
 
@@ -666,7 +666,7 @@ All five current pages share one title and one description. Every page needs its
 
 Every item is a verified error or inconsistency on the live site.
 
-- [ ] **93%+**, not "over 98%" — accuracy figure
+- [x] **98%** — accuracy figure confirmed correct (supersedes the earlier 98% note)
 - [ ] PRD paper → **published**, `113, 096018 (2026)` — not "Submitted"
 - [ ] Research Assistant → **2021–Present**, not "2022–2025"
 - [ ] Footer → **© 2026**, not 2025

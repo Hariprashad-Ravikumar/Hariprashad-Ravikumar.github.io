@@ -11,6 +11,14 @@ const FluidMesh = dynamic(() => import("./FluidMesh"), { ssr: false });
  */
 export default function FluidMeshBackground() {
   const [ready, setReady] = useState(false);
+  // Bumped on theme change so the canvas re-reads the CSS color tokens.
+  const [themeKey, setThemeKey] = useState(0);
+
+  useEffect(() => {
+    const onTheme = () => setThemeKey((k) => k + 1);
+    window.addEventListener("themechange", onTheme);
+    return () => window.removeEventListener("themechange", onTheme);
+  }, []);
 
   useEffect(() => {
     const idle =
@@ -28,7 +36,7 @@ export default function FluidMeshBackground() {
     <div aria-hidden data-ai-exclude className="pointer-events-none fixed inset-0 -z-10 bg-[var(--background-pearl)]">
       {ready && (
         <div className="absolute inset-0 motion-safe:animate-[fluid-mesh-fade-in_300ms_ease-out]">
-          <FluidMesh />
+          <FluidMesh key={themeKey} />
         </div>
       )}
     </div>

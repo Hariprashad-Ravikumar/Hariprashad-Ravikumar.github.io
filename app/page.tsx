@@ -2,6 +2,7 @@ import Container from "@/components/layout/Container";
 import Hero from "@/components/home/Hero";
 import MetricStrip from "@/components/home/MetricStrip";
 import WDSpotlight from "@/components/home/WDSpotlight";
+import PhysicsToML from "@/components/home/PhysicsToML";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import Timeline from "@/components/home/Timeline";
 import TechStack from "@/components/home/TechStack";
@@ -15,6 +16,7 @@ export default function Home() {
       <MetricStrip />
       <Timeline />
       <WDSpotlight />
+      <PhysicsToML />
       <FeaturedProjects />
       <PublicationHighlight />
       <TechStack />

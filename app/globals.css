@@ -2,14 +2,18 @@
 @import "katex/dist/katex.min.css";
 
 :root {
-  --background-pearl: #fbfcfe;
-  --background-blue: #dce8f8;
-  --background-teal: #d9eeea;
+  color-scheme: light;
 
-  --ink-900: #0a0e27;
-  --ink-700: #1e2547;
-  --ink-500: #4a5578;
-  --ink-400: #6b7396;
+  /* Warm off-white (Pantone 2026 "Cloud Dancer" family) instead of the old
+     cool pearl; the mesh wash colors are deliberately faint. */
+  --background-pearl: #f3f1ec;
+  --background-blue: #e4e6f3;
+  --background-teal: #dcebe5;
+
+  --ink-900: #12142b;
+  --ink-700: #2b3050;
+  --ink-500: #4a5262;
+  --ink-400: #626878;
 
   --brand-900: #00004c;
   --brand-700: #111a6b;
@@ -22,25 +26,38 @@
      AA (needs 4.5:1 for small text); this hits 5.1:1. Use for any accent
      text on a light background (eyebrows, links); keep accent-500 for
      decorative/UI use (node dots, spotlight glow, dark-background text). */
-  --accent-700: #007a6e;
+  --accent-700: #00756a;
 
   --aurora-1: #a8e6e2;
   --aurora-2: #7dd3c9;
   --aurora-3: #5cb8ae;
 
-  --surface-50: #fbfcfe;
-  --surface-0: #ffffff;
-  --line: #e3e7f2;
+  --surface-50: #f3f1ec;
+  --surface-0: #fcfbf8;
+  --line: #e0dcd2;
 
-  --shadow-sm: 0 1px 2px rgba(10, 14, 39, 0.06), 0 2px 8px rgba(10, 14, 39, 0.04);
-  --shadow-md: 0 4px 12px rgba(10, 14, 39, 0.08), 0 12px 32px rgba(10, 14, 39, 0.06);
-  --shadow-lg: 0 12px 24px rgba(10, 14, 39, 0.12), 0 24px 64px rgba(10, 14, 39, 0.1);
+  /* Call-to-action fill (primary buttons, active chips). Navy in light mode,
+     light periwinkle in dark — so it never relies on --brand-900 being dark. */
+  --cta-bg: #00004c;
+  --cta-fg: #ffffff;
+  /* Always-dark navy panel (project covers) regardless of theme. */
+  --navy-solid: #00004c;
+  /* Terminal chip stays a dark panel in both themes. */
+  --terminal-bg: #0a0e27;
+  --chrome-rgb: 255 255 255;
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --sheen: rgba(255, 255, 255, 0.55);
+
+  --shadow-sm: 0 1px 2px rgba(30, 25, 15, 0.06), 0 2px 8px rgba(30, 25, 15, 0.04);
+  --shadow-md: 0 4px 12px rgba(30, 25, 15, 0.08), 0 12px 32px rgba(30, 25, 15, 0.06);
+  --shadow-lg: 0 12px 24px rgba(30, 25, 15, 0.12), 0 24px 64px rgba(30, 25, 15, 0.1);
 
   --r-sm: 8px;
   --r-md: 14px;
   --r-lg: 20px;
 
   --font-sans: var(--font-inter);
+  --font-serif: var(--font-source-serif);
   --font-mono: var(--font-jetbrains-mono);
 
   /* Glass material system — three tiers by surface weight (§Phase 8).
@@ -54,27 +71,29 @@
   /* A full-viewport takeover (mobile nav menu) needs to read as a much
      thicker material than the thin sticky header strip — --glass-chrome-bg
      is deliberately near-invisible so scrolled content shows through it. */
-  --glass-menu-bg: rgba(255, 255, 255, 0.92);
+  --glass-menu-bg: color-mix(in srgb, var(--surface-0) 94%, transparent);
 
-  --glass-surface-bg: rgba(255, 255, 255, 0.05);
-  --glass-surface-border: rgba(255, 255, 255, 0.5);
-  --glass-surface-blur: 26px;
+  /* Content cards are solid surfaces (frosted glass behind text fails
+     contrast checks); only the nav keeps real glass. */
+  --glass-surface-bg: var(--surface-0);
+  --glass-surface-border: var(--line);
+  --glass-surface-blur: 0px;
   --glass-surface-shadow: var(--shadow-md);
 
-  --glass-trim-bg: rgba(255, 255, 255, 0.06);
-  --glass-trim-bg-hover: rgba(255, 255, 255, 0.14);
-  --glass-trim-border: rgba(255, 255, 255, 0.45);
-  --glass-trim-blur: 16px;
+  --glass-trim-bg: var(--surface-0);
+  --glass-trim-bg-hover: var(--surface-50);
+  --glass-trim-border: var(--line);
+  --glass-trim-blur: 0px;
   --glass-trim-shadow: var(--shadow-sm);
 
   /* Liquid-glass button material — a separate, more reactive tier from
      --glass-trim-* (also used by .nav-pill) so buttons can deepen their
      blur/tint on hover without changing the nav. */
-  --glass-btn-bg: rgba(255, 255, 255, 0.14);
-  --glass-btn-bg-hover: rgba(255, 255, 255, 0.32);
-  --glass-btn-border: rgba(255, 255, 255, 0.6);
-  --glass-btn-blur: 18px;
-  --glass-btn-blur-hover: 28px;
+  --glass-btn-bg: var(--surface-0);
+  --glass-btn-bg-hover: var(--surface-50);
+  --glass-btn-border: var(--line);
+  --glass-btn-blur: 0px;
+  --glass-btn-blur-hover: 0px;
 
   /* Deprecated aliases — kept equal to a tier so existing arbitrary-value
      classes (bg-[var(--glass-bg)]) keep working during incremental
@@ -86,6 +105,47 @@
   --glass-blur-md: var(--glass-surface-blur);
   --glass-blur-lg: var(--glass-chrome-blur);
   --glass-shadow: var(--glass-surface-shadow);
+}
+
+/* Dark theme — set via data-theme on <html> by the inline script in
+   app/layout.tsx (stored choice, else the OS preference). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background-pearl: #14171c;
+  --background-blue: #1b2140;
+  --background-teal: #14302e;
+
+  --ink-900: #ece9e2;
+  --ink-700: #d3d0c9;
+  --ink-500: #a4aab6;
+  --ink-400: #8b93a1;
+
+  --brand-900: #c3ccff;
+  --brand-700: #a5b1ff;
+  --brand-500: #8fa4ff;
+  --brand-300: #6f84f0;
+
+  --accent-500: #3cc9ba;
+  --accent-400: #5fd9cc;
+  --accent-700: #4fd1c3;
+
+  --surface-50: #14171c;
+  --surface-0: #1b1f27;
+  --line: #2c323d;
+
+  --cta-bg: #c3ccff;
+  --cta-fg: #0a0e27;
+  --navy-solid: #1a2160;
+  --chrome-rgb: 20 23 28;
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --sheen: rgba(255, 255, 255, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5), 0 24px 64px rgba(0, 0, 0, 0.4);
+
+  --glass-chrome-border: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
@@ -103,6 +163,7 @@
   --color-surface-0: var(--surface-0);
   --color-line: var(--line);
   --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 }
 
@@ -123,20 +184,23 @@ body {
 
 /* Type scale (§4) */
 .text-display {
+  font-family: var(--font-serif), Georgia, serif;
   font-size: clamp(40px, 6vw, 68px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
 .text-h1 {
+  font-family: var(--font-serif), Georgia, serif;
   font-size: clamp(32px, 4.2vw, 48px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 .text-h2 {
+  font-family: var(--font-serif), Georgia, serif;
   font-size: clamp(24px, 3.2vw, 34px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
 }
 .text-h3 {
@@ -301,7 +365,7 @@ p {
 .material-chrome {
   background: var(--glass-chrome-bg);
   border: 1px solid var(--glass-chrome-border);
-  border-top: 1px solid rgba(255, 255, 255, 0.75);
+  border-top: 1px solid var(--glass-edge);
   backdrop-filter: blur(var(--glass-chrome-blur)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--glass-chrome-blur)) saturate(180%);
 }
@@ -330,7 +394,7 @@ p {
 .material-glass {
   background: var(--glass-btn-bg);
   border: 1px solid var(--glass-btn-border);
-  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-top: 1px solid var(--glass-edge);
   backdrop-filter: blur(var(--glass-btn-blur)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--glass-btn-blur)) saturate(180%);
   transition:
@@ -362,7 +426,7 @@ p {
   background: linear-gradient(
     115deg,
     transparent 40%,
-    rgba(255, 255, 255, 0.55) 50%,
+    var(--sheen) 50%,
     transparent 60%
   );
   transform: translateX(-120%);

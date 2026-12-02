@@ -8,6 +8,7 @@ import Container from "./Container";
 import Picture from "@/components/ui/Picture";
 import { springDefault, springPress } from "@/lib/springs";
 import { useSpotlight } from "@/lib/useSpotlight";
+import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
   { href: "/projects/wd-internship-2026", label: "Work Experience" },
@@ -71,8 +72,8 @@ export default function Nav() {
         style={{
           backdropFilter: backdropBlur,
           WebkitBackdropFilter: backdropBlur,
-          backgroundColor: useTransform(backgroundOpacity, (o) => `rgba(255,255,255,${o})`),
-          borderBottom: useTransform(borderOpacity, (o) => `1px solid rgba(255,255,255,${o})`),
+          backgroundColor: useTransform(backgroundOpacity, (o) => `rgb(var(--chrome-rgb) / ${o})`),
+          borderBottom: useTransform(borderOpacity, (o) => `1px solid rgb(var(--chrome-rgb) / ${o})`),
           boxShadow: useTransform(shadowOpacity, (o) =>
             o > 0.05 ? "var(--glass-chrome-shadow)" : "none",
           ),
@@ -107,14 +108,19 @@ export default function Nav() {
                   <NavPill href={link.href} label={link.label} active={pathname === link.href} />
                 </li>
               ))}
+              <li>
+                <ThemeToggle />
+              </li>
             </ul>
 
+            <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
             <button
               type="button"
               aria-label="Toggle menu"
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)]"
             >
               <span className="sr-only">Menu</span>
               <div className="flex flex-col gap-1.5">
@@ -129,6 +135,7 @@ export default function Nav() {
                 />
               </div>
             </button>
+            </div>
           </nav>
         </Container>
       </motion.header>

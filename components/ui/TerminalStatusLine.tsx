@@ -30,7 +30,7 @@ export default function TerminalStatusLine({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <span className="inline-flex max-w-full items-center gap-2 rounded-[var(--r-sm)] border border-[var(--glass-border)] bg-[var(--ink-900)] px-3 py-1.5 font-mono text-xs text-[var(--accent-400)]">
+    <span className="inline-flex max-w-full items-center gap-2 rounded-[var(--r-sm)] border border-[var(--glass-border)] bg-[var(--terminal-bg)] px-3 py-1.5 font-mono text-xs text-[var(--accent-400)]">
       <span aria-hidden="true" className="text-[var(--accent-500)]">
         ●
       </span>
