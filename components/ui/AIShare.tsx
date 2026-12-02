@@ -5,6 +5,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { aiProviderUrl, extractAIContext } from "@/lib/ai-context";
 import { SITE_URL } from "@/lib/seo";
+import { ICONS } from "@/components/ui/brand-icons";
 
 const actionClass = "material-trim inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-[var(--ink-700)] transition-colors hover:bg-[var(--glass-trim-bg-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-500)] disabled:opacity-60";
 
@@ -46,7 +47,11 @@ export default function AIShare() {
         <span className="w-full text-sm text-[var(--ink-500)] sm:w-auto">Explore my work with</span>
         <div className="flex flex-wrap items-center gap-2">
           <a className={actionClass} aria-label="ChatGPT (opens in a new tab)" href={aiProviderUrl("chatgpt", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "chatgpt")}>
-            <Image src="/images/brands/openai-blossom.svg" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+            <svg aria-hidden="true" viewBox={ICONS.openai.viewBox} fill="currentColor" className="h-5 w-5">
+              {ICONS.openai.paths.map((p, i) => (
+                <path key={i} d={p.d} />
+              ))}
+            </svg>
             ChatGPT
           </a>
           <a className={actionClass} aria-label="Claude (opens in a new tab)" href={aiProviderUrl("claude", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "claude")}>

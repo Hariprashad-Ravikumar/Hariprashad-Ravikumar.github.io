@@ -117,6 +117,17 @@ function enhanceDiagram(container: HTMLDivElement) {
   }
 }
 
+/** Light classDef colours -> dark equivalents (classDef can't take var(): the parser rejects it). */
+const DARK_SWAPS: Array<[string, string]> = [
+  ["fill:#dbeafe,stroke:#2563eb,color:#1a1d24", "fill:#23275a,stroke:#818cf8,color:#ece9e2"],
+  ["fill:#dcfce7,stroke:#16a34a,color:#1a1d24", "fill:#153524,stroke:#4ade80,color:#ece9e2"],
+  ["fill:#fef3c7,stroke:#d97706,color:#1a1d24", "fill:#3a2f12,stroke:#fbbf24,color:#ece9e2"],
+  ["fill:#f3e8ff,stroke:#9333ea,color:#1a1d24", "fill:#2e2147,stroke:#c084fc,color:#ece9e2"],
+  ["fill:#fee2e2,stroke:#dc2626,color:#1a1d24", "fill:#3d1d20,stroke:#f87171,color:#ece9e2"],
+];
+const themed = (src: string, dark: boolean) =>
+  dark ? DARK_SWAPS.reduce((acc, [a, b]) => acc.replaceAll(a, b), src) : src;
+
 function subscribeTheme(onChange: () => void) {
   window.addEventListener("themechange", onChange);
   return () => window.removeEventListener("themechange", onChange);
@@ -144,7 +155,16 @@ export default function Mermaid({ children }: { children: string }) {
       // so shrinking the column doesn't scale it down further into
       // illegibility (the rendered SVG is width:100% + viewBox, so the
       // whole diagram scales with its container).
-      themeVariables: { fontSize: "13px" },
+      themeVariables: dark
+        ? {
+            fontSize: "13px",
+            textColor: "#ece9e2",
+            lineColor: "#a4aab6",
+            edgeLabelBackground: "#1b1f27",
+            clusterBkg: "#1b1f27",
+            clusterBorder: "#2c323d",
+          }
+        : { fontSize: "13px" },
       flowchart: {
         nodeSpacing: 20,
         rankSpacing: 28,
@@ -175,7 +195,7 @@ export default function Mermaid({ children }: { children: string }) {
     // attribute, so without removing it a second effect invocation
     // no-ops forever, leaving the raw source text visible with no error.
     container.removeAttribute("data-processed");
-    container.textContent = children;
+    container.textContent = themed(children, dark);
 
     // Strict Mode's double-invoke fires two overlapping mermaid.run() calls
     // on the same container; the run whose effect gets cleaned up first

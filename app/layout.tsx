@@ -38,7 +38,7 @@ export const metadata = {
 };
 
 // Runs before first paint so the page never flashes the wrong theme.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",t==="dark"?"#14171c":"#f3f1ec")}catch(e){}})();`;
 
 // §11: JSON-LD Person schema.
 const PERSON_JSON_LD = {
@@ -87,6 +87,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta id="theme-color-meta" name="theme-color" content="#f3f1ec" />
         <script
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}

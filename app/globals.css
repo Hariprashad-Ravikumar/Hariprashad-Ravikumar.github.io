@@ -44,6 +44,26 @@
   --navy-solid: #00004c;
   /* Terminal chip stays a dark panel in both themes. */
   --terminal-bg: #0a0e27;
+
+  /* Brand-icon colors that need a different value per theme. Everything else
+     keeps its fixed brand hex. */
+  --icon-github: #181717;
+  --icon-linkedin: #0a66c2;
+  --icon-arxiv: #b31b1b;
+  --icon-inspire-bg: #001529;
+  --icon-inspire-fg: #ffffff;
+
+  /* Mermaid node palettes (WD architecture diagram classDefs). */
+  --mm-frontend: #eef2ff;
+  --mm-frontend-stroke: #6366f1;
+  --mm-backend: #f0fdf4;
+  --mm-backend-stroke: #22c55e;
+  --mm-storage: #fffbeb;
+  --mm-storage-stroke: #f59e0b;
+  --mm-external: #f8fafc;
+  --mm-external-stroke: #94a3b8;
+  --mm-devops: #fef2f2;
+  --mm-devops-stroke: #ef4444;
   --chrome-rgb: 255 255 255;
   --glass-edge: rgba(255, 255, 255, 0.75);
   --sheen: rgba(255, 255, 255, 0.55);
@@ -148,6 +168,49 @@
   --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5), 0 24px 64px rgba(0, 0, 0, 0.4);
 
   --glass-chrome-border: rgba(255, 255, 255, 0.1);
+
+  --icon-github: #f0f6fc;
+  --icon-linkedin: #5aa9f0;
+  --icon-arxiv: #ef6a6a;
+  --icon-inspire-bg: #e6edf3;
+  --icon-inspire-fg: #001529;
+
+  --mm-frontend: #23275a;
+  --mm-frontend-stroke: #818cf8;
+  --mm-backend: #153524;
+  --mm-backend-stroke: #4ade80;
+  --mm-storage: #3a2f12;
+  --mm-storage-stroke: #fbbf24;
+  --mm-external: #232830;
+  --mm-external-stroke: #94a3b8;
+  --mm-devops: #3d1d20;
+  --mm-devops-stroke: #f87171;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-500) 35%, transparent);
+}
+
+/* Figures with an opaque white background (matplotlib plots, APS logo):
+   in dark mode they sit on a deliberate light "paper" card instead of
+   glaring as a bare white rectangle. */
+:root[data-theme="dark"] .paper {
+  background: #f7f6f2;
+  padding: 10px;
+  border-radius: var(--r-md);
+}
+:root[data-theme="dark"] .paper-chip {
+  background: #f7f6f2;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+/* Cover art with a white background: frame it on navy in dark mode. */
+:root[data-theme="dark"] .cover-framed {
+  background: var(--navy-solid);
+  padding: 10px;
+}
+:root[data-theme="dark"] .cover-framed img {
+  border-radius: 6px;
 }
 
 @theme inline {
@@ -524,7 +587,7 @@ p {
     box-shadow: 0 0 14px var(--stage-color, #5b8cff);
   }
   100% {
-    opacity: 0.9;
+    opacity: 1;
     box-shadow: 0 0 6px var(--stage-color, #5b8cff);
   }
 }
@@ -641,3 +704,4 @@ p {
     border-width: 1.5px;
   }
 }
+

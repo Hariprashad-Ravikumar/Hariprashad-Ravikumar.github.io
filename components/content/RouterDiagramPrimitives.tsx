@@ -55,7 +55,6 @@ export function PipelineNode({
         background: NODE_BG,
         boxShadow: "var(--shadow-sm)",
         animation: reduced ? undefined : `router-node-cascade 700ms ease-out ${delayMs}ms both`,
-        opacity: reduced ? 0.95 : undefined,
         ...(reduced ? { boxShadow: `var(--shadow-sm), 0 0 6px ${color}` } : {}),
         ["--stage-color" as string]: color,
       }}
@@ -65,7 +64,7 @@ export function PipelineNode({
         {label}
       </span>
       {sub && (
-        <span className="font-mono text-[0.66rem]" style={{ color: SUB_COLOR }}>
+        <span className="font-mono text-[0.72rem]" style={{ color: SUB_COLOR }}>
           {sub}
         </span>
       )}
@@ -132,18 +131,19 @@ export function TierBox({
       style={{
         borderColor: isWon ? color : TIER_IDLE_BORDER,
         background: TIER_IDLE_BG,
-        opacity: isWon ? 1 : 0.55,
         boxShadow: isWon ? `var(--shadow-sm), 0 0 20px ${color}` : "var(--shadow-sm)",
         transition: "opacity 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease",
       }}
     >
       <div className="flex h-5 items-center justify-center">
-        <Icon path={iconPath} viewBox={iconViewBox} size={17} color={color} />
+        <span style={{ opacity: isWon ? 1 : 0.6, transition: "opacity 0.4s ease" }}>
+          <Icon path={iconPath} viewBox={iconViewBox} size={17} color={color} />
+        </span>
       </div>
       <span className="text-[0.72rem] font-bold tracking-wide uppercase" style={{ color: LABEL_COLOR }}>
         {label}
       </span>
-      <span className="font-mono text-[0.6rem]" style={{ color: SUB_COLOR }}>
+      <span className="font-mono text-[0.68rem]" style={{ color: SUB_COLOR }}>
         {sub}
       </span>
     </div>

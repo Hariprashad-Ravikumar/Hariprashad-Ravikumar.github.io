@@ -28,7 +28,7 @@ export default function JournalCredibility({ className = "" }: { className?: str
         height={264}
         widths={[640, 960]}
         sizes="72px"
-        className="h-6 w-auto shrink-0 pr-2"
+        className="paper-chip h-6 w-auto shrink-0"
       />
     </a>
   );

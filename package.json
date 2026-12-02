@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "optimize:images": "node scripts/optimize-images.mjs",
-    "og:screenshots": "node scripts/generate-og-screenshots.mjs"
+    "og:screenshots": "node scripts/generate-og-screenshots.mjs",
+    "audit:themes": "node scripts/audit-themes.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

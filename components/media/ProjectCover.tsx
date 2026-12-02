@@ -10,7 +10,7 @@ import {
 } from "@/lib/motion";
 
 export type CoverMode =
-  | { mode: "generated"; src: string; alt: string }
+  | { mode: "generated"; src: string; alt: string; framed?: boolean }
   | {
       mode: "split";
       photo: string;
@@ -34,7 +34,7 @@ export default function ProjectCover(props: CoverMode) {
   if (props.mode === "generated") {
     return (
       <motion.div
-        className="aspect-video w-full overflow-hidden rounded-t-[var(--r-md)]"
+        className={`aspect-video w-full overflow-hidden rounded-t-[var(--r-md)] ${props.framed ? "cover-framed" : ""}`}
         initial="hidden"
         whileInView="visible"
         viewport={sectionRevealViewport}

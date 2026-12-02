@@ -77,6 +77,7 @@ export const PROJECTS: Project[] = [
       mode: "generated",
       src: "/images/bundle/projects/transformer-pretraining-cover",
       alt: "Induction-head prefix-matching score heatmap by layer and head",
+      framed: true,
     },
     hasCaseStudy: true,
   },
