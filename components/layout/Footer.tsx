@@ -1,4 +1,5 @@
 import Container from "./Container";
+import CopyrightYear from "./CopyrightYear";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import {
   ArxivIcon,
@@ -37,7 +38,7 @@ export default function Footer() {
     <footer className="border-t border-[var(--glass-border)] py-8">
       <Container>
         <div className="flex flex-col gap-4 text-sm text-[var(--ink-500)]">
-          <p>© 2026 Hariprashad Ravikumar</p>
+          <p>© <CopyrightYear /> Hariprashad Ravikumar</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
             {LINKS.map((link) =>
               link.href ? (
