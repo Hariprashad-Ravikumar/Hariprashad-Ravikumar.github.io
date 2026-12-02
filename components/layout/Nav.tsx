@@ -40,7 +40,7 @@ function NavPill({ href, label, active }: { href: string; label: string; active:
       aria-current={active ? "page" : undefined}
       whileTap={{ scale: 0.96 }}
       transition={springPress}
-      className={`nav-pill material-trim spotlight text-vibrant inline-block rounded-[var(--r-sm)] px-3 py-2 text-sm transition-colors ${
+      className={`nav-pill material-trim spotlight text-vibrant inline-flex min-h-11 items-center rounded-[var(--r-sm)] px-3 text-sm transition-colors ${
         active ? "text-[var(--brand-900)]" : "text-[var(--ink-500)]"
       }`}
     >
@@ -122,7 +122,6 @@ export default function Nav() {
               onClick={() => setOpen((v) => !v)}
               className="flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)]"
             >
-              <span className="sr-only">Menu</span>
               <div className="flex flex-col gap-1.5">
                 <span
                   className={`h-0.5 w-6 bg-[var(--ink-900)] transition-transform duration-200 ${open ? "translate-y-2 rotate-45" : ""}`}

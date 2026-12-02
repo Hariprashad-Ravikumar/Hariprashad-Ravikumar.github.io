@@ -38,7 +38,7 @@ export default function ThemeToggle() {
       // Before hydration we don't know the theme; keep the label neutral.
       aria-label={theme === null ? "Toggle color theme" : isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={theme === null ? undefined : isDark}
-      className="material-trim flex h-9 w-9 items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-700)] transition-colors hover:border-[var(--accent-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+      className="material-trim flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-700)] transition-colors hover:border-[var(--accent-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {isDark ? (

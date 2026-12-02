@@ -12,11 +12,11 @@ Extracting an analytical form from 30,000+ noisy lattice observables, at a proce
 
 ## Approach
 
-An end-to-end ML pipeline: Monte Carlo lattice data → GPU-accelerated CUDA C++ preprocessing → symbolic regression (PySR) to recover a closed-form analytical expression, with jackknife/bootstrap resampling for uncertainty quantification at every stage.
+An end-to-end ML pipeline. Monte Carlo lattice data goes through GPU-accelerated CUDA C++ preprocessing, then symbolic regression (PySR) recovers a closed-form analytical expression. Jackknife/bootstrap resampling quantifies uncertainty at every stage.
 
 ## Architecture
 
-Monte Carlo simulation → CUDA C++ preprocessing (10× faster than the CPU pipeline it replaced) → PySR symbolic regression → discovered analytical form, cross-checked against jackknife/bootstrap error bands.
+Monte Carlo simulation, then CUDA C++ preprocessing (10× faster than the CPU pipeline it replaced), then PySR symbolic regression, which produces the analytical form. Jackknife/bootstrap error bands cross-check the result.
 
 ## Results
 

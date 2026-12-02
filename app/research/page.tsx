@@ -138,8 +138,8 @@ export default function ResearchPage() {
         </div>
 
         <p className="mt-7">
-          <Link href="/talks/" className="text-sm font-medium text-[var(--brand-500)] hover:underline">
-            See all talks →
+          <Link href="/talks/" className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--brand-500)] underline-offset-4 hover:underline">
+            See all talks
           </Link>
         </p>
       </div>

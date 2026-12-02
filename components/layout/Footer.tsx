@@ -47,7 +47,7 @@ export default function Footer() {
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline"
                 >
                   {link.Icon && <link.Icon className="h-3.5 w-auto" />}
                   {link.label}
@@ -65,7 +65,7 @@ export default function Footer() {
             Built with Next.js.{" "}
             <a
               href="https://github.com/Hariprashad-Ravikumar/Hariprashad-Ravikumar.github.io"
-              className="hover:text-[var(--brand-900)] hover:underline"
+              className="inline-flex min-h-11 items-center hover:text-[var(--brand-900)] hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >

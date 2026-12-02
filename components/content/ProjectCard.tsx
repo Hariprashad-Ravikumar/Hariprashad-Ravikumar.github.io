@@ -8,6 +8,7 @@ import ProjectCover from "@/components/media/ProjectCover";
 import type { Project } from "@/content/projects";
 import { GitHubIcon, GoogleCloudIcon, LinkedInIcon, type IconKey } from "@/components/ui/brand-icons";
 import { springPress } from "@/lib/springs";
+import ExternalIcon from "@/components/ui/ExternalIcon";
 
 const MotionLink = motion.create(Link);
 
@@ -42,17 +43,18 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
         {project.links.length > 0 && (
-          <div className="relative z-10 flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm font-medium text-[var(--brand-500)]">
+          <div className="relative z-10 mt-auto flex flex-wrap gap-x-5 pt-1 text-sm font-medium text-[var(--brand-500)]">
             {project.links.map((link) =>
               link.href.startsWith("/") ? (
                 <MotionLink
                   key={link.label}
                   href={link.href}
-                  className="hover:underline"
+                  aria-label={`${link.label}: ${project.title}`}
+                  className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline"
                   whileTap={{ scale: 0.96 }}
                   transition={springPress}
                 >
-                  {link.label} →
+                  {link.label}
                 </MotionLink>
               ) : (
                 <motion.a
@@ -60,7 +62,8 @@ export default function ProjectCard({ project }: { project: Project }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:underline"
+                  aria-label={`${link.label} for ${project.title} (opens in a new tab)`}
+                  className="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:underline"
                   whileTap={{ scale: 0.96 }}
                   transition={springPress}
                 >
@@ -68,7 +71,8 @@ export default function ProjectCard({ project }: { project: Project }) {
                     const Icon = link.icon ? LINK_ICONS[link.icon] : undefined;
                     return Icon ? <Icon className="h-3.5 w-auto" /> : null;
                   })()}
-                  {link.label} ↗
+                  {link.label}
+                  {!link.icon && <ExternalIcon />}
                 </motion.a>
               ),
             )}

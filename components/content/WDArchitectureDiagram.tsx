@@ -44,7 +44,7 @@ export default function WDArchitectureDiagram() {
       <svg
         viewBox={`0 0 ${WIDTH} ${height}`}
         role="img"
-        aria-label={`Simulation data flow: ${STAGES.map((s) => s.label).join(" → ")}. Deployment on Kubernetes, CI/CD via Jenkins.`}
+        aria-label={`Simulation data flow: ${STAGES.map((s) => s.label).join(", ")}. Deployment on Kubernetes, CI/CD via Jenkins.`}
         className="w-full max-w-xl"
       >
         <defs>

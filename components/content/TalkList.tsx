@@ -35,7 +35,8 @@ export default function TalkList() {
         <button
           type="button"
           onClick={() => setActive(null)}
-          className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+          aria-pressed={active === null}
+          className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${
             active === null
               ? "border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-fg)]"
               : "border-[var(--glass-border)] text-[var(--ink-700)] hover:bg-[var(--surface-50)]"
@@ -48,7 +49,8 @@ export default function TalkList() {
             key={topic}
             type="button"
             onClick={() => setActive(topic)}
-            className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+            aria-pressed={active === topic}
+            className={`min-h-11 rounded-full px-4 text-sm font-medium transition-colors ${
               active === topic
                 ? "border border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-fg)]"
                 : "material-trim text-[var(--ink-700)] hover:brightness-110"

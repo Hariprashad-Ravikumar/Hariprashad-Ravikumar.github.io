@@ -56,7 +56,7 @@ export default function ProjectCover(props: CoverMode) {
   if (props.mode === "split") {
     return (
       <motion.div
-        className="grid aspect-[4/5] w-full overflow-hidden rounded-t-[var(--r-md)] bg-[var(--navy-solid)] sm:aspect-video"
+        className="grid aspect-video w-full overflow-hidden rounded-t-[var(--r-md)] bg-[var(--navy-solid)]"
         style={{ gridTemplateColumns: "1fr 1.15fr" }}
         initial="hidden"
         whileInView="visible"
@@ -74,7 +74,7 @@ export default function ProjectCover(props: CoverMode) {
             className="h-full w-full object-cover"
           />
         </div>
-        <div className="flex min-h-0 flex-col justify-center gap-1.5 overflow-hidden p-6 text-white">
+        <div className="flex min-h-0 flex-col justify-center gap-1 overflow-hidden p-4 text-white sm:p-5">
           <span className="text-h3 line-clamp-2">{props.title}</span>
           <span className="text-small line-clamp-1 text-white/80">{props.sub}</span>
           <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 overflow-hidden font-mono text-xs text-white/70">

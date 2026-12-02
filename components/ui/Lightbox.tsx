@@ -92,9 +92,9 @@ export default function Lightbox({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute -top-10 right-0 rounded-[var(--r-sm)] px-3 py-1.5 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute -top-12 right-0 inline-flex min-h-11 items-center rounded-[var(--r-sm)] px-4 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              Close ✕
+              Close
             </button>
             <div className="overflow-hidden rounded-[var(--r-lg)] border border-white/15 bg-white/5 p-2 backdrop-blur-[var(--glass-chrome-blur)] backdrop-saturate-150">
               {children}

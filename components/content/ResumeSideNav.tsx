@@ -46,7 +46,7 @@ export default function ResumeSideNav() {
             key={section.id}
             href={`#${section.id}`}
             aria-current={active ? "location" : undefined}
-            className={`rounded-[var(--r-sm)] px-3 py-1.5 text-sm transition-colors ${
+            className={`flex min-h-11 items-center rounded-[var(--r-sm)] px-3 text-sm transition-colors ${
               active
                 ? "bg-[var(--glass-trim-bg)] text-[var(--ink-900)] font-medium"
                 : "text-[var(--ink-500)] hover:bg-[var(--surface-50)] hover:text-[var(--ink-900)]"

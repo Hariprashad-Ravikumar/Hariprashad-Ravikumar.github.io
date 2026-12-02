@@ -30,12 +30,12 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "Case study", href: "/projects/cost-aware-llm-router/" },
       {
-        label: "Live demo (Google Cloud Run)",
+        label: "Live demo",
         href: "https://calibrated-router-768949786238.us-central1.run.app/",
         icon: "googlecloud",
       },
       {
-        label: "LinkedIn Article",
+        label: "Article",
         href: "https://www.linkedin.com/pulse/cost-aware-multi-agent-llm-router-hariprashad-ravikumar-wpklc",
         icon: "linkedin",
       },
@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "Case study", href: "/projects/transformer-pretraining-from-scratch/" },
       {
-        label: "Live demo (Hugging Face)",
+        label: "Live demo",
         href: "https://huggingface.co/spaces/hari-8/transformer-pretraining-demo",
         icon: "huggingface",
       },
@@ -82,17 +82,17 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "wd-internship-2026",
-    title: "Intern – Media Test Engineering (HAMR Modeling & Simulation) @ Western Digital, San Jose, CA, USA",
+    title: "Enterprise HAMR Simulator",
     oneLiner:
-      "Production simulation platform for heat-assisted magnetic recording, used daily by 40+ senior R&D engineers and subject-matter experts across WD's US and Japan sites.",
+      "Simulator for heat-assisted magnetic recording at Western Digital, used daily by 40+ R&D engineers.",
     tags: ["Python", "Dash", "Plotly", "Kubernetes", "Jenkins"],
     links: [{ label: "Case study", href: "/projects/wd-internship-2026/" }],
     cover: {
       mode: "split",
       photo: "/images/wd/simulator-demo",
       photoAlt: "Demonstrating the HAMR DCSNR simulator to engineers",
-      title: "Enterprise Physics Simulator",
-      sub: "HAMR DCSNR Simulator · Western Digital",
+      title: "HAMR Simulator",
+      sub: "Western Digital",
       tags: ["Python", "Dash", "Plotly"],
     },
     hasCaseStudy: true,
@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
     slug: "ai-datascience-lab",
     title: "AI-DataScience-Lab",
     oneLiner:
-      "Full-stack forecasting app: CSV upload, pandas cleaning, scikit-learn regression, GPT-3.5 summaries.",
+      "Forecasting web app. Upload a CSV and get regression forecasts with a GPT-3.5 summary.",
     tags: ["Flask", "Azure", "React", "scikit-learn"],
     links: [
       { label: "Case study", href: "/projects/ai-datascience-lab/" },
@@ -121,7 +121,7 @@ export const PROJECTS: Project[] = [
     slug: "tmd-pipeline",
     title: "Lattice QCD TMD Pipeline",
     oneLiner:
-      "GPU-accelerated ML pipeline extracting analytical structure from 30,000+ lattice QCD observables.",
+      "CUDA and symbolic-regression pipeline that recovers formulas from 30,000+ lattice QCD observables.",
     tags: ["CUDA C++", "PySR", "SLURM", "Python"],
     links: [{ label: "Case study", href: "/projects/tmd-pipeline/" }],
     cover: {

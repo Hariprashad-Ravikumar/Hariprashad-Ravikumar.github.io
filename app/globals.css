@@ -55,6 +55,8 @@
   --r-sm: 8px;
   --r-md: 14px;
   --r-lg: 20px;
+  /* Radius of an element nested inside a --r-md container with 6px padding. */
+  --r-nested: calc(var(--r-md) - 6px);
 
   --font-sans: var(--font-inter);
   --font-serif: var(--font-source-serif);
@@ -165,6 +167,31 @@
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
+}
+
+/* Keyboard focus fallback for any link/button without its own ring. Lives in
+   @layer base so component utilities (focus-visible:ring-*, outline-none)
+   still win. */
+@layer base {
+  :where(a, button, summary, [role="button"]):focus-visible {
+    outline: 2px solid var(--brand-500);
+    outline-offset: 3px;
+  }
+}
+
+/* Press feedback for plain links/rows: responds on pointer-down, no bounce.
+   Gesture-free, so a CSS transition is enough; the reduced-motion block at the
+   end of this file shortens it. */
+.press {
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.press:active {
+  transform: scale(0.985);
+}
+
+/* Grouped list (Physics -> ML section): one surface, hairline dividers. */
+.grouped-list > li + li {
+  border-top: 1px solid var(--line);
 }
 
 html {

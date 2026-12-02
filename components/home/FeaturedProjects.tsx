@@ -14,8 +14,8 @@ export default function FeaturedProjects() {
     <Section>
       <div className="flex items-baseline justify-between">
         <h2 className="text-h2 text-[var(--ink-900)]">Featured projects</h2>
-        <Link href="/projects/" className="text-sm font-medium text-[var(--brand-500)] hover:underline">
-          All projects →
+        <Link href="/projects/" className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--brand-500)] underline-offset-4 hover:underline">
+          All projects
         </Link>
       </div>
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">

@@ -7,6 +7,7 @@ import FeaturedProjects from "@/components/home/FeaturedProjects";
 import Timeline from "@/components/home/Timeline";
 import TechStack from "@/components/home/TechStack";
 import PublicationHighlight from "@/components/home/PublicationHighlight";
+import AIShare from "@/components/ui/AIShare";
 import ContactBand from "@/components/home/ContactBand";
 
 export default function Home() {
@@ -20,6 +21,9 @@ export default function Home() {
       <FeaturedProjects />
       <PublicationHighlight />
       <TechStack />
+      <div className="py-6">
+        <AIShare />
+      </div>
       <ContactBand />
     </Container>
   );

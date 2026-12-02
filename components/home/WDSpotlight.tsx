@@ -1,4 +1,3 @@
-import Chip from "@/components/ui/Chip";
 import Tag from "@/components/ui/Tag";
 import { LinkButton } from "@/components/ui/Button";
 import Section from "@/components/layout/Section";
@@ -7,26 +6,19 @@ export default function WDSpotlight() {
   return (
     <Section>
       <p className="text-eyebrow text-[var(--accent-700)]">
-        Western Digital · San Jose, CA · Summer 2026
+        Western Digital · San Jose, CA · Summer 2026 intern
       </p>
-      <div className="mt-2">
-        <Chip>Modeling & Simulation Intern</Chip>
-      </div>
 
-      <h2 className="text-h2 prose-measure mt-4 text-[var(--ink-900)]">
-        I built a full-stack enterprise HAMR simulator now used daily by 40+ senior R&amp;D engineers and
-        subject-matter experts across WD&apos;s US and Japan sites.
-      </h2>
+      <h2 className="text-h2 prose-measure mt-2 text-[var(--ink-900)]">HAMR simulator at Western Digital</h2>
 
       <p className="text-body prose-measure mt-4 text-[var(--ink-700)]">
-        Over summer 2026 I derived closed-form analytical models for grain magnetization dynamics in
-        Heat-Assisted Magnetic Recording from first principles, predicting adjacent-track erasure (ATI
-        & xTI) without costly hardware experiments.
+        40+ R&amp;D engineers in the US and Japan use it daily. I derived closed-form models of grain
+        magnetization in heat-assisted magnetic recording (HAMR). They predict adjacent-track erasure
+        (ATI, xTI) without hardware runs.
       </p>
       <p className="text-body prose-measure mt-4 text-[var(--ink-700)]">
-        I shipped a production Dash/Plotly simulation platform packaged as a
-        modular Python library, deployed on Kubernetes with Jenkins CI/CD and adopted by sputtering
-        and media engineering teams.
+        I shipped it as a Python library (Dash/Plotly) on Kubernetes with Jenkins CI/CD. The sputtering
+        and media teams use it.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-8">
@@ -54,7 +46,7 @@ export default function WDSpotlight() {
 
       <div className="mt-6 flex flex-wrap gap-3">
         <LinkButton href="/projects/wd-internship-2026/" variant="primary">
-          Read the case study →
+          Read the case study
         </LinkButton>
         <LinkButton href="/resume/" variant="secondary">
           Full Résumé

@@ -20,7 +20,7 @@ import {
 
 export const metadata = buildMetadata({
   title: "Contact | Hariprashad Ravikumar",
-  description: "Get in touch with Hariprashad Ravikumar — email, LinkedIn, GitHub, Google Scholar, and more.",
+  description: "Contact Hariprashad Ravikumar: email, LinkedIn, GitHub, Google Scholar.",
   path: "/contact/",
   image: "/og/contact.png",
 });
@@ -50,12 +50,11 @@ export default function ContactPage() {
       <Reveal as="div" className="py-14 md:py-20">
         <h1 className="text-h1 text-[var(--ink-900)]">Get in touch</h1>
         <p className="text-h3 prose-measure mt-2 font-normal text-[var(--ink-500)]">
-          I&apos;m graduating in {METRICS.graduation} and interviewing now.
+          Graduating {METRICS.graduation} and interviewing now.
         </p>
         <p className="text-body prose-measure mt-3 text-[var(--ink-700)]">
-          I&apos;m looking for Research Scientist, Applied/ML Scientist, HPC & Scientific Computing
-          Engineer, or Software Engineer roles in the SF Bay Area. Authorized to work in the U.S.
-          under STEM OPT; open to H-1B sponsorship.
+          Looking for ML, research, HPC or software roles in the SF Bay Area. Authorized to work in the
+          U.S. under STEM OPT; open to H-1B sponsorship.
         </p>
 
         <AIShare />

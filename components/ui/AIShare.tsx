@@ -63,9 +63,7 @@ export default function AIShare() {
         </div>
       </div>
       <details className="mt-1 max-w-2xl text-xs text-[var(--ink-500)]">
-        <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-1 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-500)]">
-          How it works <span aria-hidden="true">⌄</span>
-        </summary>
+        <summary className="min-h-11 w-fit cursor-pointer rounded py-3">How it works</summary>
         <p className="pb-2 leading-relaxed">ChatGPT and Claude open in a new tab with this page’s link and a summary prompt. You can also paste the text if another assistant cannot read the page.</p>
       </details>
       <p role="status" aria-live="polite" className="text-xs empty:hidden">{status}</p>

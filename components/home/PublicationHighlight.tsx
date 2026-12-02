@@ -29,9 +29,9 @@ export default function PublicationHighlight() {
         )}
         <Link
           href="/publications/"
-          className="inline-flex items-center px-2 text-sm font-semibold text-[var(--brand-500)] hover:underline"
+          className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--brand-500)] underline-offset-4 hover:underline"
         >
-          All publications →
+          All publications
         </Link>
       </div>
     </Section>

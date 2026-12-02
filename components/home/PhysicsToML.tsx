@@ -3,73 +3,68 @@ import Section from "@/components/layout/Section";
 import Reveal from "@/components/ui/Reveal";
 
 /**
- * Plain-language mapping from the PhD toolkit to industry ML/engineering work,
- * each row pointing at the project that backs the claim. Every row is
- * traceable to a case study on this site — nothing here is a new claim.
+ * Four rows mapping the PhD toolkit to industry work. Each row names the
+ * project that backs it; nothing here is a claim the case studies don't make.
+ * Rendered as one inset grouped list (hairline dividers, no arrows).
  */
 const ROWS = [
   {
-    physics: "Monte Carlo sampling of 30,000+ lattice observables",
-    industry: "Large-scale statistical inference and probabilistic modelling",
+    skill: "Statistical inference at scale",
+    origin: "Monte Carlo sampling of 30,000+ lattice observables",
     href: "/projects/tmd-pipeline/",
     proof: "TMD pipeline",
   },
   {
-    physics: "CUDA C++, MPI and SLURM on 75,000+ CPU/GPU hours",
-    industry: "GPU performance engineering and distributed training",
+    skill: "GPU performance tuning",
+    origin: "CUDA C++, MPI and SLURM across 75,000+ CPU/GPU hours",
     href: "/projects/transformer-pretraining-from-scratch/",
     proof: "Transformer pretraining",
   },
   {
-    physics: "Recovering analytic structure from noisy simulation data",
-    industry: "Interpretable ML: symbolic regression instead of black boxes",
+    skill: "Interpretable ML via symbolic regression",
+    origin: "Recovering formulas from noisy simulation data",
     href: "/projects/tmd-pipeline/",
-    proof: "Symbolic regression",
+    proof: "TMD pipeline",
   },
   {
-    physics: "First-principles closed-form models of magnetic recording",
-    industry: "Physics-informed prediction shipped as production software",
+    skill: "Physics-based models shipped as software",
+    origin: "Closed-form models of magnetic recording, built into a simulator",
     href: "/projects/wd-internship-2026/",
-    proof: "WD HAMR simulator",
-  },
-  {
-    physics: "Error bars and uncertainty on every published result",
-    industry: "Calibrated evaluation: results reported with confidence intervals",
-    href: "/projects/cost-aware-llm-router/",
-    proof: "LLM router",
+    proof: "WD simulator",
   },
 ];
 
 export default function PhysicsToML() {
   return (
     <Section>
-      <p className="text-eyebrow text-[var(--accent-700)]">From physics to industry</p>
-      <h2 className="text-h2 prose-measure mt-2 text-[var(--ink-900)]">
-        What a physics PhD means for an ML team
+      <h2 className="text-h2 prose-measure text-[var(--ink-900)]">
+        How my physics work maps to ML jobs
       </h2>
-      <p className="text-body prose-measure mt-3 text-[var(--ink-700)]">
-        The same habits, in industry terms. Each line links to the project that shows it.
+      <p className="text-body prose-measure mt-3 text-[var(--ink-500)]">
+        Each row links to the project behind it.
       </p>
 
-      <ul className="mt-6 grid gap-3">
-        {ROWS.map((row, i) => (
-          <Reveal as="li" key={row.physics} delay={i * 0.06}>
+      <Reveal
+        as="ul"
+        className="grouped-list material-surface mt-6 overflow-hidden rounded-[var(--r-lg)] shadow-[var(--shadow-sm)]"
+      >
+        {ROWS.map((row) => (
+          <li key={row.skill}>
             <Link
               href={row.href}
-              className="material-surface group grid gap-1 rounded-[var(--r-md)] p-4 shadow-[var(--shadow-sm)] transition-colors hover:border-[var(--accent-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)] md:grid-cols-[1fr_auto_1fr_auto] md:items-center md:gap-4"
+              className="press flex min-h-16 flex-col gap-1 px-5 py-4 transition-colors hover:bg-[var(--surface-50)] sm:flex-row sm:items-center sm:justify-between sm:gap-6"
             >
-              <span className="text-small text-[var(--ink-500)]">{row.physics}</span>
-              <span aria-hidden="true" className="hidden text-[var(--accent-700)] md:inline">
-                →
+              <span className="min-w-0">
+                <span className="block text-[17px] font-semibold leading-snug tracking-[-0.01em] text-[var(--ink-900)]">
+                  {row.skill}
+                </span>
+                <span className="text-small mt-0.5 block text-[var(--ink-500)]">{row.origin}</span>
               </span>
-              <span className="text-body font-medium text-[var(--ink-900)]">{row.industry}</span>
-              <span className="text-eyebrow text-[var(--accent-700)] group-hover:underline">
-                {row.proof} ↗
-              </span>
+              <span className="text-small shrink-0 font-medium text-[var(--brand-500)]">{row.proof}</span>
             </Link>
-          </Reveal>
+          </li>
         ))}
-      </ul>
+      </Reveal>
     </Section>
   );
 }
