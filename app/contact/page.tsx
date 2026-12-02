@@ -1,4 +1,5 @@
 import AIShare from "@/components/ui/AIShare";
+import ProfileQR from "@/components/ui/ProfileQR";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import { LinkButton } from "@/components/ui/Button";
@@ -77,6 +78,8 @@ export default function ContactPage() {
             </LinkButton>
           ))}
         </div>
+
+        <ProfileQR url={LINKS[0].href} label="my LinkedIn profile" className="mt-8" />
 
         <div className="text-small mt-8 text-[var(--ink-500)]">
           {CONTACT.lines.map((line) => (
