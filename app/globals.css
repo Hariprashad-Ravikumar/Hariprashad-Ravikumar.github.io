@@ -705,3 +705,63 @@ p {
   }
 }
 
+/* Tailwind v4 leaves buttons on the arrow cursor. Base layer, so cursor-* utilities still win. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Theme toggle. Unlayered and after .material-trim so the hover colour wins.
+   The colour previews the click: indigo moon in light, amber sun in dark. */
+.theme-toggle {
+  --toggle-hover: var(--brand-500);
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+[data-theme="dark"] .theme-toggle {
+  --toggle-hover: #fbbf24;
+}
+.theme-toggle:focus-visible {
+  color: var(--toggle-hover);
+  border-color: var(--toggle-hover);
+}
+@media (hover: hover) {
+  .theme-toggle:hover {
+    color: var(--toggle-hover);
+    border-color: var(--toggle-hover);
+    background: color-mix(in srgb, var(--toggle-hover) 14%, var(--surface-0));
+  }
+}
+
+/* Both icons are stacked; data-theme picks one before any JS runs. */
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+.theme-toggle .icon-moon,
+[data-theme="dark"] .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .theme-toggle:hover .icon-moon {
+    transform: rotate(-15deg);
+  }
+  [data-theme="dark"] .theme-toggle:hover .icon-sun {
+    transform: rotate(45deg);
+  }
+  [data-theme="dark"] .theme-toggle:hover .icon-moon {
+    transform: rotate(-90deg) scale(0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle svg {
+    transition: none;
+  }
+}
