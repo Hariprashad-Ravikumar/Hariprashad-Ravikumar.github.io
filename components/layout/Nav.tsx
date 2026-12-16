@@ -82,7 +82,8 @@ export default function Nav() {
       >
         <Container>
           <nav className="flex h-16 items-center justify-between">
-            {/* Avatar + "Hari": one link home. The name hides only on very
+            {/* Avatar + "Hari": one link home. "Hari" is sized as a wordmark so its
+                capitals read about as tall as the avatar. It hides only on very
                 small phones (under 340px), where it would crowd the icons. */}
             <Link
               href="/"
@@ -104,7 +105,7 @@ export default function Nav() {
               </span>
               <span
                 aria-hidden="true"
-                className="whitespace-nowrap text-[17px] leading-none font-bold! tracking-[-0.01em] text-[var(--ink-900)] max-[339px]:hidden"
+                className="whitespace-nowrap text-[32px] leading-none font-bold! tracking-[-0.03em] text-[var(--ink-900)] max-[339px]:hidden min-[390px]:text-[38px] sm:text-[44px]"
               >
                 Hari
               </span>
