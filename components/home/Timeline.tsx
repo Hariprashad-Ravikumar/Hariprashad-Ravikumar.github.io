@@ -4,21 +4,22 @@ import Link from "next/link";
 import Picture from "@/components/ui/Picture";
 import Section from "@/components/layout/Section";
 import SpotlightCard from "@/components/ui/SpotlightCard";
-import StageWalkVideo from "@/components/home/StageWalkVideo";
 
 const ENTRIES = [
   {
     href: "/projects/wd-internship-2026/",
     logo: (
       <Picture
-        src="/images/wd/WD_Logo"
+        src="/images/wd/WD_Logo_square"
         alt="Western Digital logo"
-        width={2722}
-        height={857}
+        width={1024}
+        height={1024}
+        widths={[640, 960]}
         sizes="96px"
-        className="h-full w-full object-contain"
+        className="h-full w-full object-cover"
       />
     ),
+    fill: true,
     title: "Media Test Engineering Intern (HAMR Modeling & Simulation)",
     org: "Western Digital",
     dates: "May 2026 – Aug 2026",
@@ -33,11 +34,8 @@ const ENTRIES = [
       />
     ),
     title: "Graduate Research Assistant — Machine Learning & HPC",
-    org: "PhD, Physics · New Mexico State University",
+    org: "New Mexico State University",
     dates: "Aug 2021 – Dec 2026",
-    media: {
-      caption: "Hooded by my advisor, Dr. Michael Engelhardt · NMSU, Dec 11, 2026",
-    },
   },
 ];
 
@@ -53,7 +51,9 @@ export default function Timeline() {
             href={entry.href}
             className="group flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
           >
-            <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-[var(--surface-0)] p-2.5">
+            <span
+              className={`flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-[var(--surface-0)] ${"fill" in entry && entry.fill ? "" : "p-2.5"}`}
+            >
               {entry.logo}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
@@ -61,16 +61,8 @@ export default function Timeline() {
                 {entry.title}
               </span>
               <span className="text-small text-[var(--ink-500)]">{entry.org}</span>
-              {"media" in entry && entry.media && (
-                <span className="text-small mt-1 text-[var(--ink-500)]">{entry.media.caption}</span>
-              )}
             </span>
             <span className="text-small shrink-0 text-[var(--ink-500)]">{entry.dates}</span>
-            {"media" in entry && entry.media && (
-              <span className="w-full max-w-[320px] shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
-                <StageWalkVideo className="aspect-video w-full object-cover" />
-              </span>
-            )}
           </SpotlightCard>
         ))}
       </div>

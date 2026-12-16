@@ -758,5 +758,22 @@
         "bytes": 4288
       }
     ]
+  },
+  "/images/wd/WD_Logo_square": {
+    "source": "assets/raw/wd/WD_Logo_square.png",
+    "originalWidth": 1024,
+    "originalHeight": 1024,
+    "variants": [
+      {
+        "width": 640,
+        "path": "/images/wd/WD_Logo_square-640.webp",
+        "bytes": 4688
+      },
+      {
+        "width": 960,
+        "path": "/images/wd/WD_Logo_square-960.webp",
+        "bytes": 7292
+      }
+    ]
   }
 }

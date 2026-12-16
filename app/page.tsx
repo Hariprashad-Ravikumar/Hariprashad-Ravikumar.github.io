@@ -5,6 +5,7 @@ import WDSpotlight from "@/components/home/WDSpotlight";
 import PhysicsToML from "@/components/home/PhysicsToML";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import Timeline from "@/components/home/Timeline";
+import Education from "@/components/home/Education";
 import TechStack from "@/components/home/TechStack";
 import PublicationHighlight from "@/components/home/PublicationHighlight";
 import AIShare from "@/components/ui/AIShare";
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <MetricStrip />
       <Timeline />
+      <Education />
       <WDSpotlight />
       <PhysicsToML />
       <FeaturedProjects />
