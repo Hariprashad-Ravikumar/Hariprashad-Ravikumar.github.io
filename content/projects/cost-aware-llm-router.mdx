@@ -110,10 +110,10 @@ Checking `config/pricing.json` directly, rather than assuming the tier ladder wa
 
 - **Cost**: $0.00569 vs. $0.09387, a 93.9% reduction.
 - **Escalation rate**: 50.0% of prompts escalate past the cheap tier at ε=0.15. The other half are answered by the cheap tier alone. This is the number that determines how often the router actually pays for a pricier model.
-- **Accuracy**: 96.0% (86.5-98.9% CI) vs. 92.0% (83.8-97.9% CI). The confidence intervals overlap, so this is **not a statistically distinguishable difference at n = 50**. That's parity, not a claimed improvement. A router that's simultaneously cheaper *and* more accurate than the model it routes to would be a free-lunch claim a 50-example sample can't support.
+- **Accuracy**: 96.0% (86.5-98.9% CI) vs. 92.0% (81.2-96.8% CI). The confidence intervals overlap, so this is **not a statistically distinguishable difference at n = 50**. That's parity, not a claimed improvement. A router that's simultaneously cheaper *and* more accurate than the model it routes to would be a free-lunch claim a 50-example sample can't support.
 - **At scale** (illustrative, extrapolated from the real measured per-prompt rate, not a claim about any specific deployment's traffic): 1M requests/month would cost $113.80 with the router vs. $1,877.40 always-capable, saving **$21,163/year**.
 
-Full 4-policy comparison on the same held-out set:
+Full 4-policy comparison on the same held-out set. This run used a stricter error budget, ε = 0.05, so the router escalates more often (70%) and costs a little more than at the ε = 0.15 default above:
 
 <ResultsTable
   headers={["Policy", "Accuracy (95% CI)", "Total cost (95% CI)", "Avg latency"]}

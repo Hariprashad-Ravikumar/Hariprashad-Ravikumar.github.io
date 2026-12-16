@@ -1,3 +1,5 @@
+import type React from "react";
+
 /**
  * Renders a manually-generated responsive srcset (see scripts/optimize-images.mjs,
  * Phase 3) since `next/image`'s optimizer needs a server and this site is a
@@ -14,6 +16,7 @@ export default function Picture({
   sizes = "100vw",
   priority = false,
   className = "",
+  style,
 }: {
   /** Base path without extension, e.g. "/images/hero/headshot" */
   src: string;
@@ -24,6 +27,7 @@ export default function Picture({
   sizes?: string;
   priority?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   const srcSet = widths.map((w) => `${src}-${w}.webp ${w}w`).join(", ");
   const fallback = `${src}-${widths[widths.length - 1]}.webp`;
@@ -40,6 +44,7 @@ export default function Picture({
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       className={className}
+      style={style}
     />
   );
 }

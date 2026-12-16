@@ -59,7 +59,7 @@ export const RESEARCH_EXPERIENCE = [
 
 export const AWARDS = [
   {
-    title: '"Wildest Idea" Award, WD Intern Summit 2026 Hackathon',
+    title: '"Wildest Ideas" Award, WD Intern Summit 2026 Hackathon',
     org: "Western Digital",
   },
   {

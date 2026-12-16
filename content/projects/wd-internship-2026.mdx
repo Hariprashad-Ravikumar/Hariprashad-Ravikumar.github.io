@@ -2,8 +2,23 @@
 import Picture from "@/components/ui/Picture";
 import Mermaid from "@/components/ui/Mermaid";
 import ProjectsBalance from "@/components/content/ProjectsBalance";
+import StackTags from "@/components/content/StackTags";
 
-<div className="float-none sm:float-right sm:ml-6 mb-4 sm:-mt-[174px] sm:max-w-[330px] flex flex-col gap-2">
+<div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+<div className="lg:order-1">
+
+As part of this PhD internship in Heat-Assisted Magnetic Recording (HAMR) modeling:
+
+* I developed analytical physics and statistical models to analyze thermally activated HAMR processes, directly supporting the R&D team.
+* I collaborated with material scientists and test engineers to optimize the design and fabrication of next-generation magnetic recording media.
+* I built thermal simulations and recording models to extract performance insights from spin-stand experiments.
+* I designed statistical models to identify causal relationships in storage media performance metrics.
+* I shipped a full-stack enterprise physics engine using Dash and Plotly. We packaged it as a modular Python library and deployed it on Kubernetes via Jenkins CI/CD. Over 40 senior R&D engineers and subject-matter experts across the US and Japan use it today.
+
+This role sat at the intersection of data engineering, materials science, and physics.
+
+</div>
+<div className="flex flex-col gap-2 lg:order-2">
   <Picture
     src="/images/wd/san-jose-campus"
     alt="Hariprashad Ravikumar under the Western Digital Intern Summit welcome arch on the San Jose campus"
@@ -33,18 +48,8 @@ import ProjectsBalance from "@/components/content/ProjectsBalance";
     </div>
   </div>
 </div>
+</div>
 
-As part of this PhD internship in Heat-Assisted Magnetic Recording (HAMR) modeling:
-
-* I developed analytical physics and statistical models to analyze thermally activated HAMR processes, directly supporting the R&D team.
-* I collaborated with material scientists and test engineers to optimize the design and fabrication of next-generation magnetic recording media.
-* I built thermal simulations and recording models to extract performance insights from spin-stand experiments.
-* I designed statistical models to identify causal relationships in storage media performance metrics.
-* I shipped a full-stack enterprise physics engine using Dash and Plotly. We packaged it as a modular Python library and deployed it on Kubernetes via Jenkins CI/CD. Over 40 senior R&D engineers and subject-matter experts across the US and Japan use it today.
-
-This role sat at the intersection of data engineering, materials science, and physics.
-
-<div className="clear-both"></div>
 
 
 ## Projects
@@ -80,11 +85,11 @@ The application accelerates development cycles by removing a hardware-experiment
   <Mermaid>
   {`graph TD
       %% Styling
-      classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1a1d24,stroke-width:3px;
-      classDef backend fill:#dcfce7,stroke:#16a34a,color:#1a1d24,stroke-width:3px;
-      classDef storage fill:#fef3c7,stroke:#d97706,color:#1a1d24,stroke-width:3px;
-      classDef external fill:#f3e8ff,stroke:#9333ea,color:#1a1d24,stroke-width:3px,stroke-dasharray: 5 5;
-      classDef devops fill:#fee2e2,stroke:#dc2626,color:#1a1d24,stroke-width:3px;
+      classDef frontend fill:#eef1fc,stroke:#2e4fd6,color:#1a1d24,stroke-width:1.5px;
+      classDef backend fill:#e9f7f5,stroke:#14897d,color:#1a1d24,stroke-width:1.5px;
+      classDef storage fill:#f6f3ec,stroke:#a16207,color:#1a1d24,stroke-width:1.5px;
+      classDef external fill:#fcfbf8,stroke:#8a909c,color:#1a1d24,stroke-width:1.5px,stroke-dasharray: 5 5;
+      classDef devops fill:#f3f1ec,stroke:#5b6170,color:#1a1d24,stroke-width:1.5px;
   
       subgraph Inputs ["Input Layer (HAMR Media Properties)"]
           M["Manual Input<br/>Engineers and Scientists"]:::external
@@ -145,13 +150,15 @@ The application accelerates development cycles by removing a hardware-experiment
     <li className="text-body text-[var(--ink-700)]"><strong className="text-[var(--ink-900)]">Export.</strong> Results package into multi-format reports for planning the next test experiment.</li>
   </ol>
   <p className="text-small prose-measure mt-4 text-[var(--ink-500)]">Deployed on Kubernetes with Jenkins CI/CD for reliable, reproducible builds.</p>
+  <div className="mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface-50)] shadow-sm">
   <Picture
     src="/images/wd/simulator-demo"
     alt="Simulation App interface running at Western Digital, blurred for proprietary reasons"
     width={1440}
     height={1920}
-    className="mt-4 rounded-xl shadow-sm border border-[var(--line)] object-contain h-[371px] w-auto"
+    className="mx-auto block h-auto w-full max-w-[340px]"
   />
+  </div>
 </div>
 </div>
 
@@ -191,12 +198,12 @@ Over 40 senior R&D engineers and subject-matter experts from the sputtering team
 
 ## Hackathon
 
-At the WD Intern Summit 2026 Hackathon in San Jose, our team won the "Wildest Idea" award. We built a fully working, scalable 3D browser-based game from scratch in just a few hours.
+At the WD Intern Summit 2026 Hackathon in San Jose, our team won the "Wildest Ideas" award. We built a fully working, scalable 3D browser-based game from scratch in just a few hours.
 
 <div className="float-none sm:float-right sm:ml-6 mb-4 mt-2 sm:max-w-[256px]">
   <Picture
     src="/images/wd/hackathon-award"
-    alt="Hackathon team winning the Wildest Idea award"
+    alt="Hackathon team winning the Wildest Ideas award"
     width={1920}
     height={1440}
     className="rounded-xl shadow-sm border border-[var(--line)] object-contain w-full h-auto"
@@ -223,4 +230,4 @@ I am grateful to my managers and mentors, Richard Brockie and Pierre-Olivier Jub
 
 ## Stack
 
-Python · Dash · Plotly · IndexedDB · Kubernetes · Jenkins · NumPy/SciPy · Monte Carlo validation · Three.js (Hackathon)
+<StackTags items={["Python", "Dash", "Plotly", "IndexedDB", "Kubernetes", "Jenkins", "NumPy/SciPy", "Monte Carlo validation", "Three.js (Hackathon)"]} />

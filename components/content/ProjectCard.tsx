@@ -6,7 +6,7 @@ import SpotlightCard from "@/components/ui/SpotlightCard";
 import Tag from "@/components/ui/Tag";
 import ProjectCover from "@/components/media/ProjectCover";
 import type { Project } from "@/content/projects";
-import { GitHubIcon, GoogleCloudIcon, LinkedInIcon, type IconKey } from "@/components/ui/brand-icons";
+import { GitHubIcon, GoogleCloudIcon, HuggingFaceIcon, LinkedInIcon, type IconKey } from "@/components/ui/brand-icons";
 import { springPress } from "@/lib/springs";
 import ExternalIcon from "@/components/ui/ExternalIcon";
 
@@ -16,6 +16,7 @@ const LINK_ICONS: Partial<Record<IconKey, typeof GitHubIcon>> = {
   github: GitHubIcon,
   googlecloud: GoogleCloudIcon,
   linkedin: LinkedInIcon,
+  huggingface: HuggingFaceIcon,
 };
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -43,14 +44,18 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
         {project.links.length > 0 && (
-          <div className="relative z-10 mt-auto flex flex-wrap gap-x-5 pt-1 text-sm font-medium text-[var(--brand-500)]">
+          <div
+            className={`relative z-10 mt-auto pt-1 text-sm font-medium text-[var(--brand-500)] ${
+              project.links.length > 3 ? "grid grid-cols-2 gap-x-4" : "flex flex-wrap gap-x-5"
+            }`}
+          >
             {project.links.map((link) =>
               link.href.startsWith("/") ? (
                 <MotionLink
                   key={link.label}
                   href={link.href}
                   aria-label={`${link.label}: ${project.title}`}
-                  className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold underline-offset-4 hover:underline"
                   whileTap={{ scale: 0.96 }}
                   transition={springPress}
                 >
@@ -63,7 +68,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${link.label} for ${project.title} (opens in a new tab)`}
-                  className="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap underline-offset-4 hover:underline"
                   whileTap={{ scale: 0.96 }}
                   transition={springPress}
                 >
@@ -72,7 +77,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                     return Icon ? <Icon className="h-3.5 w-auto" /> : null;
                   })()}
                   {link.label}
-                  {!link.icon && <ExternalIcon />}
+                  <ExternalIcon />
                 </motion.a>
               ),
             )}

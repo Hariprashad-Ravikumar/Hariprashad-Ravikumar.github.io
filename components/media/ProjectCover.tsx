@@ -11,6 +11,7 @@ import {
 
 export type CoverMode =
   | { mode: "generated"; src: string; alt: string; framed?: boolean }
+  | { mode: "photo"; src: string; alt: string; position?: string }
   | {
       mode: "split";
       photo: string;
@@ -48,6 +49,29 @@ export default function ProjectCover(props: CoverMode) {
           height={720}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="h-full w-full object-cover"
+        />
+      </motion.div>
+    );
+  }
+
+  if (props.mode === "photo") {
+    return (
+      <motion.div
+        className="aspect-video w-full overflow-hidden rounded-t-[var(--r-md)] bg-[var(--surface-50)]"
+        initial="hidden"
+        whileInView="visible"
+        viewport={sectionRevealViewport}
+        variants={coverRevealVariants}
+        transition={sectionRevealTransition}
+      >
+        <Picture
+          src={props.src}
+          alt={props.alt}
+          width={1280}
+          height={720}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="h-full w-full object-cover"
+          style={props.position ? { objectPosition: props.position } : undefined}
         />
       </motion.div>
     );

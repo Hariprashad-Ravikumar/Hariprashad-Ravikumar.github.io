@@ -76,8 +76,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/transformer-pretraining-cover",
-      alt: "Induction-head prefix-matching score heatmap by layer and head",
-      framed: true,
+      alt: "Transformer Pretrained From Scratch cover graphic, with the model's grid of attention heads and its two induction heads lit",
     },
     hasCaseStudy: true,
   },
@@ -89,12 +88,10 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "Dash", "Plotly", "Kubernetes", "Jenkins"],
     links: [{ label: "Case study", href: "/projects/wd-internship-2026/" }],
     cover: {
-      mode: "split",
-      photo: "/images/wd/simulator-demo",
-      photoAlt: "Demonstrating the HAMR DCSNR simulator to engineers",
-      title: "HAMR Simulator",
-      sub: "Western Digital",
-      tags: ["Python", "Dash", "Plotly"],
+      mode: "photo",
+      src: "/images/wd/simulator-demo",
+      alt: "The HAMR DCSNR simulator running on a monitor at the Western Digital PhD Expo, blurred for confidentiality",
+      position: "50% 28%",
     },
     hasCaseStudy: true,
   },
@@ -107,7 +104,7 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "Case study", href: "/projects/ai-datascience-lab/" },
       { label: "Live demo", href: "https://hariprashad-ravikumar.github.io/AI-DataScience-Lab/" },
-      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/AI-DataScience-Lab" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/AI-DataScience-Lab", icon: "github" },
     ],
     cover: {
       mode: "video",
@@ -139,8 +136,8 @@ export const PROJECTS: Project[] = [
       "Custom AI chatbot answering questions about my research and background, running on this site.",
     tags: ["OpenAI API", "Flask", "Render"],
     links: [
-      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/Hari-ChatBot" },
-      { label: "Try it", href: "https://hari-chatbot.onrender.com" },
+      { label: "Live demo", href: "https://hari-chatbot.onrender.com" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/Hari-ChatBot", icon: "github" },
     ],
     cover: {
       mode: "video",
@@ -155,16 +152,14 @@ export const PROJECTS: Project[] = [
     slug: "wd-aquarius",
     title: "WD Aquarius",
     oneLiner:
-      '"Wildest Idea" award, WD Intern Summit 2026 Hackathon: a browser-based 3D exploration game built with no game engine.',
+      '"Wildest Ideas" award, WD Intern Summit 2026 Hackathon: a browser-based 3D exploration game built with no game engine.',
     tags: ["Three.js", "WebGL", "TypeScript", "Vite"],
     links: [],
     cover: {
-      mode: "split",
-      photo: "/images/wd/hackathon-award",
-      photoAlt: '"Wildest Idea" award received at the Western Digital Intern Summit 2026 Hackathon',
-      title: "WD Aquarius",
-      sub: '"Wildest Idea" (Intern Summit 2026)',
-      tags: ["Three.js", "WebGL", "TypeScript"],
+      mode: "photo",
+      src: "/images/wd/hackathon-award",
+      alt: '"Wildest Ideas" award poster from the Western Digital Intern Summit 2026 Hackathon',
+      position: "30% 62%",
     },
     hasCaseStudy: false,
   },
@@ -177,6 +172,7 @@ export const PROJECTS: Project[] = [
       {
         label: "Code",
         href: "https://github.com/Hariprashad-Ravikumar/Neural-Network-from-Scratch-with-NumPy",
+        icon: "github",
       },
     ],
     cover: {
@@ -196,6 +192,7 @@ export const PROJECTS: Project[] = [
       {
         label: "Code",
         href: "https://github.com/Hariprashad-Ravikumar/Z2_LatticeGauge_Monte_Carlo_Simulation",
+        icon: "github",
       },
     ],
     cover: {
@@ -211,7 +208,7 @@ export const PROJECTS: Project[] = [
     oneLiner: "GitHub Actions pipeline compiling my LaTeX CV to PDF and deploying on every push.",
     tags: ["GitHub Actions", "LaTeX", "Bash"],
     links: [
-      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/CV-GitHub-Actions-LaTeX-ci-cd" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/CV-GitHub-Actions-LaTeX-ci-cd", icon: "github" },
     ],
     cover: {
       mode: "generated",
