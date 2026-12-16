@@ -38,10 +38,10 @@ export default function PhysicsToML() {
   return (
     <Section>
       <h2 className="text-h2 prose-measure text-[var(--ink-900)]">
-        How my physics work maps to ML jobs
+        From physics to ML
       </h2>
       <p className="text-body prose-measure mt-3 text-[var(--ink-500)]">
-        Each row links to the project behind it.
+        The methods behind my research, and the project that shows each one.
       </p>
 
       <Reveal

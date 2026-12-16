@@ -204,6 +204,15 @@
   padding: 3px 8px;
   border-radius: 6px;
 }
+/* Hero portrait: its white studio background glares on the dark page, so
+   tone it down a little and let a soft ring separate it from the page. */
+:root[data-theme="dark"] .hero-portrait img {
+  filter: brightness(0.86) contrast(1.04);
+}
+:root[data-theme="dark"] .hero-portrait {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
 /* Cover art with a white background: frame it on navy in dark mode. */
 :root[data-theme="dark"] .cover-framed {
   background: var(--navy-solid);
@@ -736,15 +745,15 @@ p {
 [data-theme="dark"] .theme-toggle {
   --toggle-hover: #fbbf24;
 }
-.theme-toggle:focus-visible {
-  color: var(--toggle-hover);
-  border-color: var(--toggle-hover);
+/* Keyboard focus gets the brand ring from the global :focus-visible rule;
+   a mouse press leaves no colored border behind. */
+.theme-toggle:focus:not(:focus-visible) {
+  outline: none;
 }
 @media (hover: hover) {
   .theme-toggle:hover {
     color: var(--toggle-hover);
-    border-color: var(--toggle-hover);
-    background: color-mix(in srgb, var(--toggle-hover) 14%, var(--surface-0));
+    background: color-mix(in srgb, var(--toggle-hover) 12%, var(--surface-0));
   }
 }
 

@@ -12,7 +12,7 @@ export default function WDSpotlight() {
       <h2 className="text-h2 prose-measure mt-2 text-[var(--ink-900)]">HAMR simulator at Western Digital</h2>
 
       <p className="text-body prose-measure mt-4 text-[var(--ink-700)]">
-        40+ R&amp;D engineers in the US and Japan use it daily. I derived closed-form models of grain
+        Engineers in the US and Japan use it daily. I derived closed-form models of grain
         magnetization in heat-assisted magnetic recording (HAMR). They predict adjacent-track erasure
         (ATI, xTI) without hardware runs.
       </p>
@@ -23,12 +23,8 @@ export default function WDSpotlight() {
 
       <div className="mt-6 flex flex-wrap gap-8">
         <div>
-          <p className="text-mono-metric text-[var(--brand-900)]">40+</p>
-          <p className="text-small text-[var(--ink-500)]">R&amp;D experts</p>
-        </div>
-        <div>
           <p className="text-mono-metric text-[var(--brand-900)]">2</p>
-          <p className="text-small text-[var(--ink-500)]">R&D projects shipped</p>
+          <p className="text-small text-[var(--ink-500)]">R&amp;D projects shipped</p>
         </div>
         <div>
           <p className="text-mono-metric text-[var(--brand-900)]">1</p>

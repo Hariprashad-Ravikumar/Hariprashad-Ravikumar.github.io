@@ -22,8 +22,6 @@ export default function Home() {
       <FeaturedProjects />
       <PublicationHighlight />
       <TechStack />
-      <div className="py-6">
-      </div>
       <ContactBand />
     </Container>
   );

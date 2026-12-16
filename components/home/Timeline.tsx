@@ -33,7 +33,7 @@ const ENTRIES = [
         className="h-full w-full object-contain"
       />
     ),
-    title: "Graduate Research Assistant — Machine Learning & HPC",
+    title: "Graduate Research Assistant, Machine Learning & HPC",
     org: "New Mexico State University",
     dates: "Aug 2021 – Dec 2026",
   },
@@ -49,10 +49,10 @@ export default function Timeline() {
             key={entry.title}
             as={Link}
             href={entry.href}
-            className="group flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+            className="group flex items-center gap-3 p-4 sm:gap-4"
           >
             <span
-              className={`flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-[var(--surface-0)] ${"fill" in entry && entry.fill ? "" : "p-2.5"}`}
+              className={`flex h-16 w-16 shrink-0 sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-[var(--surface-0)] ${"fill" in entry && entry.fill ? "" : "p-2.5"}`}
             >
               {entry.logo}
             </span>
@@ -61,8 +61,9 @@ export default function Timeline() {
                 {entry.title}
               </span>
               <span className="text-small text-[var(--ink-500)]">{entry.org}</span>
+              <span className="text-small text-[var(--ink-500)] sm:hidden">{entry.dates}</span>
             </span>
-            <span className="text-small shrink-0 text-[var(--ink-500)]">{entry.dates}</span>
+            <span className="text-small hidden shrink-0 whitespace-nowrap text-[var(--ink-500)] sm:block sm:w-40 sm:text-right">{entry.dates}</span>
           </SpotlightCard>
         ))}
       </div>

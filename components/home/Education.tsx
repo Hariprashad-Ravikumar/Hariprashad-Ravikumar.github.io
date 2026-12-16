@@ -32,9 +32,15 @@ function logoFor(org: string): ReactNode {
   return org.startsWith("New Mexico State University") ? NMSU_LOGO : NITJ_LOGO;
 }
 
+/** The NITJ crest has its own white margin, so it gets less padding to sit
+ * the same visual size as the NMSU mark. */
+function padFor(org: string): string {
+  return org.startsWith("New Mexico State University") ? "p-2.5" : "p-1";
+}
+
 export default function Education() {
   return (
-    <Section id="education">
+    <Section id="education" className="!pt-0">
       <h2 className="text-h2 text-[var(--ink-900)]">Education</h2>
       <div className="mt-6 flex flex-col gap-4">
         {PHYSICS_DEGREES.map((entry) => {
@@ -44,9 +50,9 @@ export default function Education() {
               key={entry.degree}
               as={Link}
               href={entry.degree.startsWith("MSc") ? "/resume/" : "/research/"}
-              className="group flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+              className="group flex flex-wrap items-center gap-3 p-4 sm:flex-nowrap sm:gap-4"
             >
-              <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-[var(--surface-0)] p-2.5">
+              <span className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-[var(--surface-0)] sm:h-24 sm:w-24 ${padFor(entry.org)}`}>
                 {logoFor(entry.org)}
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
@@ -54,6 +60,7 @@ export default function Education() {
                   {entry.degree.replace(/^(\S+) Physics$/, "$1 in Physics")}
                 </span>
                 <span className="text-small text-[var(--ink-500)]">{entry.org}</span>
+                <span className="text-small text-[var(--ink-500)] sm:hidden">{entry.dates}</span>
                 {isPhD && (
                   <>
                     <span className="text-small mt-1 text-[var(--ink-700)]">Computational physics</span>
@@ -62,13 +69,13 @@ export default function Education() {
                 )}
               </span>
               {isPhD && (
-                <span className="w-full max-w-[320px] shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
+                <span className="w-full shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
                   <StageWalkVideo className="aspect-video w-full object-cover" />
                 </span>
               )}
               {/* Year range sits last, in a fixed-width right column, so it
                   lines up across every card whether or not there is a video. */}
-              <span className="text-small shrink-0 whitespace-nowrap text-[var(--ink-500)] sm:w-24 sm:text-right">
+              <span className="text-small hidden shrink-0 whitespace-nowrap text-[var(--ink-500)] sm:block sm:w-40 sm:text-right">
                 {entry.dates}
               </span>
             </SpotlightCard>

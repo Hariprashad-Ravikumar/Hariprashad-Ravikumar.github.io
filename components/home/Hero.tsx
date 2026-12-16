@@ -84,7 +84,7 @@ export default function Hero() {
 
       <div ref={heroRef} className="flex justify-center md:justify-end">
         <motion.div
-          className="w-full max-w-[340px] overflow-hidden rounded-full border border-[var(--glass-surface-border)]"
+          className="hero-portrait w-full max-w-[200px] overflow-hidden rounded-full border border-[var(--glass-surface-border)] sm:max-w-[260px] md:max-w-[340px]"
           style={{ y: reduceMotion ? 0 : parallax }}
           initial="hidden"
           animate="visible"
@@ -97,7 +97,7 @@ export default function Hero() {
             width={640}
             height={640}
             priority
-            sizes="(min-width: 768px) 340px, 70vw"
+            sizes="(min-width: 768px) 340px, 260px"
             className="aspect-square w-full object-cover"
           />
         </motion.div>

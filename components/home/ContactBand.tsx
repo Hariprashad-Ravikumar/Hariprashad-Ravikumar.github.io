@@ -8,13 +8,13 @@ export default function ContactBand() {
   return (
     <Reveal
       as="section"
-      className="material-surface rounded-[var(--r-lg)] p-6 py-10 text-center shadow-[var(--glass-surface-shadow)] sm:p-10"
+      className="material-surface mb-16 rounded-[var(--r-lg)] p-6 py-10 text-center shadow-[var(--glass-surface-shadow)] sm:p-10 md:mb-20"
     >
-      <h2 className="text-h2 text-[var(--ink-900)]">Happy to connect about applied AI and research engineering.</h2>
+      <h2 className="text-h2 mx-auto max-w-2xl text-balance text-[var(--ink-900)]">Happy to connect about applied AI and research engineering.</h2>
       <p className="text-body prose-measure mx-auto mt-4 text-[var(--ink-500)]" style={{ textAlign: "center" }}>
         Earned my PhD in {METRICS.graduation}.
       </p>
-      <div className="mt-6 flex flex-wrap justify-center gap-3">
+      <div className="mx-auto mt-6 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
         <EmailReveal variant="primary">
           <MailIcon className="h-4 w-auto" />
           Email me
@@ -28,11 +28,9 @@ export default function ContactBand() {
           <LinkedInIcon className="h-4 w-auto" />
           LinkedIn
         </LinkButton>
-        <span className="gradient-ring-cta">
-          <LinkButton href="/cv/CV_HARI.pdf" variant="secondary" target="_blank" rel="noopener noreferrer">
-            Download Résumé
-          </LinkButton>
-        </span>
+        <LinkButton href="/cv/CV_HARI.pdf" variant="secondary" target="_blank" rel="noopener noreferrer">
+          Download Résumé
+        </LinkButton>
       </div>
     </Reveal>
   );

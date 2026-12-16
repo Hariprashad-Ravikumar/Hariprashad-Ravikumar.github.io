@@ -21,7 +21,7 @@ const AVAILABLE_SOCIALS: Array<Social & { href: string }> = SOCIALS.filter(
 
 export default function SocialLinks({ className = "" }: { className?: string }) {
   return (
-    <ul aria-label="Contact and profiles" className={`flex flex-wrap items-center gap-x-5 ${className}`}>
+    <ul aria-label="Contact and profiles" className={`grid grid-cols-3 items-center gap-x-4 min-[420px]:flex min-[420px]:flex-wrap min-[420px]:gap-x-5 ${className}`}>
       <li>
         {/* The address is shown only after a human check (EmailReveal). */}
         <EmailReveal className="press inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--ink-500)] transition-colors hover:text-[var(--ink-900)]">
