@@ -2,6 +2,7 @@ import AIShare from "@/components/ui/AIShare";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { LinkButton } from "@/components/ui/Button";
+import EmailReveal from "@/components/ui/EmailReveal";
 import Tag from "@/components/ui/Tag";
 import ResumeSection from "@/components/content/ResumeSection";
 import ResumeSideNav from "@/components/content/ResumeSideNav";
@@ -44,9 +45,9 @@ export default function ResumePage() {
 
           <div className="text-small mt-2 text-[var(--ink-500)]">
             <p>
-              <a href={`mailto:${CONTACT.email}`} className="text-[var(--brand-500)] hover:underline">
-                {CONTACT.email}
-              </a>
+              <EmailReveal className="cursor-pointer text-[var(--brand-500)] hover:underline">
+                Show email
+              </EmailReveal>
             </p>
             {CONTACT.lines.map((line) => (
               <p key={line}>{line}</p>

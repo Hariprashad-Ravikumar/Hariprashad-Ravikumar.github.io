@@ -6,7 +6,6 @@
  */
 
 export const CONTACT = {
-  email: "hari1729@nmsu.edu",
   lines: [
     "Office 363, Gardiner Hall",
     "Department of Physics",

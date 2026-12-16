@@ -373,7 +373,7 @@ Built with Next.js. Source on GitHub.
 
 | Link | URL |
 |---|---|
-| Email | `hari1729@nmsu.edu` |
+| Email | shown after a human check (see components/ui/EmailReveal.tsx) |
 | LinkedIn | `https://www.linkedin.com/in/hariprashad-ravikumar/` |
 | GitHub | `https://github.com/Hariprashad-Ravikumar` |
 | ORCID | `https://orcid.org/0000-0002-3276-852X` |
@@ -626,7 +626,7 @@ Sticky left sub-nav with jump links; sticky `Download PDF` → `/cv/CV_HARI.pdf`
 > **Sub:** I'm graduating in December 2026 and interviewing now.
 > I'm looking for Research Scientist, Applied/ML Scientist, HPC & Scientific Computing Engineer, or Software Engineer roles in the SF Bay Area. Authorized to work in the U.S. under STEM OPT; open to H-1B sponsorship.
 >
-> Email `hari1729@nmsu.edu` · LinkedIn · GitHub · Google Scholar · ORCID · arXiv · Handshake
+> Email shown after a human check (see components/ui/EmailReveal.tsx) · LinkedIn · GitHub · Google Scholar · ORCID · arXiv · Handshake
 > Office 363, Gardiner Hall · Department of Physics · New Mexico State University · 1255 N. Horseshoe, Las Cruces, NM 88003
 
 No contact form — a static export has no backend.

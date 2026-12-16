@@ -2,6 +2,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { METRICS } from "@/content/metrics";
 import { LinkedInIcon, MailIcon } from "@/components/ui/brand-icons";
 import Reveal from "@/components/ui/Reveal";
+import EmailReveal from "@/components/ui/EmailReveal";
 
 export default function ContactBand() {
   return (
@@ -15,10 +16,10 @@ export default function ContactBand() {
         Area. On STEM OPT; open to H-1B sponsorship.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <LinkButton href="mailto:hari1729@nmsu.edu" variant="primary">
+        <EmailReveal variant="primary">
           <MailIcon className="h-4 w-auto" />
           Email me
-        </LinkButton>
+        </EmailReveal>
         <LinkButton
           href="https://www.linkedin.com/in/hariprashad-ravikumar/"
           variant="secondary"

@@ -1,10 +1,10 @@
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
+import EmailReveal from "@/components/ui/EmailReveal";
 import { GitHubIcon, GoogleScholarIcon, HandshakeIcon, LinkedInIcon, MailIcon } from "@/components/ui/brand-icons";
 
 type Social = { label: string; href: string | null; Icon: (props: { className?: string }) => React.JSX.Element };
 
 const SOCIALS: Social[] = [
-  { label: "Email", href: "mailto:hari1729@nmsu.edu", Icon: MailIcon },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
   { label: "GitHub", href: "https://github.com/Hariprashad-Ravikumar", Icon: GitHubIcon },
   {
@@ -22,6 +22,13 @@ const AVAILABLE_SOCIALS: Array<Social & { href: string }> = SOCIALS.filter(
 export default function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <ul aria-label="Contact and profiles" className={`flex flex-wrap items-center gap-x-5 ${className}`}>
+      <li>
+        {/* The address is shown only after a human check (EmailReveal). */}
+        <EmailReveal className="press inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--ink-500)] transition-colors hover:text-[var(--ink-900)]">
+          <MailIcon className="h-4 w-auto" />
+          Email
+        </EmailReveal>
+      </li>
       {AVAILABLE_SOCIALS.map(({ label, href, Icon }) => {
         const external = href.startsWith("http");
         return (

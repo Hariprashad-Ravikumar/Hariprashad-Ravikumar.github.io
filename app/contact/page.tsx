@@ -3,6 +3,7 @@ import ProfileQR from "@/components/ui/ProfileQR";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import { LinkButton } from "@/components/ui/Button";
+import EmailReveal from "@/components/ui/EmailReveal";
 import { CONTACT } from "@/content/resume";
 import { METRICS } from "@/content/metrics";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
@@ -61,10 +62,10 @@ export default function ContactPage() {
         <AIShare />
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <LinkButton href={`mailto:${CONTACT.email}`} variant="primary">
+          <EmailReveal variant="primary">
             <MailIcon className="h-4 w-auto" />
-            {CONTACT.email}
-          </LinkButton>
+            Show email
+          </EmailReveal>
           {LINKS.map((link) => (
             <LinkButton
               key={link.label}
