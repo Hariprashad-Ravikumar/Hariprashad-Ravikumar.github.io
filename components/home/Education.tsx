@@ -56,18 +56,16 @@ export default function Education() {
                   </>
                 )}
               </span>
-              {/* Right edge column: the year range on the master's cards, the
-                  video on the PhD card, so their right edges line up. */}
-              {!isPhD && (
-                <span className="text-small shrink-0 whitespace-nowrap text-[var(--ink-500)] sm:ml-auto sm:text-right">
-                  {entry.dates}
-                </span>
-              )}
               {isPhD && (
-                <span className="w-full max-w-[320px] shrink-0 sm:ml-auto overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
+                <span className="w-full max-w-[320px] shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
                   <StageWalkVideo className="aspect-video w-full object-cover" />
                 </span>
               )}
+              {/* Year range sits last, in a fixed-width right column, so it
+                  lines up across every card whether or not there is a video. */}
+              <span className="text-small shrink-0 whitespace-nowrap text-[var(--ink-500)] sm:w-24 sm:text-right">
+                {entry.dates}
+              </span>
             </SpotlightCard>
           );
         })}
