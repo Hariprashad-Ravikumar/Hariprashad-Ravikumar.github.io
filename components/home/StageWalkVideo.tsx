@@ -16,15 +16,63 @@ export default function StageWalkVideo({ className = "" }: { className?: string 
     if (!video) return;
     video.defaultMuted = true;
     video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
     video.setAttribute("muted", "");
-    const tryPlay = () => video.play().catch(() => {});
-    tryPlay();
-    // Resume if the tab was hidden and the browser paused the clip.
-    const onVisible = () => {
-      if (document.visibilityState === "visible" && video.paused) tryPlay();
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    let onScreen = true;
+    let refusals = 0;
+    const tryPlay = () => {
+      if (document.visibilityState !== "visible" || !onScreen || !video.paused) return;
+      video.muted = true;
+      video.play().then(
+        () => {
+          refusals = 0;
+        },
+        () => {
+          /* Refused (e.g. iOS Low Power Mode): the poster stays up. */
+          refusals += 1;
+        },
+      );
     };
+    tryPlay();
+
+    // Resume whenever Safari or the OS paused the clip: tab hidden and shown
+    // again, a theme switch, the card scrolling back into view, or a stray
+    // pause (there are no controls, so no pause comes from the visitor).
+    const onVisible = () => tryPlay();
+    const onPause = () => {
+      // Don't spin if the browser keeps refusing; the events above still retry.
+      if (refusals < 3) window.setTimeout(tryPlay, 150);
+    };
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
     document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", onVisible);
+    window.addEventListener("themechange", onVisible);
+    scheme.addEventListener("change", onVisible);
+    video.addEventListener("pause", onPause);
+    video.addEventListener("canplay", onVisible);
+
+    const io =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(([entry]) => {
+            onScreen = entry.isIntersecting;
+            tryPlay();
+          })
+        : null;
+    io?.observe(video);
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pageshow", onVisible);
+      window.removeEventListener("themechange", onVisible);
+      scheme.removeEventListener("change", onVisible);
+      video.removeEventListener("pause", onPause);
+      video.removeEventListener("canplay", onVisible);
+      io?.disconnect();
+    };
   }, []);
 
   return (
@@ -35,7 +83,7 @@ export default function StageWalkVideo({ className = "" }: { className?: string 
       loop
       playsInline
       disablePictureInPicture
-      preload="metadata"
+      preload="auto"
       poster="/video/phd-stage-walk-poster.jpg"
       aria-label="Hariprashad Ravikumar crossing the stage and being hooded by Dr. Michael Engelhardt at the New Mexico State University commencement, December 11, 2026"
       className={className}

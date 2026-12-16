@@ -11,6 +11,19 @@ type SpotlightCardProps<T extends ElementType> = {
   className?: string;
 } & Omit<ComponentPropsWithoutRef<T>, "children" | "as" | "className">;
 
+/* motion.create must not run on every render: a new component type each
+   time makes React remount the whole subtree (which also restarts media such
+   as the stage-walk video). Cache one motion component per tag. */
+const makeMotion = (tag: ElementType) => motion.create(tag);
+const MOTION_TAGS = new Map<ElementType, ReturnType<typeof makeMotion>>();
+function motionFor(tag: ElementType) {
+  const cached = MOTION_TAGS.get(tag);
+  if (cached) return cached;
+  const created = makeMotion(tag);
+  MOTION_TAGS.set(tag, created);
+  return created;
+}
+
 export default function SpotlightCard<T extends ElementType = "div">({
   children,
   as,
@@ -18,7 +31,7 @@ export default function SpotlightCard<T extends ElementType = "div">({
   ...rest
 }: SpotlightCardProps<T>) {
   const ref = useSpotlight<HTMLElement>();
-  const MotionTag = motion.create((as ?? "div") as ElementType);
+  const MotionTag = motionFor((as ?? "div") as ElementType);
 
   return (
     <MotionTag
