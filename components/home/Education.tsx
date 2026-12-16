@@ -8,11 +8,17 @@ const NMSU_LOGO = (
   <img src="/images/nmsu/NMSU_Logo.svg" alt="New Mexico State University logo" className="h-full w-full object-contain" />
 );
 
-// TODO(hari): swap in the official NIT Jalandhar logo once it is in the repo.
-const NITJ_MARK = (
-  <span aria-hidden="true" className="text-small font-semibold tracking-wide text-[var(--ink-700)]">
-    NITJ
-  </span>
+const NITJ_LOGO = (
+  <picture>
+    <source srcSet="/images/nitj/NITJ_Logo.webp" type="image/webp" />
+    <img
+      src="/images/nitj/NITJ_Logo.png"
+      alt="Dr. B. R. Ambedkar National Institute of Technology Jalandhar logo"
+      width={285}
+      height={285}
+      className="h-full w-full object-contain"
+    />
+  </picture>
 );
 
 /** Degrees in physics only (the BSc stays on the résumé page). Wording and
@@ -20,7 +26,7 @@ const NITJ_MARK = (
 const PHYSICS_DEGREES = EDUCATION.filter((e) => /^(PhD|MS|MSc) Physics$/.test(e.degree));
 
 function logoFor(org: string): ReactNode {
-  return org.startsWith("New Mexico State University") ? NMSU_LOGO : NITJ_MARK;
+  return org.startsWith("New Mexico State University") ? NMSU_LOGO : NITJ_LOGO;
 }
 
 export default function Education() {
@@ -50,9 +56,15 @@ export default function Education() {
                   </>
                 )}
               </span>
-              {!isPhD && <span className="text-small shrink-0 text-[var(--ink-500)]">{entry.dates}</span>}
+              {/* Right edge column: the year range on the master's cards, the
+                  video on the PhD card, so their right edges line up. */}
+              {!isPhD && (
+                <span className="text-small shrink-0 whitespace-nowrap text-[var(--ink-500)] sm:ml-auto sm:text-right">
+                  {entry.dates}
+                </span>
+              )}
               {isPhD && (
-                <span className="w-full max-w-[320px] shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
+                <span className="w-full max-w-[320px] shrink-0 sm:ml-auto overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
                   <StageWalkVideo className="aspect-video w-full object-cover" />
                 </span>
               )}
