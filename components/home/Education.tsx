@@ -45,8 +45,8 @@ export default function Education() {
                 {logoFor(entry.org)}
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-body font-semibold text-[var(--ink-900)]">
-                  {isPhD ? "Physics PhD" : entry.degree}
+                <span className="text-body font-bold text-[var(--ink-900)]">
+                  {entry.degree.replace(/^(\S+) Physics$/, "$1 in Physics")}
                 </span>
                 <span className="text-small text-[var(--ink-500)]">{entry.org}</span>
                 {isPhD && (
