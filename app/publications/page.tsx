@@ -47,19 +47,21 @@ export default function PublicationsPage() {
           <h2 className="text-h2 text-[var(--ink-900)]">Peer-Reviewed Publications</h2>
           <ul>
             {PEER_REVIEWED.map((pub) => (
-              <PubEntry key={pub.title} pub={pub} showCredibility />
+              <PubEntry key={pub.title} pub={pub} showCredibility={pub.bibliographic?.journal === "Physical Review D"} />
             ))}
           </ul>
         </Reveal>
 
-        <Reveal as="section" className="mt-7" delay={0.05}>
-          <h2 className="text-h2 text-[var(--ink-900)]">Preprints</h2>
-          <ul>
-            {PREPRINTS.map((pub) => (
-              <PubEntry key={pub.title} pub={pub} />
-            ))}
-          </ul>
-        </Reveal>
+        {PREPRINTS.length > 0 && (
+          <Reveal as="section" className="mt-7" delay={0.05}>
+            <h2 className="text-h2 text-[var(--ink-900)]">Preprints</h2>
+            <ul>
+              {PREPRINTS.map((pub) => (
+                <PubEntry key={pub.title} pub={pub} />
+              ))}
+            </ul>
+          </Reveal>
+        )}
 
         <Reveal as="section" className="mt-7" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">In Preparation</h2>

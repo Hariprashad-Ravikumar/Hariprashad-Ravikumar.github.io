@@ -34,19 +34,29 @@ export const PEER_REVIEWED: Publication[] = [
       { label: "arXiv", href: "https://arxiv.org/abs/2601.19251" },
     ],
   },
-];
-
-export const PRD_DOI_URL = "https://journals.aps.org/prd/abstract/10.1103/prlq-4j1l";
-
-export const PREPRINTS: Publication[] = [
   {
     authors: "Ravikumar, H. & Ji, C.-R. (2026).",
     title:
       "Interpolating conformal algebra in (3+1) dimensions between the instant form and the light-front form of relativistic dynamics.",
-    venue: "arXiv:2609.36297 [hep-th].",
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.36297" }],
+    venue: "Foundations 6(4), 48. MDPI.",
+    bibliographic: {
+      authorNames: ["Hariprashad Ravikumar", "Chueng-Ryong Ji"],
+      year: "2026",
+      journal: "Foundations",
+      volume: "6",
+      articleNumber: "48",
+      doi: "10.3390/foundations6040048",
+    },
+    links: [
+      { label: "DOI", href: "https://www.mdpi.com/4259600" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2609.36297" },
+    ],
   },
 ];
+
+export const PRD_DOI_URL = "https://journals.aps.org/prd/abstract/10.1103/prlq-4j1l";
+
+export const PREPRINTS: Publication[] = [];
 
 export const IN_PREPARATION: string[] = [
   "Ravikumar, H. et al. Analytical modeling of grain magnetization dynamics in Heat-Assisted Magnetic Recording. Manuscript in preparation for IEEE Transactions on Magnetics.",
