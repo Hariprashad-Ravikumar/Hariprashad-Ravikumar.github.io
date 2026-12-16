@@ -7,7 +7,7 @@ import katex from "katex";
  * runs in server components at build time.
  */
 export default function MathText({ text }: { text: string }) {
-  const parts = text.split(/(\\\([^)]*\\\))/g);
+  const parts = text.split(/(\\\(.*?\\\))/g);
 
   return (
     <>

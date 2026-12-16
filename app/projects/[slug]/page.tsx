@@ -36,7 +36,7 @@ const SEO_OVERRIDES: Partial<Record<CaseStudySlug, { title: string; description:
 // single-line title used by every other case study.
 const H1_OVERRIDES: Partial<Record<CaseStudySlug, { line1: string; line2: string; org: string }>> = {
   "wd-internship-2026": {
-    line1: "Intern – Media Test Engineering",
+    line1: "Media Test Engineering Intern",
     line2: "(HAMR Modeling & Simulation)",
     org: "Western Digital, San Jose, CA, USA",
   },

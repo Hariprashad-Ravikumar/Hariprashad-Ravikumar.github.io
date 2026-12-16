@@ -1,7 +1,33 @@
-import AIShare from "@/components/ui/AIShare";
 import Container from "@/components/layout/Container";
 import PubEntry from "@/components/content/PubEntry";
 import Reveal from "@/components/ui/Reveal";
+
+/** Splits "Authors (Year). Title. Rest" so every entry on the page bolds its
+ * title the same way the peer-reviewed entries do. */
+function Citation({ text, href, linkLabel }: { text: string; href?: string; linkLabel?: string }) {
+  const m = text.match(/^(.+?(?:\(\d{4}\)\.|et al\.))\s+(.+?\.)\s+(.*)$/);
+  return (
+    <li className="border-t border-[var(--glass-border)] py-4">
+      <p className="text-body text-[var(--ink-900)]">
+        {m ? (
+          <>
+            {m[1]} <span className="font-semibold">{m[2]}</span>{" "}
+            <span className="text-[var(--ink-700)]">{m[3]}</span>
+          </>
+        ) : (
+          text
+        )}
+      </p>
+      {href && (
+        <div className="mt-2 text-sm font-medium text-[var(--brand-500)]">
+          <a href={encodeURI(href)} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            {linkLabel ?? "Link"}
+          </a>
+        </div>
+      )}
+    </li>
+  );
+}
 import { CONFERENCE, IN_PREPARATION, PEER_REVIEWED, PREPRINTS, THESES } from "@/content/publications";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 
@@ -39,13 +65,15 @@ export default function PublicationsPage() {
   return (
     <Container>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articles).replace(/</g, "\\u003c") }} />
-      <div className="py-10 md:py-14">
+      <div className="max-w-4xl py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Publications</h1>
-        <AIShare />
+        <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
+          Peer-reviewed papers, work in progress, conference contributions, and theses.
+        </p>
 
-        <Reveal as="section" className="mt-7">
+        <Reveal as="section" className="mt-10">
           <h2 className="text-h2 text-[var(--ink-900)]">Peer-Reviewed Publications</h2>
-          <ul>
+          <ul className="mt-4">
             {PEER_REVIEWED.map((pub) => (
               <PubEntry key={pub.title} pub={pub} showCredibility />
             ))}
@@ -53,9 +81,9 @@ export default function PublicationsPage() {
         </Reveal>
 
         {PREPRINTS.length > 0 && (
-          <Reveal as="section" className="mt-7" delay={0.05}>
+          <Reveal as="section" className="mt-10" delay={0.05}>
             <h2 className="text-h2 text-[var(--ink-900)]">Preprints</h2>
-            <ul>
+            <ul className="mt-4">
               {PREPRINTS.map((pub) => (
                 <PubEntry key={pub.title} pub={pub} />
               ))}
@@ -63,35 +91,29 @@ export default function PublicationsPage() {
           </Reveal>
         )}
 
-        <Reveal as="section" className="mt-7" delay={0.05}>
+        <Reveal as="section" className="mt-10" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">In Preparation</h2>
-          <ul className="flex flex-col gap-2">
+          <ul className="mt-4">
             {IN_PREPARATION.map((citation) => (
-              <li key={citation} className="text-body prose-measure border-t border-[var(--glass-border)] pt-2 text-[var(--ink-700)]">
-                {citation}
-              </li>
+              <Citation key={citation} text={citation} />
             ))}
           </ul>
         </Reveal>
 
-        <Reveal as="section" className="mt-7" delay={0.05}>
+        <Reveal as="section" className="mt-10" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">Conference</h2>
-          <ul className="flex flex-col gap-2">
+          <ul className="mt-4">
             {CONFERENCE.map((entry) => (
-              <li key={entry.citation} className="text-body prose-measure border-t border-[var(--glass-border)] pt-2 text-[var(--ink-700)]">
-                {entry.citation}
-              </li>
+              <Citation key={entry.citation} text={entry.citation} href={entry.href} linkLabel={entry.linkLabel} />
             ))}
           </ul>
         </Reveal>
 
-        <Reveal as="section" className="mt-7" delay={0.05}>
+        <Reveal as="section" className="mt-10" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">Theses</h2>
-          <ul className="flex flex-col gap-2">
+          <ul className="mt-4">
             {THESES.map((entry) => (
-              <li key={entry.citation} className="text-body prose-measure border-t border-[var(--glass-border)] pt-2 text-[var(--ink-700)]">
-                {entry.citation}
-              </li>
+              <Citation key={entry.citation} text={entry.citation} />
             ))}
           </ul>
         </Reveal>

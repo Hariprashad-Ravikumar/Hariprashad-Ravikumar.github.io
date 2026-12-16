@@ -68,10 +68,13 @@ export const IN_PREPARATION: string[] = [
   "Ravikumar, H. et al. Analytical modeling of grain magnetization dynamics in Heat-Assisted Magnetic Recording. Manuscript in preparation for IEEE Transactions on Magnetics.",
 ];
 
-export const CONFERENCE: { citation: string; href?: string }[] = [
+export const CONFERENCE: { citation: string; href?: string; linkLabel?: string }[] = [
   {
     citation:
       "Ji, C.-R., Dahiya, H., & Ravikumar, H. (2021). Interpolating conformal algebra between the instant form and the front form of relativistic dynamics. Light Cone 2021: Physics of Hadrons on the Light Front, Jeju Island, South Korea.",
+    // The talk slides already hosted under public/talks/.
+    href: "/talks/Interpolating_conformal_algebra_between_the_instant_form_and_the_front_form_of_relativistic_dynamics__Light_Cone_2021_PRESENTATION__HARI (2).pdf",
+    linkLabel: "Slides",
   },
 ];
 

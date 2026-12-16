@@ -1,4 +1,3 @@
-import AIShare from "@/components/ui/AIShare";
 import ProfileQR from "@/components/ui/ProfileQR";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
@@ -53,7 +52,6 @@ export default function ContactPage() {
           Happy to connect about applied AI and research engineering.
         </p>
 
-        <AIShare />
 
         <div className="mt-6 flex flex-wrap gap-3">
           <EmailReveal variant="primary">

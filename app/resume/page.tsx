@@ -1,4 +1,3 @@
-import AIShare from "@/components/ui/AIShare";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { LinkButton } from "@/components/ui/Button";
@@ -50,7 +49,6 @@ export default function ResumePage() {
             </p>
           </div>
 
-          <AIShare />
 
           <ResumeSection id="industry" title="Industry Experience">
             {INDUSTRY_EXPERIENCE.map((role) => (

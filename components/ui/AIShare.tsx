@@ -7,7 +7,9 @@ import { aiProviderUrl, extractAIContext } from "@/lib/ai-context";
 import { SITE_URL } from "@/lib/seo";
 import { ICONS } from "@/components/ui/brand-icons";
 
-const actionClass = "material-trim inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-[var(--ink-700)] transition-colors hover:bg-[var(--glass-trim-bg-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-500)] disabled:opacity-60";
+// Compact footer row: quiet text links, not buttons, so it never competes
+// with page content.
+const actionClass = "inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--ink-500)] transition-colors hover:text-[var(--brand-900)] hover:underline disabled:opacity-60";
 
 export default function AIShare() {
   const pathname = usePathname();
@@ -42,35 +44,29 @@ export default function AIShare() {
   }
 
   return (
-    <div data-ai-exclude data-ai-share className="my-5 min-w-0 text-[var(--ink-700)]">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="w-full text-sm text-[var(--ink-500)] sm:w-auto">Explore my work with</span>
-        <div className="flex flex-wrap items-center gap-2">
-          <a className={actionClass} aria-label="ChatGPT (opens in a new tab)" href={aiProviderUrl("chatgpt", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "chatgpt")}>
-            <svg aria-hidden="true" viewBox={ICONS.openai.viewBox} fill="currentColor" className="h-5 w-5">
-              {ICONS.openai.paths.map((p, i) => (
-                <path key={i} d={p.d} />
-              ))}
-            </svg>
-            ChatGPT
-          </a>
-          <a className={actionClass} aria-label="Claude (opens in a new tab)" href={aiProviderUrl("claude", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "claude")}>
-            <Image src="/images/brands/claude-spark.svg" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
-            Claude
-          </a>
-          <button type="button" onClick={() => copy()} disabled={copying} className={actionClass}>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="8" y="8" width="12" height="12" rx="2" />
-              <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
-            </svg>
-            {copying ? "Copying…" : "Copy page"}
-          </button>
-        </div>
+    <div data-ai-exclude data-ai-share className="min-w-0 text-sm text-[var(--ink-500)]">
+      <div className="flex flex-wrap items-center gap-x-4">
+        <span>Ask an AI about this page:</span>
+        <a className={actionClass} aria-label="ChatGPT (opens in a new tab)" href={aiProviderUrl("chatgpt", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "chatgpt")}>
+          <svg aria-hidden="true" viewBox={ICONS.openai.viewBox} fill="currentColor" className="h-3.5 w-3.5">
+            {ICONS.openai.paths.map((p, i) => (
+              <path key={i} d={p.d} />
+            ))}
+          </svg>
+          ChatGPT
+        </a>
+        <a className={actionClass} aria-label="Claude (opens in a new tab)" href={aiProviderUrl("claude", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "claude")}>
+          <Image src="/images/brands/claude-spark.svg" alt="" width={14} height={14} className="h-3.5 w-3.5 object-contain" />
+          Claude
+        </a>
+        <button type="button" onClick={() => copy()} disabled={copying} className={actionClass}>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="8" y="8" width="12" height="12" rx="2" />
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+          </svg>
+          {copying ? "Copying…" : "Copy page text"}
+        </button>
       </div>
-      <details className="mt-1 max-w-2xl text-xs text-[var(--ink-500)]">
-        <summary className="min-h-11 w-fit cursor-pointer rounded py-3">How it works</summary>
-        <p className="pb-2 leading-relaxed">ChatGPT and Claude open in a new tab with this page’s link and a summary prompt. You can also paste the text if another assistant cannot read the page.</p>
-      </details>
       <p role="status" aria-live="polite" className="text-xs empty:hidden">{status}</p>
       {fallback && <label className="mt-3 block max-w-2xl text-sm">Page context
         <textarea readOnly value={fallback} onFocus={event => event.target.select()} rows={10} className="material-trim mt-2 w-full rounded-lg p-3 text-sm text-[var(--ink-900)] focus-visible:outline-2 focus-visible:outline-[var(--brand-500)]" />

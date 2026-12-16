@@ -1,6 +1,7 @@
 import Container from "./Container";
 import CopyrightYear from "./CopyrightYear";
 import EmailReveal from "@/components/ui/EmailReveal";
+import AIShare from "@/components/ui/AIShare";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import {
   ArxivIcon,
@@ -11,7 +12,6 @@ import {
   InspireHEPIcon,
   LinkedInIcon,
   MailIcon,
-  NextjsIcon,
   OrcidIcon,
   ResearchGateIcon,
 } from "@/components/ui/brand-icons";
@@ -35,13 +35,27 @@ const LINKS = [
   { label: "arXiv", href: "https://arxiv.org/abs/2601.19251", Icon: ArxivIcon },
 ];
 
+/** Next.js mark drawn as the solid circle with a cut-out "N", so it reads
+ * as the logo at 16px instead of a grey dot. Colors follow the theme. */
+function NextLogo() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 shrink-0">
+      <circle cx="12" cy="12" r="12" fill="var(--ink-900)" />
+      <path d="M8.2 7.2h1.7l6.4 9.1-1.2.9-5.2-7.4v7.1H8.2V7.2z" fill="var(--surface-0)" />
+      <path d="M14.4 7.2h1.6v6.6l-1.6-2.2V7.2z" fill="var(--surface-0)" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="border-t border-[var(--glass-border)] py-8">
       <Container>
         <div className="flex flex-col gap-4 text-sm text-[var(--ink-500)]">
           <p>© <CopyrightYear /> Hariprashad Ravikumar</p>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
+          {/* Even columns on phone and tablet so no link is left alone on a
+              row; one line from lg up. */}
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 sm:grid-cols-5 lg:flex lg:flex-wrap lg:gap-x-5">
             <EmailReveal className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline">
               <MailIcon className="h-3.5 w-auto" />
               Email
@@ -67,10 +81,11 @@ export default function Footer() {
               ),
             )}
           </nav>
+          <AIShare />
           <p className="flex flex-wrap items-center gap-x-1.5">
             <span className="inline-flex items-center gap-1.5">
               <span>Built with</span>
-              <NextjsIcon className="h-3.5 w-auto shrink-0" />
+              <NextLogo />
               <span>Next.js.</span>
             </span>
             <a

@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "fra
 import Container from "./Container";
 import Picture from "@/components/ui/Picture";
 import { springDefault, springPress } from "@/lib/springs";
-import { useSpotlight } from "@/lib/useSpotlight";
 import ThemeToggle from "./ThemeToggle";
 import CommandMenu, { SearchButton } from "./CommandMenu";
 
@@ -27,27 +26,37 @@ const SCROLL_RAMP = 80;
 
 const MotionLink = motion.create(Link);
 
-/** A glass-tinted nav link — always has its own tint+border so it stays
- * legible regardless of what's behind Nav's own (near-transparent) chrome.
- * Hover deepens the tint and shifts the border to the accent hue, with the
- * existing pointer-driven spotlight glow layered on top; the active page
- * gets a brand-tinted border instead. */
+/** Plain text nav link, Apple style: no box. Hover gives a faint tint;
+ * the current page gets a soft filled pill so you can see where you are. */
 function NavPill({ href, label, active }: { href: string; label: string; active: boolean }) {
-  const ref = useSpotlight<HTMLAnchorElement>();
   return (
     <MotionLink
-      ref={ref}
       href={href}
       aria-current={active ? "page" : undefined}
       whileTap={{ scale: 0.96 }}
       transition={springPress}
-      className={`nav-pill material-trim spotlight text-vibrant inline-flex min-h-11 items-center rounded-[var(--r-sm)] px-3 text-sm transition-colors ${
-        active ? "text-[var(--brand-900)]" : "text-[var(--ink-500)]"
+      className={`nav-pill inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors ${
+        active ? "text-[var(--ink-900)]" : "text-[var(--ink-500)] hover:text-[var(--ink-900)]"
       }`}
     >
       {label}
     </MotionLink>
   );
+}
+
+/** Pathnames come back with a trailing slash (trailingSlash: true), while
+ * LINKS have none; compare without it. Case studies count as Projects,
+ * except the WD one, which is Work Experience. */
+function normalize(path: string) {
+  return path.replace(/\/+$/, "") || "/";
+}
+function isActive(pathname: string, href: string) {
+  const p = normalize(pathname);
+  if (p === href) return true;
+  if (href === "/projects") {
+    return p.startsWith("/projects/") && !p.startsWith("/projects/wd-internship-2026");
+  }
+  return false;
 }
 
 export default function Nav() {
@@ -57,8 +66,8 @@ export default function Nav() {
   const rawProgress = useTransform(scrollY, [0, SCROLL_RAMP], [0, 1], { clamp: true });
   const progress = useSpring(rawProgress, springDefault);
 
-  const backdropBlur = useTransform(progress, (v) => `blur(${v * 40}px) saturate(180%)`);
-  const backgroundOpacity = useTransform(progress, [0, 1], [0, 0.05]);
+  const backdropBlur = useTransform(progress, (v) => `blur(${v * 24}px) saturate(${100 + v * 20}%)`);
+  const backgroundOpacity = useTransform(progress, [0, 1], [0, 0.82]);
   const borderOpacity = useTransform(progress, [0, 1], [0, 0.55]);
   const shadowOpacity = useTransform(progress, [0, 1], [0, 1]);
 
@@ -106,7 +115,7 @@ export default function Nav() {
             <ul className="hidden items-center gap-1 lg:flex">
               {LINKS.map((link) => (
                 <li key={link.href}>
-                  <NavPill href={link.href} label={link.label} active={pathname === link.href} />
+                  <NavPill href={link.href} label={link.label} active={isActive(pathname, link.href)} />
                 </li>
               ))}
               <li aria-hidden="true" className="mx-2 h-6 w-px bg-[var(--line)]" />
@@ -124,17 +133,17 @@ export default function Nav() {
               aria-label="Toggle menu"
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)]"
+              className="material-trim flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)]"
             >
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-[5px]">
                 <span
-                  className={`h-0.5 w-6 bg-[var(--ink-900)] transition-transform duration-200 ${open ? "translate-y-2 rotate-45" : ""}`}
+                  className={`h-0.5 w-5 bg-[var(--ink-900)] transition-transform duration-200 ${open ? "translate-y-[7px] rotate-45" : ""}`}
                 />
                 <span
-                  className={`h-0.5 w-6 bg-[var(--ink-900)] transition-opacity duration-200 ${open ? "opacity-0" : ""}`}
+                  className={`h-0.5 w-5 bg-[var(--ink-900)] transition-opacity duration-200 ${open ? "opacity-0" : ""}`}
                 />
                 <span
-                  className={`h-0.5 w-6 bg-[var(--ink-900)] transition-transform duration-200 ${open ? "-translate-y-2 -rotate-45" : ""}`}
+                  className={`h-0.5 w-5 bg-[var(--ink-900)] transition-transform duration-200 ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
                 />
               </div>
             </button>

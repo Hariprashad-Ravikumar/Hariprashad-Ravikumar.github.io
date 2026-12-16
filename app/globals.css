@@ -259,6 +259,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Always reserve the scrollbar's space so short pages (Contact, 404) don't
+     shift the header sideways compared with long ones. */
+  scrollbar-gutter: stable;
   /* clip (not hidden) avoids the overflow-x/overflow-y pairing rule that
      forces overflow-y to auto, which would break position:sticky descendants. */
   overflow-x: clip;
@@ -332,6 +335,19 @@ body {
    large unused space in every section without a figure. */
 .prose-measure {
   max-width: 100%;
+}
+
+/* JetBrains Mono's coding ligatures turn "C++" into one glyph and "->"
+   into an arrow; tags and metrics are prose, so show the plain characters. */
+.font-mono,
+code,
+kbd,
+pre,
+samp,
+.text-mono-metric,
+.text-eyebrow {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
 }
 
 /* Body text is always left-aligned, never justified. */
@@ -528,16 +544,14 @@ p {
   transform: translateX(120%);
 }
 
-/* Nav pills: hover deepens the tint + shifts the border to the accent hue
-   (the pointer-driven "color flow" — paired with .spotlight's cursor glow);
-   the active page gets a brand-tinted border instead (wayfinding). */
+/* Nav links: plain text. Hover adds a faint tint; the current page gets a
+   soft filled pill (wayfinding without a box around every link). */
 .nav-pill:hover,
 .nav-pill:focus-visible {
-  border-color: var(--accent-500);
-  background: var(--glass-trim-bg-hover);
+  background: color-mix(in srgb, var(--ink-900) 6%, transparent);
 }
 .nav-pill[aria-current="page"] {
-  border-color: var(--brand-500);
+  background: color-mix(in srgb, var(--brand-500) 14%, transparent);
 }
 
 /* Scroll-edge effect: content fades softly into the floating chrome above it

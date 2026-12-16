@@ -1,4 +1,3 @@
-import AIShare from "@/components/ui/AIShare";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import Card from "@/components/ui/Card";
@@ -28,7 +27,7 @@ const THRUSTS = [
   {
     title: "Nucleon Electric Dipole Moments",
     meta: "Collaboration with Los Alamos National Laboratory",
-    body: `Parallelized C++/CUDA kernels on NERSC Perlmutter; ${METRICS.computeHours.value} via custom SLURM workflows.`,
+    body: `Parallelized C++/CUDA kernels on NERSC Perlmutter that speed up multi-terabyte lattice calculations of nucleon electric dipole moments, run through custom SLURM workflows over ${METRICS.computeHours.value} CPU/GPU hours.`,
     tags: ["CUDA", "SLURM", "NERSC Perlmutter"],
     figuresKey: "nucleon-edm",
   },
@@ -54,21 +53,20 @@ export default function ResearchPage() {
     <Container>
       <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Research</h1>
-        <p className="text-body prose-measure mt-3 text-[var(--ink-700)]">
+        <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
           I work at the intersection of quantum field theory and large-scale computation, using
           GPU-accelerated HPC and machine learning to extract physics from simulations that produce
           terabytes of noisy data.
         </p>
 
-        <AIShare />
 
-        <Reveal as="div" className="prose-measure mt-6 flex flex-col gap-4">
+        <Reveal as="div" className="mt-6 flex max-w-3xl flex-col gap-4">
           <p className="text-body text-[var(--ink-700)]">
-            I earned my PhD in theoretical particle physics from New Mexico State University, USA,
-            in December 2026, specializing in the application of GPU-accelerated high-performance
-            computing (HPC) and machine learning to fundamental physics problems. My work focused on studying the
-            intrinsic motion of quarks and gluons and exploring Beyond Standard Model (BSM) physics
-            through large-scale simulation quantum field theory and symmetries.
+            I earned my PhD in computational physics from New Mexico State University, USA, in
+            December 2026, working on particle physics with GPU-accelerated high-performance computing
+            (HPC) and machine learning. My work focused on the intrinsic motion of quarks and gluons
+            and on Beyond Standard Model (BSM) physics, through large-scale simulations of quantum
+            field theory and its symmetries.
           </p>
           <p className="text-body text-[var(--ink-700)]">
             My PhD research under{" "}
@@ -82,7 +80,7 @@ export default function ResearchPage() {
             </a>{" "}
             focused on lattice quantum chromodynamics (QCD) calculations of Transverse Momentum
             Dependent Parton Distribution Functions (TMDs). To achieve this, I built an end-to-end
-            machine learning pipeline to process over {METRICS.observables.value} multidimensional
+            machine learning pipeline to process {METRICS.observables.value} multidimensional
             observables from Monte Carlo simulations, achieving {METRICS.accuracy.value} predictive
             accuracy using symbolic regression (PySR). To handle the multi-terabyte datasets, I
             developed GPU-accelerated CUDA C++ pipelines that reduced data processing time by{" "}
@@ -100,7 +98,7 @@ export default function ResearchPage() {
             calculations in lattice quantum chromodynamics.
           </p>
           <p className="text-body text-[var(--ink-700)]">
-            Recently, as a Modeling and Simulation Intern at <strong>Western Digital</strong>, I
+            During my internship at <strong>Western Digital</strong> (Media Test Engineering, HAMR Modeling &amp; Simulation), I
             applied my computational physics and software engineering expertise to next-generation
             Heat-Assisted Magnetic Recording (HAMR) technology. I developed a closed-form analytical
             model from first principles to evaluate write behavior and predict adjacent track erasure
@@ -120,11 +118,10 @@ export default function ResearchPage() {
             relativistic symmetry constraints.
           </p>
           <p className="text-body text-[var(--ink-700)]">
-            With my PhD completed in December 2026, my background provides a
-            unique blend of deep physics intuition and hands-on expertise in C++/CUDA, parallel
-            computing, and machine learning. I am driven to apply these skills to solve complex,
-            data-intensive challenges and contribute to cutting-edge scientific and technical
-            advancements in the industry.
+            Across these projects, the common thread is the same: turning large, noisy simulation
+            data into results that can be trusted, with C++/CUDA, parallel computing, and machine
+            learning doing the heavy lifting and careful statistics deciding what the numbers
+            mean.
           </p>
         </Reveal>
 
@@ -135,23 +132,31 @@ export default function ResearchPage() {
                 <h2 className="text-h3 text-[var(--ink-900)]">{thrust.title}</h2>
                 <p className="text-small text-[var(--ink-500)]">{thrust.meta}</p>
                 <p className="text-body text-[var(--ink-700)]">{thrust.body}</p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
                   {thrust.tags.map((tag) => (
                     <Tag key={tag}>{tag}</Tag>
                   ))}
                 </div>
-                {thrust.credibility && <JournalCredibility />}
+                {thrust.credibility && (
+                  <div className="flex flex-col gap-2">
+                    <JournalCredibility journal="prd" />
+                    <JournalCredibility journal="foundations" />
+                  </div>
+                )}
                 <FigureCluster figures={RESEARCH_FIGURES[thrust.figuresKey]} />
               </Card>
             </Reveal>
           ))}
         </div>
 
-        <p className="mt-7">
-          <Link href="/talks/" className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--brand-500)] underline-offset-4 hover:underline">
-            See all talks
+        <div className="mt-8 flex flex-wrap gap-x-6 border-t border-[var(--glass-border)] pt-4 text-sm font-medium">
+          <Link href="/publications/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline">
+            Publications →
           </Link>
-        </p>
+          <Link href="/talks/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline">
+            Talks →
+          </Link>
+        </div>
       </div>
     </Container>
   );

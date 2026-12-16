@@ -7,7 +7,7 @@
 
 export const INDUSTRY_EXPERIENCE = [
   {
-    role: "Modeling & Simulation Intern",
+    role: "Media Test Engineering Intern (HAMR Modeling & Simulation)",
     org: "Western Digital, San Jose, CA",
     dates: "May–August 2026",
     bullets: [
@@ -27,7 +27,7 @@ export const EDUCATION = [
     degree: "MSc Physics",
     org: "National Institute of Technology Jalandhar, Punjab, India",
   },
-  { dates: "2015 – 2018", degree: "BSc Physics", org: "Dr.N.G.P. Arts and Science College, Coimbatore, India" },
+  { dates: "2015 – 2018", degree: "BSc Physics", org: "Dr. N.G.P. Arts and Science College, Coimbatore, India" },
 ];
 
 /** §10.2 Tech Stack groupings — the only place these lists are defined. */
@@ -35,7 +35,7 @@ export const TECHNICAL_SKILLS = [
   { group: "Languages", items: ["Python", "C++", "CUDA", "Lua", "Bash", "JavaScript/TypeScript", "LaTeX"] },
   {
     group: "ML & Scientific",
-    items: ["PyTorch", "TensorFlow", "Scikit-learn", "SciPy", "NumPy", "pandas", "PySR", "Physics-Informed ML"],
+    items: ["PyTorch", "TensorFlow", "scikit-learn", "SciPy", "NumPy", "pandas", "PySR", "Physics-Informed ML"],
   },
   { group: "HPC & Parallel", items: ["MPI", "OpenMP", "SLURM", "Multi-GPU", "cuFFT", "NERSC Perlmutter"] },
   { group: "Web & Visualization", items: ["Dash", "Plotly", "Flask", "React", "Matplotlib", "Three.js"] },

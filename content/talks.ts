@@ -111,7 +111,7 @@ export const TALKS: Talk[] = [
     date: "Dec. 02, 2021",
     title:
       "Interpolating conformal algebra between the instant form and the front form of relativistic dynamics",
-    venue: "Light Cone 2021: Physics of Hadrons on the Light Front, Jeju Island, South Korea (online)",
+    venue: "Light Cone 2021: Physics of Hadrons on the Light Front, Jeju Island, South Korea (Online)",
     href: "/talks/Interpolating_conformal_algebra_between_the_instant_form_and_the_front_form_of_relativistic_dynamics__Light_Cone_2021_PRESENTATION__HARI (2).pdf",
     topics: ["Conformal Algebra"],
   },
@@ -188,7 +188,7 @@ export const TALKS: Talk[] = [
   },
   {
     date: "Apr. 15, 2022",
-    title: "Interpolating the conformal algebra in ultra simpler form and it's representations",
+    title: "Interpolating the conformal algebra in ultra simpler form and its representations",
     venue: "Dr. Chueng-Ryong Ji's research group meeting, North Carolina State University, USA (Online)",
     href: "https://crjiresearchgroup.wordpress.ncsu.edu/files/2022/04/Interpolating_the_conformal_algebra_in_ultra_simpler_form_and_representations__Hari_presentation_April_15_2022___Dr__Ji_meeting___Copy_.pdf",
     topics: ["Conformal Algebra"],
@@ -217,7 +217,7 @@ export const TALKS: Talk[] = [
   {
     date: "Sept. 2021",
     title: "The Poincaré Algebra Interpolation",
-    venue: "MSc thesis defense, National Institute of Technology Jalandhar, India (online)",
+    venue: "MSc thesis defense, National Institute of Technology Jalandhar, India (Online)",
     href: "/talks/The_Poincaré_Algebra_Interpolation__Dissertations_External_presentation_.pdf",
     topics: ["Conformal Algebra", "Seminars"],
   },

@@ -22,6 +22,26 @@ function dateKey(date: string): number {
   return year * 10000 + month * 100 + day;
 }
 
+const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** One date style everywhere: "Dec 4, 2026", or "Aug 2026" when only the
+ * month is known. No periods, no leading zeros. */
+function formatDate(date: string): string {
+  const year = yearOf(date);
+  const m = MONTHS.indexOf(date.trim().slice(0, 3).toLowerCase());
+  const day = date.match(/\b(\d{1,2}),/)?.[1];
+  if (m < 0) return date;
+  return day ? `${SHORT[m]} ${Number(day)}, ${year}` : `${SHORT[m]} ${year}`;
+}
+
+/** "[Presented to 50+ …], PhD Expo 2026" → venue + audience line. */
+function splitVenue(venue: string): { venue: string; audience?: string } {
+  const match = venue.match(/^\[(.*?)\],\s*(.*)$/);
+  if (!match) return { venue };
+  const audience = match[1].charAt(0).toUpperCase() + match[1].slice(1);
+  return { venue: match[2], audience };
+}
+
 // Newest first; the sort is stable, so same-date talks keep their file order.
 const SORTED_TALKS = [...TALKS].sort((a, b) => dateKey(b.date) - dateKey(a.date));
 
@@ -79,33 +99,38 @@ export default function TalkList() {
         {Array.from(byYear.entries()).map(([year, talks]) => (
           <div key={year}>
             <h2 className="text-h3 text-[var(--ink-500)]">{year}</h2>
-            <ul className="mt-3 flex flex-col gap-2">
-              {talks.map((talk) => (
-                <li key={`${talk.date}-${talk.title}-${talk.venue}`} className="border-t border-[var(--glass-border)] pt-3">
-                  <p className="text-body text-[var(--ink-900)]">
-                    <strong>({talk.date})</strong>{" "}
-                    {talk.href ? (
-                      <a
-                        href={encodeURI(talk.href)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[var(--brand-500)] hover:underline"
-                      >
-                        &ldquo;
-                        <MathText text={talk.title} />
-                        &rdquo;
-                      </a>
-                    ) : (
-                      <>
-                        &ldquo;
-                        <MathText text={talk.title} />
-                        &rdquo;
-                      </>
-                    )}
-                    , {talk.venue}
-                  </p>
-                </li>
-              ))}
+            <ul className="mt-3 flex flex-col">
+              {talks.map((talk) => {
+                const { venue, audience } = splitVenue(talk.venue);
+                return (
+                  <li
+                    key={`${talk.date}-${talk.title}-${talk.venue}`}
+                    className="grid gap-x-6 gap-y-1 border-t border-[var(--glass-border)] py-4 sm:grid-cols-[8.5rem_1fr]"
+                  >
+                    <p className="text-small whitespace-nowrap text-[var(--ink-400)] tabular-nums sm:pt-0.5">
+                      {formatDate(talk.date)}
+                    </p>
+                    <div className="min-w-0 max-w-3xl">
+                      <p className="text-body font-medium text-[var(--ink-900)]">
+                        {talk.href ? (
+                          <a
+                            href={encodeURI(talk.href)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[var(--brand-500)] hover:underline"
+                          >
+                            <MathText text={talk.title} />
+                          </a>
+                        ) : (
+                          <MathText text={talk.title} />
+                        )}
+                      </p>
+                      <p className="text-small mt-1 text-[var(--ink-500)]">{venue}</p>
+                      {audience && <p className="text-small text-[var(--ink-400)]">{audience}</p>}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
