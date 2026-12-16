@@ -32,7 +32,7 @@ export default function WDSpotlight() {
         </div>
         <div>
           <p className="text-mono-metric text-[var(--brand-900)]">1</p>
-          <p className="text-small text-[var(--ink-500)]">hackathon award</p>
+          <p className="text-small text-[var(--ink-500)]">Hackathon Award</p>
         </div>
       </div>
 
