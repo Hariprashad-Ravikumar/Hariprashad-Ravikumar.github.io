@@ -57,6 +57,20 @@ export const TALKS: Talk[] = [
     topics: ["HAMR / Industry"],
   },
   {
+    date: "Dec. 04, 2026",
+    title: "Lattice QCD calculations of x-dependence of Sivers TMD",
+    venue: "Lattice Hadron Physics Collaboration (LHPC), USQCD",
+    href: "/talks/LHPC_USQCD_Lattice_QCD_calculations_of_x_dependence_of_Sivers_TMD_Hari_NMSU_Dec_4_2026.pdf",
+    topics: ["Lattice QCD"],
+  },
+  {
+    date: "Oct. 23, 2026",
+    title: "Lattice QCD calculations of x dependence of Sivers TMD",
+    venue: "PhD Final Defense, New Mexico State University, USA",
+    href: "/talks/PhD_Final_Defense_Hariprashad_Ravikumar_NMSU_Oct_23_2026.pdf",
+    topics: ["Lattice QCD", "Seminars"],
+  },
+  {
     date: "Jun. 03, 2025",
     title: "First Principles Lattice QCD Calculations of nEDMs",
     venue: "T-2 Seminar, Theoretical Division (T-2), Los Alamos National Laboratory, USA",
