@@ -65,7 +65,14 @@ export const TALKS: Talk[] = [
   },
   {
     date: "Oct. 23, 2026",
-    title: "Lattice QCD calculations of x dependence of Sivers TMD",
+    title: "Dependence of the Sivers TMD Shift on Quark Longitudinal Momentum Fraction x from Lattice QCD",
+    venue: "Dr. Chueng-Ryong Ji's research group meeting, North Carolina State University, USA (Online)",
+    href: "https://crjiresearchgroup.wordpress.ncsu.edu/files/2026/11/Hariprashad_Ravikumar_Defense_Slides_copy_for_Dr_Ji.pdf",
+    topics: ["Lattice QCD"],
+  },
+  {
+    date: "Oct. 23, 2026",
+    title: "Dependence of the Sivers TMD Shift on Quark Longitudinal Momentum Fraction x from Lattice QCD",
     venue: "PhD Final Defense, New Mexico State University, USA",
     href: "/talks/PhD_Final_Defense_Hariprashad_Ravikumar_NMSU_Oct_23_2026.pdf",
     topics: ["Lattice QCD", "Seminars"],
