@@ -162,14 +162,17 @@ export default function ResumePage() {
                       {[cert.org, cert.issued].filter(Boolean).join(" · ")}
                     </p>
                   )}
-                  {cert.credential && (
+                  {cert.credentialId && (
+                    <p className="text-small text-[var(--ink-500)]">Credential ID: {cert.credentialId}</p>
+                  )}
+                  {cert.href && (
                     <a
-                      href={cert.credential.href}
+                      href={cert.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-small text-[var(--brand-500)] hover:underline"
                     >
-                      {cert.credential.label}
+                      View certificate
                     </a>
                   )}
                 </li>

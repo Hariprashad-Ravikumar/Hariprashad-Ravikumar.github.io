@@ -79,28 +79,65 @@ export const AWARDS = [
   { title: "2018 IASC-INSA-NASI Summer Research Fellowship", org: "Awarded by Indian Academy of Sciences" },
 ];
 
-export const CERTIFICATIONS = [
-  {
-    title: "Google Advanced Data Analytics Professional Certificate",
-    issued: "April 2025",
-    org: "Google",
-    credential: { label: "U0HU8UKT89L4", href: "https://www.coursera.org/account/accomplishments/professional-cert/certificate/U0HU8UKT89L4" },
-  },
-  {
-    title: "Intro to Machine Learning",
-    issued: "May 2025",
-    org: "Kaggle",
-    credential: {
-      label: "View Certificate",
-      href: "https://www.kaggle.com/learn/certification/hariprashadravikumar/intro-to-machine-learning",
-    },
-  },
+type Certification = {
+  title: string;
+  org: string | null;
+  issued: string | null;
+  credentialId: string | null;
+  href: string | null;
+};
+
+/** Order and details from Hari's LinkedIn certifications (Dec 16, 2026). */
+export const CERTIFICATIONS: Certification[] = [
   {
     // Title only, per Hari (Dec 16, 2026): no issuer, status line or link.
     title: "Getting Started with Accelerated Computing in CUDA C/C++",
-    issued: null,
     org: null,
-    credential: null,
+    issued: null,
+    credentialId: null,
+    href: null,
+  },
+  {
+    title: "Advanced Learning Algorithms",
+    org: "Stanford Online (Coursera)",
+    issued: "September 2025",
+    credentialId: "XG3YT41S0PF5",
+    href: "https://www.coursera.org/account/accomplishments/records/XG3YT41S0PF5",
+  },
+  {
+    title: "Fundamentals of Accelerated Computing with CUDA Python",
+    org: "NVIDIA",
+    issued: "September 2025",
+    credentialId: "fxy9PAM8SDS_Q3KlOR6FiA",
+    href: "https://learn.nvidia.com/certificates?id=mMWLgny_SEC5DgHXY9XYEw",
+  },
+  {
+    title: "Claude with the Anthropic API",
+    org: "Anthropic",
+    issued: "September 2025",
+    credentialId: "rifournumc69",
+    href: "https://verify.skilljar.com/c/rifournumc69",
+  },
+  {
+    title: "Supervised Machine Learning: Regression and Classification",
+    org: "DeepLearning.AI (Coursera)",
+    issued: "June 2025",
+    credentialId: "WB447UAQZ7B4",
+    href: "https://www.coursera.org/account/accomplishments/verify/WB447UAQZ7B4",
+  },
+  {
+    title: "Intro to Machine Learning",
+    org: "Kaggle",
+    issued: "May 2025",
+    credentialId: null,
+    href: "https://www.kaggle.com/learn/certification/hariprashadravikumar/intro-to-machine-learning",
+  },
+  {
+    title: "Google Advanced Data Analytics Professional Certificate",
+    org: "Google (Coursera)",
+    issued: "April 2025",
+    credentialId: "U0HU8UKT89L4",
+    href: "https://www.coursera.org/account/accomplishments/professional-cert/certificate/U0HU8UKT89L4",
   },
 ];
 
