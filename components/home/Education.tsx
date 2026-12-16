@@ -39,15 +39,18 @@ export default function Education() {
                 {logoFor(entry.org)}
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-body font-semibold text-[var(--ink-900)]">{entry.degree}</span>
+                <span className="text-body font-semibold text-[var(--ink-900)]">
+                  {isPhD ? "Physics PhD" : entry.degree}
+                </span>
                 <span className="text-small text-[var(--ink-500)]">{entry.org}</span>
                 {isPhD && (
-                  <span className="text-small mt-1 text-[var(--ink-500)]">
-                    Hooded by my advisor, Dr. Michael Engelhardt · Dec 11, 2026
-                  </span>
+                  <>
+                    <span className="text-small mt-1 text-[var(--ink-700)]">Computational physics</span>
+                    <span className="text-small text-[var(--ink-500)]">Advisor: Dr. Michael Engelhardt</span>
+                  </>
                 )}
               </span>
-              <span className="text-small shrink-0 text-[var(--ink-500)]">{entry.dates}</span>
+              {!isPhD && <span className="text-small shrink-0 text-[var(--ink-500)]">{entry.dates}</span>}
               {isPhD && (
                 <span className="w-full max-w-[320px] shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
                   <StageWalkVideo className="aspect-video w-full object-cover" />
