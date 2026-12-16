@@ -1,9 +1,11 @@
 /**
  * Cloudflare Turnstile settings for the "Show email" check.
  *
- * TURNSTILE_SITE_KEY is a public site key (safe to ship). The value below is
- * Cloudflare's documented always-pass TEST key; swap in the real key from the
- * Cloudflare dashboard (Turnstile > Add site) before this goes live.
+ * TURNSTILE_SITE_KEY is the public site key (safe to ship) of the Turnstile
+ * widget "Portfolio email reveal" (Managed mode, hostname
+ * hariprashad-ravikumar.github.io). It only works on that hostname, so the
+ * check fails on localhost; use Cloudflare's test key 1x00000000000000000000AA
+ * there.
  *
  * Note: this site is static (GitHub Pages), so the token is not verified on a
  * server. The check keeps the address out of the HTML and JS bundle and makes
@@ -12,7 +14,7 @@
  * Cloudflare Worker calling /siteverify) that returns the address only for a
  * valid token.
  */
-export const TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGzKCjLmAl3Et2ct";
 
 export const TURNSTILE_SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
