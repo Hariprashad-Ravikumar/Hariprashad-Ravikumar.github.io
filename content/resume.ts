@@ -30,7 +30,7 @@ export const INDUSTRY_EXPERIENCE = [
 ];
 
 export const EDUCATION = [
-  { dates: "2021 – Present", degree: "PhD Physics", org: "New Mexico State University, USA" },
+  { dates: "2021 – 2026", degree: "PhD Physics", org: "New Mexico State University, USA" },
   { dates: "2021 – 2024", degree: "MS Physics", org: "New Mexico State University, USA" },
   {
     dates: "2019 – 2021",
@@ -54,7 +54,7 @@ export const TECHNICAL_SKILLS = [
 
 export const RESEARCH_EXPERIENCE = [
   {
-    role: "Research Assistant, New Mexico State University (2021–Present)",
+    role: "Research Assistant, New Mexico State University (2021–2026)",
     desc: "Lattice QCD under Dr. Michael Engelhardt, including symbolic regression (PySR), high-performance computing (HPC), and theoretical modeling as part of PhD dissertation work.",
   },
   {

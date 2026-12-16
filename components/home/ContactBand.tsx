@@ -11,7 +11,7 @@ export default function ContactBand() {
     >
       <h2 className="text-h2 text-[var(--ink-900)]">Currently interviewing for full-time roles.</h2>
       <p className="text-body prose-measure mx-auto mt-4 text-[var(--ink-500)]" style={{ textAlign: "center" }}>
-        Graduating {METRICS.graduation}. Looking for ML, research, HPC or software roles in the SF Bay
+        Earned my PhD in {METRICS.graduation}. Looking for ML, research, HPC or software roles in the SF Bay
         Area. On STEM OPT; open to H-1B sponsorship.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">

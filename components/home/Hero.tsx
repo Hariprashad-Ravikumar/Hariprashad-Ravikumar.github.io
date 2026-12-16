@@ -51,7 +51,21 @@ export default function Hero() {
         >
           Hariprashad Ravikumar
         </motion.h1>
-        <motion.div variants={sectionRevealVariants} transition={sectionRevealTransition} className="mt-5">
+        <motion.p
+          variants={sectionRevealVariants}
+          transition={sectionRevealTransition}
+          className="mt-3 text-[var(--ink-700)]"
+          style={{
+            fontFamily: "var(--font-serif), Georgia, serif",
+            fontSize: "clamp(20px, 3vw, 32px)",
+            fontWeight: 500,
+            letterSpacing: "-0.015em",
+            lineHeight: 1.15,
+          }}
+        >
+          Physics PhD
+        </motion.p>
+        <motion.div variants={sectionRevealVariants} transition={sectionRevealTransition} className="mt-3">
           <p className="text-h3 font-normal text-[var(--ink-500)]">{TAGLINE}</p>
         </motion.div>
 
@@ -62,7 +76,7 @@ export default function Hero() {
         >
           At <strong className="font-semibold text-[var(--ink-900)]">Western Digital</strong> I derived
           closed-form models for heat-assisted magnetic recording and built the simulator that engineers
-          in the US and Japan now use. My PhD at New Mexico State University applies GPUs and machine
+          in the US and Japan now use. My PhD at New Mexico State University applied GPUs and machine
           learning to lattice QCD: {METRICS.observables.value} observables, CUDA C++ pipelines, and
           symbolic regression on noisy Monte Carlo data.
         </motion.p>

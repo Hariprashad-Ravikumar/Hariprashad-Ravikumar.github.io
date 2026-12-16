@@ -64,9 +64,9 @@ export default function ResearchPage() {
 
         <Reveal as="div" className="prose-measure mt-6 flex flex-col gap-4">
           <p className="text-body text-[var(--ink-700)]">
-            I&apos;m a theoretical particle physics PhD candidate at New Mexico State University, USA,
-            specializing in the application of GPU-accelerated high-performance computing (HPC) and
-            machine learning to fundamental physics problems. My work focuses on studying the
+            I earned my PhD in theoretical particle physics from New Mexico State University, USA,
+            in December 2026, specializing in the application of GPU-accelerated high-performance
+            computing (HPC) and machine learning to fundamental physics problems. My work focused on studying the
             intrinsic motion of quarks and gluons and exploring Beyond Standard Model (BSM) physics
             through large-scale simulation quantum field theory and symmetries.
           </p>
@@ -80,7 +80,7 @@ export default function ResearchPage() {
             >
               Dr. Michael Engelhardt
             </a>{" "}
-            focuses on lattice quantum chromodynamics (QCD) calculations of Transverse Momentum
+            focused on lattice quantum chromodynamics (QCD) calculations of Transverse Momentum
             Dependent Parton Distribution Functions (TMDs). To achieve this, I built an end-to-end
             machine learning pipeline to process over {METRICS.observables.value} multidimensional
             observables from Monte Carlo simulations, achieving {METRICS.accuracy.value} predictive
@@ -120,7 +120,7 @@ export default function ResearchPage() {
             relativistic symmetry constraints.
           </p>
           <p className="text-body text-[var(--ink-700)]">
-            As I anticipate defending my dissertation in December 2026, my background provides a
+            With my PhD completed in December 2026, my background provides a
             unique blend of deep physics intuition and hands-on expertise in C++/CUDA, parallel
             computing, and machine learning. I am driven to apply these skills to solve complex,
             data-intensive challenges and contribute to cutting-edge scientific and technical

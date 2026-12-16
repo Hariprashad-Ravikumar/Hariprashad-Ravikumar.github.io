@@ -31,7 +31,7 @@ export const metadata = {
   ...buildMetadata({
     title: "Hariprashad Ravikumar | Computational Physicist, GPU & ML Engineer",
     description:
-      "PhD candidate building GPU-accelerated ML and simulation tools. Ex-Western Digital R&D. CUDA, HPC, physics-informed ML. Graduating Dec 2026.",
+      "Physics PhD (NMSU, Dec 2026) building GPU-accelerated ML and simulation tools. Ex-Western Digital R&D. CUDA, HPC, physics-informed ML.",
     path: "/",
     image: "/og/home.png",
   }),
@@ -47,7 +47,7 @@ const PERSON_JSON_LD = {
   "@id": `${SITE_URL}/#person`,
   name: "Hariprashad Ravikumar",
   alternateName: ["Hari", "Hari Ravikumar", "Hariprashad R.", "Ravikumar"],
-  jobTitle: "PhD Candidate in Computational Physics",
+  jobTitle: "Computational Physicist (PhD, Physics)",
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: "New Mexico State University",

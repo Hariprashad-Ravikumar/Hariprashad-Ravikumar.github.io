@@ -51,7 +51,7 @@ export default function ContactPage() {
       <Reveal as="div" className="py-14 md:py-20">
         <h1 className="text-h1 text-[var(--ink-900)]">Get in touch</h1>
         <p className="text-h3 prose-measure mt-2 font-normal text-[var(--ink-500)]">
-          Graduating {METRICS.graduation} and interviewing now.
+          Earned my PhD in {METRICS.graduation} and interviewing now.
         </p>
         <p className="text-body prose-measure mt-3 text-[var(--ink-700)]">
           Looking for ML, research, HPC or software roles in the SF Bay Area. Authorized to work in the
