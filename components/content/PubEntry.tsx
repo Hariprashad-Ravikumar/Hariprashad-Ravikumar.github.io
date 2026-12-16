@@ -8,9 +8,9 @@ export default function PubEntry({ pub, showCredibility = false }: { pub: Public
       <p className="text-body text-[var(--ink-900)]">
         {pub.authors} <span className="font-semibold">{pub.title}</span> {pub.venue}
       </p>
-      {showCredibility && (
+      {showCredibility && pub.credibility && (
         <div className="mt-3">
-          <JournalCredibility />
+          <JournalCredibility journal={pub.credibility} />
         </div>
       )}
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-[var(--brand-500)]">

@@ -3,6 +3,8 @@ export type Publication = {
   title: string;
   venue: string;
   links: { label: string; href: string }[];
+  /** Journal chip (banner + publisher mark) shown under the entry. */
+  credibility?: "prd" | "foundations";
   bibliographic?: {
     authorNames: string[];
     year: string;
@@ -21,6 +23,7 @@ export const PEER_REVIEWED: Publication[] = [
     title:
       "Interpolating conformal algebra in (1+1) dimensions between the instant form and the light-front form of relativistic dynamics.",
     venue: "Physical Review D 113, 096018. American Physical Society.",
+    credibility: "prd",
     bibliographic: {
       authorNames: ["Chueng-Ryong Ji", "Hariprashad Ravikumar"],
       year: "2026",
@@ -39,6 +42,7 @@ export const PEER_REVIEWED: Publication[] = [
     title:
       "Interpolating conformal algebra in (3+1) dimensions between the instant form and the light-front form of relativistic dynamics.",
     venue: "Foundations 6(4), 48. MDPI.",
+    credibility: "foundations",
     bibliographic: {
       authorNames: ["Hariprashad Ravikumar", "Chueng-Ryong Ji"],
       year: "2026",
@@ -55,6 +59,8 @@ export const PEER_REVIEWED: Publication[] = [
 ];
 
 export const PRD_DOI_URL = "https://journals.aps.org/prd/abstract/10.1103/prlq-4j1l";
+
+export const FOUNDATIONS_URL = "https://www.mdpi.com/4259600";
 
 export const PREPRINTS: Publication[] = [];
 

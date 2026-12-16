@@ -714,5 +714,49 @@
         "bytes": 32772
       }
     ]
+  },
+  "/images/publications/foundations-journal-banner": {
+    "source": "assets/raw/publications/foundations-journal-banner.png",
+    "originalWidth": 2660,
+    "originalHeight": 570,
+    "variants": [
+      {
+        "width": 640,
+        "path": "/images/publications/foundations-journal-banner-640.webp",
+        "bytes": 4268
+      },
+      {
+        "width": 960,
+        "path": "/images/publications/foundations-journal-banner-960.webp",
+        "bytes": 5904
+      },
+      {
+        "width": 1440,
+        "path": "/images/publications/foundations-journal-banner-1440.webp",
+        "bytes": 8456
+      },
+      {
+        "width": 1920,
+        "path": "/images/publications/foundations-journal-banner-1920.webp",
+        "bytes": 11298
+      }
+    ]
+  },
+  "/images/publications/mdpi-wordmark": {
+    "source": "assets/raw/publications/mdpi-wordmark.png",
+    "originalWidth": 970,
+    "originalHeight": 535,
+    "variants": [
+      {
+        "width": 640,
+        "path": "/images/publications/mdpi-wordmark-640.webp",
+        "bytes": 2648
+      },
+      {
+        "width": 960,
+        "path": "/images/publications/mdpi-wordmark-960.webp",
+        "bytes": 4288
+      }
+    ]
   }
 }
