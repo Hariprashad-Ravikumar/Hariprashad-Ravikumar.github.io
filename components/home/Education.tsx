@@ -34,7 +34,7 @@ function logoFor(org: string): ReactNode {
 
 export default function Education() {
   return (
-    <Section>
+    <Section id="education">
       <h2 className="text-h2 text-[var(--ink-900)]">Education</h2>
       <div className="mt-6 flex flex-col gap-4">
         {PHYSICS_DEGREES.map((entry) => {

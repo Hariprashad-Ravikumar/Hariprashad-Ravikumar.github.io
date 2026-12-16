@@ -46,11 +46,18 @@ export default function EmailReveal({
 
   const trigger =
     variant != null ? (
-      <Button type="button" variant={variant} className={className} aria-haspopup="dialog" onClick={show}>
+      <Button
+        type="button"
+        variant={variant}
+        className={className}
+        aria-haspopup="dialog"
+        data-email-reveal=""
+        onClick={show}
+      >
         {children}
       </Button>
     ) : (
-      <button type="button" className={className} aria-haspopup="dialog" onClick={show}>
+      <button type="button" className={className} aria-haspopup="dialog" data-email-reveal="" onClick={show}>
         {children}
       </button>
     );

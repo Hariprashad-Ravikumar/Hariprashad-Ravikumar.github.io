@@ -10,12 +10,15 @@ import Reveal from "@/components/ui/Reveal";
 export default function Section({
   children,
   className = "",
+  id,
 }: {
   children: ReactNode;
   className?: string;
+  /** Anchor for in-page links (also used by the search menu). */
+  id?: string;
 }) {
   return (
-    <Reveal as="section" className={`py-10 md:py-14 ${className}`.trim()}>
+    <Reveal as="section" id={id} className={`scroll-mt-20 py-10 md:py-14 ${className}`.trim()}>
       {children}
     </Reveal>
   );

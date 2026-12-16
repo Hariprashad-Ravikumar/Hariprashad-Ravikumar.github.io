@@ -9,6 +9,7 @@ import Picture from "@/components/ui/Picture";
 import { springDefault, springPress } from "@/lib/springs";
 import { useSpotlight } from "@/lib/useSpotlight";
 import ThemeToggle from "./ThemeToggle";
+import CommandMenu, { SearchButton } from "./CommandMenu";
 
 const LINKS = [
   { href: "/projects/wd-internship-2026", label: "Work Experience" },
@@ -109,11 +110,15 @@ export default function Nav() {
                 </li>
               ))}
               <li>
+                <SearchButton />
+              </li>
+              <li>
                 <ThemeToggle />
               </li>
             </ul>
 
             <div className="flex items-center gap-1 md:hidden">
+            <SearchButton />
             <ThemeToggle />
             <button
               type="button"
@@ -138,6 +143,8 @@ export default function Nav() {
           </nav>
         </Container>
       </motion.header>
+
+      <CommandMenu />
 
       {/* Rendered as a sibling of motion.header, not a descendant — that
           header carries an inline `backdrop-filter`, which (like `transform`)

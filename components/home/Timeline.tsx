@@ -41,7 +41,7 @@ const ENTRIES = [
 
 export default function Timeline() {
   return (
-    <Section>
+    <Section id="experience">
       <h2 className="text-h2 text-[var(--ink-900)]">Experience timeline</h2>
       <div className="mt-6 flex flex-col gap-4">
         {ENTRIES.map((entry) => (
