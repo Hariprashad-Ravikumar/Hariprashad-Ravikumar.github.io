@@ -1,5 +1,6 @@
 import Container from "./Container";
 import CopyrightYear from "./CopyrightYear";
+import EmailReveal from "@/components/ui/EmailReveal";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import {
   ArxivIcon,
@@ -16,7 +17,6 @@ import {
 } from "@/components/ui/brand-icons";
 
 const LINKS = [
-  { label: "Email", href: "mailto:hari1729@nmsu.edu", Icon: MailIcon },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
   { label: "GitHub", href: "https://github.com/Hariprashad-Ravikumar", Icon: GitHubIcon },
   {
@@ -42,6 +42,10 @@ export default function Footer() {
         <div className="flex flex-col gap-4 text-sm text-[var(--ink-500)]">
           <p>© <CopyrightYear /> Hariprashad Ravikumar</p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
+            <EmailReveal className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline">
+              <MailIcon className="h-3.5 w-auto" />
+              Email
+            </EmailReveal>
             {LINKS.map((link) =>
               link.href ? (
                 <a
