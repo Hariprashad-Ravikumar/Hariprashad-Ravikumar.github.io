@@ -4,8 +4,6 @@ import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import EmailReveal from "@/components/ui/EmailReveal";
-import { CONTACT } from "@/content/resume";
-import { METRICS } from "@/content/metrics";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import { buildMetadata } from "@/lib/seo";
 import {
@@ -52,11 +50,7 @@ export default function ContactPage() {
       <Reveal as="div" className="py-14 md:py-20">
         <h1 className="text-h1 text-[var(--ink-900)]">Get in touch</h1>
         <p className="text-h3 prose-measure mt-2 font-normal text-[var(--ink-500)]">
-          Earned my PhD in {METRICS.graduation} and interviewing now.
-        </p>
-        <p className="text-body prose-measure mt-3 text-[var(--ink-700)]">
-          Looking for ML, research, HPC or software roles in the SF Bay Area. Authorized to work in the
-          U.S. under STEM OPT; open to H-1B sponsorship.
+          Happy to connect about applied AI and research engineering.
         </p>
 
         <AIShare />
@@ -81,12 +75,6 @@ export default function ContactPage() {
         </div>
 
         <ProfileQR url={LINKS[0].href} label="my LinkedIn profile" className="mt-8" />
-
-        <div className="text-small mt-8 text-[var(--ink-500)]">
-          {CONTACT.lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
       </Reveal>
     </Container>
   );

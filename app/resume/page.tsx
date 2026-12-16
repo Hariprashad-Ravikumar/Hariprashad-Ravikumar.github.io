@@ -9,7 +9,6 @@ import ResumeSideNav from "@/components/content/ResumeSideNav";
 import {
   AWARDS,
   CERTIFICATIONS,
-  CONTACT,
   COURSEWORK,
   EDUCATION,
   INDUSTRY_EXPERIENCE,
@@ -49,9 +48,6 @@ export default function ResumePage() {
                 Show email
               </EmailReveal>
             </p>
-            {CONTACT.lines.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
           </div>
 
           <AIShare />

@@ -10,10 +10,9 @@ export default function ContactBand() {
       as="section"
       className="material-surface rounded-[var(--r-lg)] p-6 py-10 text-center shadow-[var(--glass-surface-shadow)] sm:p-10"
     >
-      <h2 className="text-h2 text-[var(--ink-900)]">Currently interviewing for full-time roles.</h2>
+      <h2 className="text-h2 text-[var(--ink-900)]">Happy to connect about applied AI and research engineering.</h2>
       <p className="text-body prose-measure mx-auto mt-4 text-[var(--ink-500)]" style={{ textAlign: "center" }}>
-        Earned my PhD in {METRICS.graduation}. Looking for ML, research, HPC or software roles in the SF Bay
-        Area. On STEM OPT; open to H-1B sponsorship.
+        Earned my PhD in {METRICS.graduation}.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <EmailReveal variant="primary">

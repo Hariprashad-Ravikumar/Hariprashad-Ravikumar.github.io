@@ -5,15 +5,6 @@
  * ("ask before deleting anything under cv/"), just not sub-nav-priority.
  */
 
-export const CONTACT = {
-  lines: [
-    "Office 363, Gardiner Hall",
-    "Department of Physics",
-    "New Mexico State University",
-    "1255 N. Horseshoe, Las Cruces, NM 88003, USA",
-  ],
-};
-
 export const INDUSTRY_EXPERIENCE = [
   {
     role: "Modeling & Simulation Intern",
