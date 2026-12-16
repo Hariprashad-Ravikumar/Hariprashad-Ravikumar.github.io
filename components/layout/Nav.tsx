@@ -82,11 +82,8 @@ export default function Nav() {
       >
         <Container>
           <nav className="flex h-16 items-center justify-between">
-            {/* Avatar + name: one link home. The name shortens or hides where
-                the row is tight — under 360px it's hidden, phones under 420px
-                show "Hariprashad", and from md to lg (where the full link row
-                already fills the bar) it's hidden; lg shows the first name,
-                xl the full name. */}
+            {/* Avatar + "Hari": one link home. The name hides only on very
+                small phones (under 340px), where it would crowd the icons. */}
             <Link
               href="/"
               aria-label="Hariprashad Ravikumar, home"
@@ -107,28 +104,26 @@ export default function Nav() {
               </span>
               <span
                 aria-hidden="true"
-                className="whitespace-nowrap text-[16px] leading-none font-bold! tracking-[-0.01em] text-[var(--ink-900)] max-[359px]:hidden md:max-lg:hidden lg:text-[17px]"
+                className="whitespace-nowrap text-[17px] leading-none font-bold! tracking-[-0.01em] text-[var(--ink-900)] max-[339px]:hidden"
               >
-                Hariprashad
-                <span className="hidden min-[420px]:max-md:inline xl:inline"> Ravikumar</span>
+                Hari
               </span>
             </Link>
 
-            <ul className="hidden items-center gap-1.5 md:flex">
+            <ul className="hidden items-center gap-1 lg:flex">
               {LINKS.map((link) => (
                 <li key={link.href}>
                   <NavPill href={link.href} label={link.label} active={pathname === link.href} />
                 </li>
               ))}
-              <li>
+              <li aria-hidden="true" className="mx-2 h-6 w-px bg-[var(--line)]" />
+              <li className="flex items-center gap-1.5">
                 <SearchButton />
-              </li>
-              <li>
                 <ThemeToggle />
               </li>
             </ul>
 
-            <div className="flex items-center gap-1 md:hidden">
+            <div className="flex items-center gap-1.5 lg:hidden">
             <SearchButton />
             <ThemeToggle />
             <button
@@ -172,7 +167,7 @@ export default function Nav() {
             exit={{ opacity: 0, scale: 0.98, backdropFilter: "blur(0px) saturate(100%)" }}
             transition={springDefault}
             style={{ transformOrigin: "top", WebkitBackdropFilter: "blur(40px) saturate(180%)" }}
-            className="material-chrome mobile-nav-panel fixed inset-0 top-16 z-40 md:hidden"
+            className="material-chrome mobile-nav-panel fixed inset-0 top-16 z-40 lg:hidden"
           >
             <Container>
               <ul className="flex flex-col gap-2 py-6">

@@ -150,14 +150,12 @@ export function SearchButton() {
     <button
       type="button"
       onClick={openMenu}
-      aria-label="Search the site"
+      aria-label={mac ? "Search the site (⌘K)" : "Search the site (Ctrl K)"}
+      title={mac ? "Search (⌘K)" : "Search (Ctrl K)"}
       aria-keyshortcuts="Meta+K Control+K"
-      className="nav-pill material-trim text-vibrant inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-2.5 text-sm text-[var(--ink-500)] transition-colors hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+      className="nav-pill material-trim text-vibrant inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] text-sm text-[var(--ink-500)] transition-colors hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
     >
       <SearchIcon className="h-[18px] w-[18px]" />
-      <kbd className="hidden rounded-[6px] border border-[var(--glass-surface-border)] px-1.5 py-0.5 font-sans text-[11px] leading-none text-[var(--ink-500)] xl:inline">
-        {mac ? "⌘K" : "Ctrl K"}
-      </kbd>
     </button>
   );
 }
