@@ -758,17 +758,5 @@
         "bytes": 4288
       }
     ]
-  },
-  "/images/nmsu/phd-hooding": {
-    "source": "assets/raw/nmsu/phd-hooding.png",
-    "originalWidth": 432,
-    "originalHeight": 540,
-    "variants": [
-      {
-        "width": 640,
-        "path": "/images/nmsu/phd-hooding-640.webp",
-        "bytes": 19180
-      }
-    ]
   }
 }

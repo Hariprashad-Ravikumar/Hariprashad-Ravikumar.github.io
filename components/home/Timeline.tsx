@@ -4,6 +4,7 @@ import Link from "next/link";
 import Picture from "@/components/ui/Picture";
 import Section from "@/components/layout/Section";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import StageWalkVideo from "@/components/home/StageWalkVideo";
 
 const ENTRIES = [
   {
@@ -32,11 +33,9 @@ const ENTRIES = [
       />
     ),
     title: "Graduate Research Assistant — Machine Learning & HPC",
-    org: "PhD Candidate · New Mexico State University",
-    dates: "Aug 2021 – Present",
-    photo: {
-      src: "/images/nmsu/phd-hooding",
-      alt: "Dr. Michael Engelhardt placing the doctoral hood on Hariprashad Ravikumar at the New Mexico State University commencement, December 11, 2026",
+    org: "PhD, Physics · New Mexico State University",
+    dates: "Aug 2021 – Dec 2026",
+    media: {
       caption: "Hooded by my advisor, Dr. Michael Engelhardt · NMSU, Dec 11, 2026",
     },
   },
@@ -62,22 +61,14 @@ export default function Timeline() {
                 {entry.title}
               </span>
               <span className="text-small text-[var(--ink-500)]">{entry.org}</span>
-              {"photo" in entry && entry.photo && (
-                <span className="text-small mt-1 text-[var(--ink-500)]">{entry.photo.caption}</span>
+              {"media" in entry && entry.media && (
+                <span className="text-small mt-1 text-[var(--ink-500)]">{entry.media.caption}</span>
               )}
             </span>
             <span className="text-small shrink-0 text-[var(--ink-500)]">{entry.dates}</span>
-            {"photo" in entry && entry.photo && (
-              <span className="w-32 shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] sm:w-28">
-                <Picture
-                  src={entry.photo.src}
-                  alt={entry.photo.alt}
-                  width={432}
-                  height={540}
-                  widths={[640]}
-                  sizes="128px"
-                  className="aspect-[4/5] w-full object-cover"
-                />
+            {"media" in entry && entry.media && (
+              <span className="w-full max-w-[320px] shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
+                <StageWalkVideo className="aspect-video w-full object-cover" />
               </span>
             )}
           </SpotlightCard>
