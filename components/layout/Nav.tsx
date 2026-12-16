@@ -82,15 +82,13 @@ export default function Nav() {
       >
         <Container>
           <nav className="flex h-16 items-center justify-between">
-            {/* Avatar + "Hari": one link home. "Hari" is sized as a wordmark so its
-                capitals read about as tall as the avatar. It hides only on very
-                small phones (under 340px), where it would crowd the icons. */}
+            {/* The avatar alone is the home link. */}
             <Link
               href="/"
-              aria-label="Hariprashad Ravikumar, home"
-              className="group mr-3 flex min-w-0 shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+              aria-label="Home"
+              className="group mr-3 block shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
             >
-              <span className="relative block h-14 w-14 shrink-0">
+              <span className="relative block h-14 w-14">
                 <span className="avatar-ring absolute inset-0 rounded-full" aria-hidden="true" />
                 <span className="material-trim absolute inset-[3px] block overflow-hidden rounded-full shadow-[var(--shadow-sm)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
                   <Picture
@@ -102,12 +100,6 @@ export default function Nav() {
                     className="h-full w-full object-cover"
                   />
                 </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className="whitespace-nowrap text-[32px] leading-none font-bold! tracking-[-0.03em] text-[var(--ink-900)] max-[339px]:hidden min-[390px]:text-[38px] sm:text-[44px]"
-              >
-                Hari
               </span>
             </Link>
 
