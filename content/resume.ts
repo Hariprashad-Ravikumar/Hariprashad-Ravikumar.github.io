@@ -96,12 +96,10 @@ export const CERTIFICATIONS = [
     },
   },
   {
-    // TODO(hari): live site says "In Progress, Expected August 2025" for this
-    // NVIDIA cert, which is now in the past relative to today. Confirm actual
-    // completion status/date before publishing — not guessing it here.
+    // Title only, per Hari (Dec 16, 2026): no issuer, status line or link.
     title: "Getting Started with Accelerated Computing in CUDA C/C++",
-    issued: "TODO(hari): resolve status — was \"In Progress, Expected August 2025\"",
-    org: "NVIDIA",
+    issued: null,
+    org: null,
     credential: null,
   },
 ];

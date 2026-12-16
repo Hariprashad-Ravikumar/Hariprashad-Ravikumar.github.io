@@ -157,9 +157,11 @@ export default function ResumePage() {
               {CERTIFICATIONS.map((cert) => (
                 <li key={cert.title}>
                   <p className="text-body font-semibold text-[var(--ink-900)]">{cert.title}</p>
-                  <p className="text-small text-[var(--ink-500)]">
-                    {cert.org} · {cert.issued}
-                  </p>
+                  {(cert.org || cert.issued) && (
+                    <p className="text-small text-[var(--ink-500)]">
+                      {[cert.org, cert.issued].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
                   {cert.credential && (
                     <a
                       href={cert.credential.href}
