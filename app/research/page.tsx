@@ -87,7 +87,17 @@ export default function ResearchPage() {
             accuracy using symbolic regression (PySR). To handle the multi-terabyte datasets, I
             developed GPU-accelerated CUDA C++ pipelines that reduced data processing time by{" "}
             {METRICS.speedup.value} on HPC clusters, alongside production-grade packages to manage
-            resampling and ensure numerical stability.
+            resampling and ensure numerical stability. I&apos;m also a member of{" "}
+            <a
+              href="https://usqcd.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--brand-500)] hover:underline"
+            >
+              USQCD
+            </a>
+            , the collaboration of US scientists developing and using large-scale computers for
+            calculations in lattice quantum chromodynamics.
           </p>
           <p className="text-body text-[var(--ink-700)]">
             Recently, as a Modeling and Simulation Intern at <strong>Western Digital</strong>, I
