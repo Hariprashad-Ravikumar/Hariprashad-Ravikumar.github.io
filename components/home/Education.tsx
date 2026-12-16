@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import Link from "next/link";
 import Section from "@/components/layout/Section";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import StageWalkVideo from "@/components/home/StageWalkVideo";
@@ -39,13 +42,15 @@ export default function Education() {
           return (
             <SpotlightCard
               key={entry.degree}
-              className="flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+              as={Link}
+              href={entry.degree.startsWith("MSc") ? "/resume/" : "/research/"}
+              className="group flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
             >
               <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-[var(--surface-0)] p-2.5">
                 {logoFor(entry.org)}
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-body font-bold text-[var(--ink-900)]">
+                <span className="text-body font-bold! text-[var(--ink-900)] group-hover:underline">
                   {entry.degree.replace(/^(\S+) Physics$/, "$1 in Physics")}
                 </span>
                 <span className="text-small text-[var(--ink-500)]">{entry.org}</span>

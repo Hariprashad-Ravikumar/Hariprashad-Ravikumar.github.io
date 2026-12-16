@@ -57,7 +57,7 @@ export default function Timeline() {
               {entry.logo}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-body font-semibold text-[var(--ink-900)] group-hover:underline">
+              <span className="text-body font-bold! text-[var(--ink-900)] group-hover:underline">
                 {entry.title}
               </span>
               <span className="text-small text-[var(--ink-500)]">{entry.org}</span>
