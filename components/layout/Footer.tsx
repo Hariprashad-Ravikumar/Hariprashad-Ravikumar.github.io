@@ -4,11 +4,13 @@ import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import {
   ArxivIcon,
   GitHubIcon,
+  GitHubMarkIcon,
   GoogleScholarIcon,
   HandshakeIcon,
   InspireHEPIcon,
   LinkedInIcon,
   MailIcon,
+  NextjsIcon,
   OrcidIcon,
   ResearchGateIcon,
 } from "@/components/ui/brand-icons";
@@ -61,15 +63,21 @@ export default function Footer() {
               ),
             )}
           </nav>
-          <p>
-            Built with Next.js.{" "}
+          <p className="flex flex-wrap items-center gap-x-1.5">
+            <span className="inline-flex items-center gap-1.5">
+              <span>Built with</span>
+              <NextjsIcon className="h-3.5 w-auto shrink-0" />
+              <span>Next.js.</span>
+            </span>
             <a
               href="https://github.com/Hariprashad-Ravikumar/Hariprashad-Ravikumar.github.io"
-              className="inline-flex min-h-11 items-center hover:text-[var(--brand-900)] hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Source on GitHub.
+              <span>Source on</span>
+              <GitHubMarkIcon className="h-3.5 w-auto shrink-0" />
+              <span>GitHub.</span>
             </a>
           </p>
         </div>
