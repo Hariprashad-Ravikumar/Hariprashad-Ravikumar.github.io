@@ -82,26 +82,37 @@ export default function Nav() {
       >
         <Container>
           <nav className="flex h-16 items-center justify-between">
-            <div className="relative h-14 w-14 shrink-0">
-              <span className="avatar-ring absolute inset-0 rounded-full" aria-hidden="true" />
-              <MotionLink
-                href="/"
-                aria-label="Home"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.92 }}
-                transition={springPress}
-                className="material-trim absolute inset-[3px] block overflow-hidden rounded-full shadow-[var(--shadow-sm)]"
+            {/* Avatar + name: one link home. The name shortens or hides where
+                the row is tight — under 360px it's hidden, phones under 420px
+                show "Hariprashad", and from md to lg (where the full link row
+                already fills the bar) it's hidden; lg shows the first name,
+                xl the full name. */}
+            <Link
+              href="/"
+              aria-label="Hariprashad Ravikumar, home"
+              className="group mr-3 flex min-w-0 shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+            >
+              <span className="relative block h-14 w-14 shrink-0">
+                <span className="avatar-ring absolute inset-0 rounded-full" aria-hidden="true" />
+                <span className="material-trim absolute inset-[3px] block overflow-hidden rounded-full shadow-[var(--shadow-sm)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+                  <Picture
+                    src="/images/hero/headshot"
+                    alt=""
+                    width={96}
+                    height={96}
+                    sizes="56px"
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="whitespace-nowrap text-[16px] leading-none font-bold! tracking-[-0.01em] text-[var(--ink-900)] max-[359px]:hidden md:max-lg:hidden lg:text-[17px]"
               >
-                <Picture
-                  src="/images/hero/headshot"
-                  alt="Hariprashad Ravikumar — Home"
-                  width={96}
-                  height={96}
-                  sizes="56px"
-                  className="h-full w-full object-cover"
-                />
-              </MotionLink>
-            </div>
+                Hariprashad
+                <span className="hidden min-[420px]:max-md:inline xl:inline"> Ravikumar</span>
+              </span>
+            </Link>
 
             <ul className="hidden items-center gap-1.5 md:flex">
               {LINKS.map((link) => (
