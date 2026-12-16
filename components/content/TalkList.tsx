@@ -11,11 +11,25 @@ function yearOf(date: string): string {
   return match ? match[0] : date;
 }
 
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/** "Oct. 23, 2026" → 20261023; month-only dates ("Aug 2026") sort as day 0,
+ * so they fall after any dated talk in the same month. */
+function dateKey(date: string): number {
+  const year = Number(yearOf(date)) || 0;
+  const month = MONTHS.indexOf(date.trim().slice(0, 3).toLowerCase()) + 1;
+  const day = Number(date.match(/\b(\d{1,2}),/)?.[1] ?? 0);
+  return year * 10000 + month * 100 + day;
+}
+
+// Newest first; the sort is stable, so same-date talks keep their file order.
+const SORTED_TALKS = [...TALKS].sort((a, b) => dateKey(b.date) - dateKey(a.date));
+
 export default function TalkList() {
   const [active, setActive] = useState<Topic | null>(null);
 
   const filtered = useMemo(
-    () => (active ? TALKS.filter((t) => t.topics.includes(active)) : TALKS),
+    () => (active ? SORTED_TALKS.filter((t) => t.topics.includes(active)) : SORTED_TALKS),
     [active],
   );
 
