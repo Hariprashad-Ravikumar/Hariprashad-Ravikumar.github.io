@@ -158,18 +158,55 @@ function VideoCover({
 
     if (prefersReducedMotion() || saveData) return;
 
+    /* iOS (Safari and Chrome, both WebKit) only autoplays a video that is
+       muted as an attribute, not just as a React prop, so set both. */
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+
+    let inView = false;
+
+    const tryPlay = () => {
+      if (!inView || !video.paused || document.hidden) return;
+      const attempt = video.play();
+      if (attempt) attempt.catch(() => {});
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        inView = entry.isIntersecting;
+        if (inView) tryPlay();
+        else video.pause();
       },
-      { threshold: 0.4 },
+      { threshold: 0.25 },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+
+    /* Retry when the data arrives, when the tab or app comes back to the
+       front, and when the page is restored from the back/forward cache:
+       iPhone browsers pause videos in all of these cases and a single
+       play() call made too early can be rejected. In Low Power Mode iOS
+       refuses autoplay; the first touch anywhere on the page counts as a
+       gesture, so retry then too. Until then the poster stays visible. */
+    const onVisibility = () => tryPlay();
+    const onGesture = () => tryPlay();
+    video.addEventListener("canplay", tryPlay);
+    video.addEventListener("loadeddata", tryPlay);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pageshow", onVisibility);
+    window.addEventListener("touchend", onGesture, { passive: true });
+    window.addEventListener("click", onGesture);
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("canplay", tryPlay);
+      video.removeEventListener("loadeddata", tryPlay);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pageshow", onVisibility);
+      window.removeEventListener("touchend", onGesture);
+      window.removeEventListener("click", onGesture);
+    };
   }, []);
 
   return (
@@ -186,13 +223,15 @@ function VideoCover({
         muted
         loop
         playsInline
-        preload="none"
+        preload="metadata"
         poster={poster}
         aria-label={alt}
         className="h-full w-full object-cover"
       >
-        <source src={webm} type="video/webm" />
+        {/* MP4 (H.264) first: iPhone browsers pick the first source they
+            think they can play, and some WebM files they then fail to decode. */}
         <source src={mp4} type="video/mp4" />
+        <source src={webm} type="video/webm" />
       </video>
     </motion.div>
   );

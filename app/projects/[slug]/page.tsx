@@ -83,8 +83,10 @@ function CaseStudyLead({ project }: { project: Project }) {
             poster={cover.poster}
             aria-label={cover.alt}
           >
-            <source src={cover.webm} type="video/webm" />
+            {/* MP4 (H.264) first: iPhone browsers pick the first source they
+                think they can play, and some WebM files they then fail to decode. */}
             <source src={cover.mp4} type="video/mp4" />
+            <source src={cover.webm} type="video/webm" />
           </video>
         ) : cover.mode === "generated" || cover.mode === "photo" ? (
           <Picture src={cover.src} alt={cover.alt} width={1920} height={1080} sizes="(min-width: 1120px) 1072px, 100vw" className="aspect-video h-auto w-full object-cover" priority />
