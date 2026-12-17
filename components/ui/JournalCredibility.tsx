@@ -1,8 +1,8 @@
 import Picture from "@/components/ui/Picture";
-import { FOUNDATIONS_URL, PRD_DOI_URL } from "@/content/publications";
+import { PRD_DOI_URL } from "@/content/publications";
 
-/** Journal title + publisher mark, one chip per journal. Both chips share the
- * same slot sizes so they read as a uniform pair on /publications/.
+/** Journal title + publisher mark. Only Physical Review D gets a chip; the
+ * MDPI Foundations paper is listed as plain text.
  * The images are cropped tight to the journal title and the publisher mark,
  * so the lettering fills its slot; the chip's outer size is unchanged
  * (title slot + gaps + mark slot add up to the old banner + 72px logo). */
@@ -25,25 +25,6 @@ const JOURNALS = {
       width: 927,
       height: 221,
       widths: [930],
-    },
-  },
-  foundations: {
-    href: FOUNDATIONS_URL,
-    label: "View this paper in Foundations (opens in a new tab)",
-    banner: {
-      src: "/images/publications/foundations-journal-title",
-      alt: "Foundations, an open access journal by MDPI",
-      width: 960,
-      height: 206,
-      widths: [960],
-      bg: "linear-gradient(90deg, #fafcfc, #bce0df)",
-    },
-    logo: {
-      src: "/images/publications/mdpi-wordmark",
-      alt: "MDPI",
-      width: 970,
-      height: 535,
-      widths: [640, 960],
     },
   },
 } as const;

@@ -140,9 +140,8 @@ export default function ResearchPage() {
                   ))}
                 </div>
                 {thrust.credibility && (
-                  <div className="flex flex-col gap-2">
+                  <div>
                     <JournalCredibility journal="prd" />
-                    <JournalCredibility journal="foundations" />
                   </div>
                 )}
                 <FigureCluster figures={RESEARCH_FIGURES[thrust.figuresKey]} />

@@ -4,7 +4,7 @@ export type Publication = {
   venue: string;
   links: { label: string; href: string }[];
   /** Journal chip (banner + publisher mark) shown under the entry. */
-  credibility?: "prd" | "foundations";
+  credibility?: "prd";
   bibliographic?: {
     authorNames: string[];
     year: string;
@@ -42,7 +42,6 @@ export const PEER_REVIEWED: Publication[] = [
     title:
       "Interpolating conformal algebra in (3+1) dimensions between the instant form and the light-front form of relativistic dynamics.",
     venue: "Foundations 6(4), 48. MDPI.",
-    credibility: "foundations",
     bibliographic: {
       authorNames: ["Hariprashad Ravikumar", "Chueng-Ryong Ji"],
       year: "2026",
