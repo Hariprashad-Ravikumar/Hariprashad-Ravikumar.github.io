@@ -7,6 +7,7 @@ import {
   pageTransitionTransition,
   pageTransitionVariants,
 } from "@/lib/motion";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -26,6 +27,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
           transition={pageTransitionTransition}
         >
           {children}
+          <ScrollToTop />
         </motion.div>
       </AnimatePresence>
     </MotionConfig>

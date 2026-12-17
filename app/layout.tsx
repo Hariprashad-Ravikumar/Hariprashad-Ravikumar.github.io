@@ -96,6 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable} h-full`}
       suppressHydrationWarning
     >
