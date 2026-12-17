@@ -78,18 +78,16 @@ export default function Nav() {
   // While the menu is open the page behind it stays put, and Escape closes it.
   useEffect(() => {
     if (!open) return;
-    // iOS ignores overflow on body alone, so lock the root element too.
+    // Lock the root element only. If body were also set, body would become
+    // its own scroll box and the sticky header would slide out of view.
     const root = document.documentElement;
-    const prev = document.body.style.overflow;
     const prevRoot = root.style.overflow;
-    document.body.style.overflow = "hidden";
     root.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prev;
       root.style.overflow = prevRoot;
       window.removeEventListener("keydown", onKey);
     };
