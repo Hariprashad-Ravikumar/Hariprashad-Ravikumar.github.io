@@ -83,19 +83,21 @@ export type Thesis = {
   citation: string;
   /** Short plain-language summary shown under the citation. */
   summary?: string;
-  committee?: string;
+  /** Advisor or supervisor line. */
+  advisor?: string;
   keywords?: string[];
-  /** Where it can be read, or a note on when it will be. */
+  /** Note on where it will be available, when there is no link yet. */
   availability?: string;
+  href?: string;
+  linkLabel?: string;
 };
 
 export const PHD_THESIS: Thesis = {
   citation:
     "Ravikumar, H. (2026). Dependence of the Sivers TMD Shift on Quark Longitudinal Momentum Fraction x from Lattice QCD. PhD dissertation, Department of Physics, New Mexico State University.",
   summary:
-    "Computes how the isovector (u\u2212d) Sivers shift depends on the quark momentum fraction x in lattice QCD with 2+1 flavors of clover-improved Wilson fermions (a = 0.114 fm, pion mass 317 MeV). Scans the full accessible range of b\u00b7P using off-axis staple-shaped Wilson lines obtained by interpolation, then uses PySR symbolic regression and a global fit to extrapolate to the light-cone limit. The x-weighted Sivers shift at |b_T| = 0.34 fm is about 0.006\u20130.011 GeV for 0.3 \u2264 x \u2264 0.4, and is close to, but not exactly, factorized in x and |b_T| (6\u20138% from the best factorized form).",
-  committee:
-    "Advisor: Michael G. Engelhardt. Committee: Matthew D. Sievert, Ludi Miao, Tuan Le.",
+    "A lattice QCD calculation of how the Sivers shift, the average sideways momentum of quarks in a transversely polarized nucleon, depends on the quark momentum fraction x. Symbolic regression (PySR) and a global fit carry the results to the light-cone limit.",
+  advisor: "Advisor: Michael G. Engelhardt.",
   keywords: [
     "Lattice QCD",
     "Sivers function",
@@ -103,12 +105,16 @@ export const PHD_THESIS: Thesis = {
     "Parton distribution functions",
     "Symbolic regression",
   ],
-  availability: "Forthcoming on ProQuest Dissertations & Theses (publication no. 33030427).",
+  // TODO(hari): add the ProQuest link once the dissertation is published there.
+  availability: "Forthcoming on ProQuest Dissertations & Theses.",
 };
 
 export const MASTERS_THESIS: Thesis = {
   citation:
-    "Ravikumar, H. (2021). The Poincaré Algebra Interpolation between Instant Form Dynamics (IFD) and Light-Front Dynamics (LFD). MSc thesis, NIT Jalandhar. Supervised by Prof. Harleen Dahiya, in collaboration with Prof. Chueng-Ryong Ji.",
+    "Ravikumar, H. (2021). The Poincaré Algebra Interpolation between Instant Form Dynamics (IFD) and Light-Front Dynamics (LFD). Master's thesis, National Institute of Technology Jalandhar, August 2021.",
+  advisor: "Supervisor: Prof. Harleen Dahiya, in collaboration with Prof. Chueng-Ryong Ji.",
+  href: "https://inspirehep.net/literature/3113506",
+  linkLabel: "PDF on INSPIRE",
 };
 
 export const GOOGLE_SCHOLAR_URL: string | null =

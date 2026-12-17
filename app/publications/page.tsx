@@ -52,8 +52,8 @@ function Citation({
 }
 function ThesisEntry({ thesis }: { thesis: Thesis }) {
   return (
-    <Citation text={thesis.citation}>
-      {thesis.committee && <p className="mt-2 text-sm text-[var(--ink-700)]">{thesis.committee}</p>}
+    <Citation text={thesis.citation} href={thesis.href} linkLabel={thesis.linkLabel}>
+      {thesis.advisor && <p className="mt-2 text-sm text-[var(--ink-700)]">{thesis.advisor}</p>}
       {thesis.summary && <p className="mt-2 text-sm leading-relaxed text-[var(--ink-700)]">{thesis.summary}</p>}
       {thesis.keywords && thesis.keywords.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Keywords">
