@@ -35,7 +35,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         />
       )}
       <ProjectCover {...project.cover} />
-      <div className="flex flex-1 flex-col gap-2.5 p-5">
+      <div className="@container flex flex-1 flex-col gap-2.5 p-5">
         <h3 className="text-h3 text-[var(--ink-900)]">{project.title}</h3>
         <p className="text-body flex-1 text-[var(--ink-500)]">{project.oneLiner}</p>
         <div className="flex flex-wrap gap-1.5">
@@ -46,7 +46,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {project.links.length > 0 && (
           <div
             className={`relative z-10 mt-auto pt-1 text-sm font-medium text-[var(--brand-500)] ${
-              project.links.length > 3 ? "grid grid-cols-2 gap-x-4" : "flex flex-wrap gap-x-5"
+              project.links.length > 3 ? "grid grid-cols-2 gap-x-4 @md:flex @md:flex-wrap @md:gap-x-5" : "flex flex-wrap gap-x-5"
             }`}
           >
             {project.links.map((link) =>
