@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import Section from "@/components/layout/Section";
 import SpotlightCard from "@/components/ui/SpotlightCard";
-import StageWalkVideo from "@/components/home/StageWalkVideo";
 import { EDUCATION } from "@/content/resume";
 
 const NMSU_LOGO = (
@@ -68,13 +67,8 @@ export default function Education() {
                   </>
                 )}
               </span>
-              {isPhD && (
-                <span className="w-full shrink-0 overflow-hidden rounded-[var(--r-sm)] border border-[var(--glass-surface-border)] bg-black sm:w-48 lg:w-60">
-                  <StageWalkVideo className="aspect-video w-full object-cover" />
-                </span>
-              )}
               {/* Year range sits last, in a fixed-width right column, so it
-                  lines up across every card whether or not there is a video. */}
+                  lines up across every card. */}
               <span className="text-small hidden shrink-0 whitespace-nowrap text-[var(--ink-500)] sm:block sm:w-40 sm:text-right">
                 {entry.dates}
               </span>
