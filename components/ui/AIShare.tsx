@@ -43,6 +43,9 @@ export default function AIShare() {
     }
   }
 
+  // The 404 page has nothing worth summarizing.
+  if (pathname.includes("_not-found")) return null;
+
   return (
     <div data-ai-exclude data-ai-share className="min-w-0 text-sm text-[var(--ink-500)]">
       <div className="flex flex-wrap items-center gap-x-4">

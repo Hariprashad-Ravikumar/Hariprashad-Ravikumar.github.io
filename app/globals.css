@@ -359,9 +359,12 @@ samp,
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
-/* Body text is always left-aligned, never justified. */
-p {
-  text-align: left;
+/* Body text is always left-aligned, never justified. In the base layer so a
+   text-center utility on a caption still wins. */
+@layer base {
+  p {
+    text-align: left;
+  }
 }
 
 /* Spotlight hover glow (§7) */
