@@ -63,6 +63,23 @@ const EXTRA_LINKS: Record<string, { label: string; href: string }[]> = {
   ],
 };
 
+/** The project's code as schema.org SoftwareSourceCode, when it has a public repo. */
+function repoOf(project: Project) {
+  return project.links.find((l) => l.label === "Code")?.href;
+}
+function softwareJsonLd(project: Project) {
+  const demo = project.links.find((l) => l.label === "Live demo")?.href;
+  return {
+    "@type": "SoftwareSourceCode",
+    name: project.title,
+    description: project.oneLiner,
+    codeRepository: repoOf(project),
+    author: { "@id": `${SITE_URL}/#person` },
+    keywords: project.tags.join(", "),
+    ...(demo ? { targetProduct: { "@type": "WebApplication", name: project.title, url: demo } } : {}),
+  };
+}
+
 const LINK_ICONS = { github: GitHubIcon, googlecloud: GoogleCloudIcon, linkedin: LinkedInIcon, huggingface: HuggingFaceIcon };
 
 function CaseStudyLead({ project }: { project: Project }) {
@@ -179,6 +196,8 @@ export default async function ProjectCaseStudyPage({
     author: { "@id": `${SITE_URL}/#person` },
     url: `${SITE_URL}/projects/${slug}/`,
     ...(slug === "wd-internship-2026" ? { about: { "@type": "Organization", name: "Western Digital", alternateName: "WD" } } : {}),
+    ...(project ? { keywords: project.tags.join(", ") } : {}),
+    ...(project && repoOf(project) ? { mainEntity: softwareJsonLd(project) } : {}),
   };
 
   return (

@@ -98,6 +98,9 @@ export default function Footer() {
               <GitHubMarkIcon className="h-3.5 w-auto shrink-0" />
               <span>GitHub.</span>
             </a>
+            <a href="/llms.txt" className="ml-1.5 inline-flex min-h-11 items-center font-mono text-xs hover:text-[var(--brand-900)] hover:underline">
+              llms.txt
+            </a>
           </p>
         </div>
       </Container>

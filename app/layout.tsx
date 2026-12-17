@@ -48,6 +48,15 @@ const PERSON_JSON_LD = {
   name: "Hariprashad Ravikumar",
   alternateName: ["Hari", "Hari Ravikumar", "Hariprashad R.", "Ravikumar"],
   jobTitle: "Computational Physicist (PhD, Physics)",
+  description:
+    "Computational physicist with a Physics PhD from New Mexico State University. Builds GPU-accelerated machine learning and simulation software: lattice QCD on HPC, symbolic regression, CUDA C++.",
+  image: `${SITE_URL}/images/hero/headshot-1920.webp`,
+  hasCredential: EDUCATION.map((e) => ({
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "degree",
+    name: e.degree,
+    recognizedBy: { "@type": "CollegeOrUniversity", name: e.org },
+  })),
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: "New Mexico State University",
@@ -63,7 +72,11 @@ const PERSON_JSON_LD = {
     "Machine Learning",
     "Symbolic Regression",
     "Heat-Assisted Magnetic Recording",
-    "Western Digital Internship",
+    "CUDA C++",
+    "PyTorch",
+    "Large Language Models",
+    "Monte Carlo Methods",
+    "Light-Front Dynamics",
   ],
   sameAs: [
     "https://www.linkedin.com/in/hariprashad-ravikumar/",

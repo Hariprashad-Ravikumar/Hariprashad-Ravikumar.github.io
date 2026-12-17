@@ -2,7 +2,7 @@ import Container from "@/components/layout/Container";
 import ProjectCard from "@/components/content/ProjectCard";
 import Reveal from "@/components/ui/Reveal";
 import { PROJECTS } from "@/content/projects";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, SITE_URL } from "@/lib/seo";
 import GitHubActivity from "@/components/content/GitHubActivity";
 import { getAchievements, getContributions } from "@/lib/github";
 
@@ -15,6 +15,31 @@ export const metadata = buildMetadata({
 });
 
 const CASE_STUDIES = PROJECTS.filter((p) => p.hasCaseStudy);
+
+// schema.org: the project list, each one as its code (SoftwareSourceCode) or,
+// with no public repo, as a CreativeWork.
+const PROJECTS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Projects by Hariprashad Ravikumar",
+  itemListElement: PROJECTS.map((p, i) => {
+    const code = p.links.find((l) => l.label === "Code")?.href;
+    const url = p.hasCaseStudy ? `${SITE_URL}/projects/${p.slug}/` : code ?? `${SITE_URL}/projects/`;
+    return {
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": code ? "SoftwareSourceCode" : "CreativeWork",
+        name: p.title,
+        description: p.oneLiner,
+        url,
+        ...(code ? { codeRepository: code } : {}),
+        keywords: p.tags.join(", "),
+        author: { "@id": `${SITE_URL}/#person` },
+      },
+    };
+  }),
+};
 const MORE = PROJECTS.filter((p) => !p.hasCaseStudy);
 
 /**
@@ -44,6 +69,7 @@ export default function ProjectsPage() {
   const achievements = getAchievements();
   return (
     <Container>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROJECTS_JSON_LD).replace(/</g, "\\u003c") }} />
       <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Projects</h1>
         <p className="text-body prose-measure mt-3 text-[var(--ink-500)]">

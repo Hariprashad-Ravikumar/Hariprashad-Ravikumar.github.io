@@ -90,6 +90,10 @@ export const metadata = buildMetadata({
   image: "/og/publications.png",
 });
 
+function arxivId(publication: { links: { label: string; href: string }[] }) {
+  return publication.links.find(link => link.label === "arXiv")?.href.split("/abs/")[1];
+}
+
 export default function PublicationsPage() {
   // Last good Google Scholar snapshot from the daily GitHub Action; null until the first one.
   const scholar = getScholarStats();
@@ -106,18 +110,35 @@ export default function PublicationsPage() {
         ? { "@type": "Person", "@id": `${SITE_URL}/#person`, name }
         : { "@type": "Person", name }),
       datePublished: info.year,
-      identifier: info.doi,
       pagination: info.articleNumber,
       isPartOf: {
         "@type": "PublicationVolume", volumeNumber: info.volume,
         isPartOf: { "@type": "Periodical", name: info.journal },
       },
+      identifier: [
+        { "@type": "PropertyValue", propertyID: "DOI", value: info.doi },
+        ...(arxivId(publication) ? [{ "@type": "PropertyValue", propertyID: "arXiv", value: arxivId(publication) }] : []),
+      ],
       sameAs: publication.links.map(link => link.href),
     }];
   });
+  const theses = [
+    { thesis: PHD_THESIS, degree: "PhD", school: "New Mexico State University" },
+    { thesis: MASTERS_THESIS, degree: "Master's", school: "National Institute of Technology Jalandhar" },
+  ].map(({ thesis, degree, school }) => ({
+    "@context": "https://schema.org",
+    "@type": "Thesis",
+    name: thesis.citation.match(/\)\. (.+?)\. (?:PhD dissertation|Master's thesis)/)?.[1] ?? thesis.citation,
+    inSupportOf: degree,
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Hariprashad Ravikumar" },
+    datePublished: thesis.citation.match(/\((\d{4})\)/)?.[1],
+    sourceOrganization: { "@type": "CollegeOrUniversity", name: school },
+    ...(thesis.keywords ? { keywords: thesis.keywords.join(", ") } : {}),
+    ...(thesis.href ? { url: thesis.href } : {}),
+  }));
   return (
     <Container>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articles).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([...articles, ...theses]).replace(/</g, "\\u003c") }} />
       <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Publications</h1>
         <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
