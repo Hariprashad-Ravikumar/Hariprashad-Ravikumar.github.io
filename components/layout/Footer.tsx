@@ -2,6 +2,7 @@ import Container from "./Container";
 import CopyrightYear from "./CopyrightYear";
 import EmailReveal from "@/components/ui/EmailReveal";
 import AIShare from "@/components/ui/AIShare";
+import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import {
   ArxivIcon,
@@ -70,7 +71,7 @@ export default function Footer() {
                   className="inline-flex min-h-11 items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline"
                 >
                   {link.Icon && <link.Icon className="h-3.5 w-auto" />}
-                  {link.label}
+                  {link.label === "Google Scholar" ? <GoogleScholarWordmark className="text-[15px]" /> : link.label}
                 </a>
               ) : (
                 // Not opacity-reduced — that drops contrast below WCAG AA.

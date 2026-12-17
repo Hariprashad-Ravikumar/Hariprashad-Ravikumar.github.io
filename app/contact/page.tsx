@@ -1,9 +1,11 @@
 import ProfileQR from "@/components/ui/ProfileQR";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import EmailReveal from "@/components/ui/EmailReveal";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
+import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import { buildMetadata } from "@/lib/seo";
 import {
   ArxivIcon,
@@ -65,7 +67,11 @@ function ProfileGrid({ title, items }: { title: string; items: Profile[] }) {
             >
               <Icon className="h-6 w-6 shrink-0" />
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{label}</span>
+                {label === "Google Scholar" ? (
+                  <GoogleScholarWordmark className="py-px text-[17px]" />
+                ) : (
+                  <span className="block text-sm font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{label}</span>
+                )}
                 <span className="block truncate text-xs text-[var(--ink-500)]">{host}</span>
               </span>
             </a>
@@ -79,6 +85,7 @@ function ProfileGrid({ title, items }: { title: string; items: Profile[] }) {
 export default function ContactPage() {
   return (
     <Container>
+      <PageJsonLd type="ContactPage" name={"Contact"} description={String(metadata.description)} path={"/contact/"} />
       <Reveal as="div" className="py-14 md:py-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>

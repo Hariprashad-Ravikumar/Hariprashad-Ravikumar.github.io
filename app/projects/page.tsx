@@ -1,4 +1,5 @@
 import Container from "@/components/layout/Container";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import ProjectCard from "@/components/content/ProjectCard";
 import Reveal from "@/components/ui/Reveal";
 import { PROJECTS } from "@/content/projects";
@@ -69,6 +70,7 @@ export default function ProjectsPage() {
   const achievements = getAchievements();
   return (
     <Container>
+      <PageJsonLd type="CollectionPage" name={"Projects"} description={String(metadata.description)} path={"/projects/"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROJECTS_JSON_LD).replace(/</g, "\\u003c") }} />
       <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Projects</h1>

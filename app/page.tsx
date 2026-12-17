@@ -1,4 +1,5 @@
 import Container from "@/components/layout/Container";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import Hero from "@/components/home/Hero";
 import MetricStrip from "@/components/home/MetricStrip";
 import WDSpotlight from "@/components/home/WDSpotlight";
@@ -13,6 +14,7 @@ import ContactBand from "@/components/home/ContactBand";
 export default function Home() {
   return (
     <Container>
+      <PageJsonLd type="ProfilePage" name={"Hariprashad Ravikumar"} description={"Computational physicist with a Physics PhD from New Mexico State University. GPU-accelerated machine learning and simulation software, lattice QCD on HPC, and physics-based models for engineers."} path={"/"} />
       <Hero />
       <MetricStrip />
       <Timeline />

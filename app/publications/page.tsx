@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import PubEntry from "@/components/content/PubEntry";
 import Reveal from "@/components/ui/Reveal";
@@ -138,6 +139,7 @@ export default function PublicationsPage() {
   }));
   return (
     <Container>
+      <PageJsonLd type="CollectionPage" name={"Publications"} description={String(metadata.description)} path={"/publications/"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([...articles, ...theses]).replace(/</g, "\\u003c") }} />
       <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Publications</h1>

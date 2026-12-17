@@ -1,5 +1,6 @@
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import EmailReveal from "@/components/ui/EmailReveal";
+import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import { GitHubIcon, GoogleScholarIcon, HandshakeIcon, LinkedInIcon, MailIcon } from "@/components/ui/brand-icons";
 
 type Social = { label: string; href: string | null; Icon: (props: { className?: string }) => React.JSX.Element };
@@ -40,7 +41,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
               className="press inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--ink-500)] transition-colors hover:text-[var(--ink-900)]"
             >
               <Icon className="h-4 w-auto" />
-              {label}
+              {label === "Google Scholar" ? <GoogleScholarWordmark className="text-[15px]" /> : label}
             </a>
           </li>
         );

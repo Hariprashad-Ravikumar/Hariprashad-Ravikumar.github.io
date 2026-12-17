@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import Card from "@/components/ui/Card";
 import Tag from "@/components/ui/Tag";
@@ -51,6 +52,7 @@ const RESEARCH_FIGURES: Record<string, []> = {
 export default function ResearchPage() {
   return (
     <Container>
+      <PageJsonLd type="CollectionPage" name={"Research"} description={String(metadata.description)} path={"/research/"} />
       <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Research</h1>
         <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">

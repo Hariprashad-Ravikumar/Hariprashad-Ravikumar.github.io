@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import { LinkButton } from "@/components/ui/Button";
 import EmailReveal from "@/components/ui/EmailReveal";
@@ -30,6 +31,7 @@ export const metadata = buildMetadata({
 export default function ResumePage() {
   return (
     <Container>
+      <PageJsonLd type="ProfilePage" name={"Résumé"} description={String(metadata.description)} path={"/resume/"} />
       <div className="flex flex-col gap-8 py-10 md:py-14 lg:flex-row lg:gap-12">
         <ResumeSideNav />
 

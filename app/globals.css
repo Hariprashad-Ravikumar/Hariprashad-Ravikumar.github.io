@@ -851,3 +851,11 @@ samp,
 body:has([data-not-found]) [data-ai-share] {
   display: none;
 }
+
+/* "Scholar" beside Google's wordmark: Google's own greys for light and dark. */
+.gs-scholar {
+  color: #5f6368;
+}
+:root[data-theme="dark"] .gs-scholar {
+  color: #bdc1c6;
+}
