@@ -1,0 +1,30 @@
+name: Update GitHub contributions
+on:
+  schedule:
+    - cron: "47 13 * * *" # daily, half an hour after the Scholar update
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: data-update, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # Never fails the run: on any error the script keeps the last good
+      # data/github-contributions.json and the site keeps showing it.
+      - run: python3 scripts/update-github-contributions.py
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - name: Commit and redeploy if the chart changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add -N data/github-contributions.json 2>/dev/null || true
+          if git diff --quiet -- data/github-contributions.json; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-contributions.json
+          git commit -q -m "Update GitHub contributions"
+          git pull -q --rebase origin main
+          git push
+          # A push made with GITHUB_TOKEN doesn't start other workflows, so start the deploy here.
+          gh workflow run deploy.yml --ref main
