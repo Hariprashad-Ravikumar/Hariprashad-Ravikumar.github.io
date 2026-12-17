@@ -23,7 +23,7 @@ const AX = (TRACK_A / 100) * VB_W;
 const BX = (TRACK_B / 100) * VB_W;
 
 const ROUTE = "var(--brand-500)";
-const TRACK = "var(--line)";
+const TRACK = "color-mix(in srgb, var(--ink-500) 38%, transparent)";
 
 type Card = {
   href: string;
@@ -112,7 +112,7 @@ function Station({ x, terminal = false }: { x: number; terminal?: boolean }) {
   );
 }
 
-const GUTTER = "relative w-9 shrink-0 sm:w-12";
+const GUTTER = "relative w-9 shrink-0 sm:w-12 xl:w-14";
 
 /* The crossing between tracks, drawn as a short S-curve. */
 function Crossover({ toB }: { toB: boolean }) {
@@ -178,7 +178,9 @@ export default function Timeline() {
   return (
     <Section id="experience">
       <h2 className="text-h2 text-[var(--ink-900)]">Experience timeline</h2>
-      <ol className="mt-6 flex flex-col">
+      {/* On wide screens the tracks hang in the left margin, so the cards
+          line up with the Education cards below. */}
+      <ol className="mt-6 flex flex-col xl:-ml-14">
         {/* Dec 2026: on the NMSU track, the route's latest terminal. */}
         <li className="flex items-stretch">
           <span className={GUTTER} aria-hidden="true">
