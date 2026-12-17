@@ -1,0 +1,29 @@
+{
+  "source": "Google Scholar",
+  "profileUrl": "https://scholar.google.com/citations?user=o6cDFRwAAAAJ&hl=en",
+  "updated": "2026-12-17",
+  "citations": 2,
+  "citationsSince": 2,
+  "sinceYear": 2021,
+  "hIndex": 1,
+  "hIndexSince": 1,
+  "i10Index": 0,
+  "i10IndexSince": 0,
+  "papers": [
+    {
+      "title": "Interpolating conformal algebra in () dimensions between the instant form and the light-front form of relativistic dynamics",
+      "citations": 1,
+      "year": 2026
+    },
+    {
+      "title": "The Poincaré Algebra Interpolation between Instant Form Dynamics (IFD) and Light Front Dynamics (LFD)",
+      "citations": 1,
+      "year": 2021
+    },
+    {
+      "title": "Interpolating conformal algebra in dimensions between the instant form and the light-front form of relativistic dynamics",
+      "citations": 0,
+      "year": 2026
+    }
+  ]
+}
