@@ -1,0 +1,24 @@
+{
+ "profileUrl": "https://github.com/Hariprashad-Ravikumar?tab=achievements",
+ "updated": "2026-12-17",
+ "achievements": [
+  {
+   "name": "Pull Shark",
+   "slug": "pull-shark",
+   "tier": "x2",
+   "image": "/images/github-achievements/pull-shark.png"
+  },
+  {
+   "name": "YOLO",
+   "slug": "yolo",
+   "tier": null,
+   "image": "/images/github-achievements/yolo.png"
+  },
+  {
+   "name": "Quickdraw",
+   "slug": "quickdraw",
+   "tier": null,
+   "image": "/images/github-achievements/quickdraw.png"
+  }
+ ]
+}
