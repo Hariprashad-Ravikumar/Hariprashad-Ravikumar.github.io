@@ -37,7 +37,7 @@ const NMSU_AFTER: Card = {
   href: "/research/",
   logo: NMSU_LOGO,
   title: "Graduate Research Assistant, Machine Learning & HPC",
-  org: "New Mexico State University",
+  org: "New Mexico State University, Las Cruces, New Mexico",
   dates: "Aug 2026 – Dec 2026",
   continued: true,
 };
@@ -57,7 +57,7 @@ const WD: Card = {
   ),
   fill: true,
   title: "Media Test Engineering Intern (HAMR Modeling & Simulation)",
-  org: "Western Digital",
+  org: "Western Digital, San Jose, California",
   dates: "May 2026 – Aug 2026",
 };
 
@@ -65,7 +65,7 @@ const NMSU_BEFORE: Card = {
   href: "/research/",
   logo: NMSU_LOGO,
   title: "Graduate Research Assistant, Machine Learning & HPC",
-  org: "New Mexico State University",
+  org: "New Mexico State University, Las Cruces, New Mexico",
   dates: "Aug 2021 – May 2026",
 };
 
