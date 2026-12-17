@@ -5,10 +5,29 @@ import Reveal from "@/components/ui/Reveal";
 
 /** Splits "Authors (Year). Title. Rest" so every entry on the page bolds its
  * title the same way the peer-reviewed entries do. */
-function Citation({ text, href, linkLabel, children }: { text: string; href?: string; linkLabel?: string; children?: ReactNode }) {
+function Citation({
+  text,
+  href,
+  linkLabel,
+  children,
+  index,
+}: {
+  text: string;
+  href?: string;
+  linkLabel?: string;
+  children?: ReactNode;
+  /** 1-based number shown in front of the entry; omit for an unnumbered list. */
+  index?: number;
+}) {
   const m = text.match(/^(.+?(?:\(\d{4}\)\.|et al\.))\s+(.+?\.)\s+(.*)$/);
   return (
-    <li className="border-t border-[var(--glass-border)] py-4">
+    <li className="flex gap-3 border-t border-[var(--glass-border)] py-4">
+      {index !== undefined && (
+        <span aria-hidden="true" className="text-body w-6 shrink-0 tabular-nums text-[var(--ink-500)]">
+          {index}.
+        </span>
+      )}
+      <div className="min-w-0 flex-1">
       <p className="text-body text-[var(--ink-900)]">
         {m ? (
           <>
@@ -27,6 +46,7 @@ function Citation({ text, href, linkLabel, children }: { text: string; href?: st
           </a>
         </div>
       )}
+      </div>
     </li>
   );
 }
@@ -96,8 +116,8 @@ export default function PublicationsPage() {
         <Reveal as="section" className="mt-10">
           <h2 className="text-h2 text-[var(--ink-900)]">Peer-Reviewed Publications</h2>
           <ul className="mt-4">
-            {PEER_REVIEWED.map((pub) => (
-              <PubEntry key={pub.title} pub={pub} showCredibility />
+            {PEER_REVIEWED.map((pub, i) => (
+              <PubEntry key={pub.title} pub={pub} showCredibility index={PEER_REVIEWED.length > 1 ? i + 1 : undefined} />
             ))}
           </ul>
         </Reveal>
@@ -116,8 +136,8 @@ export default function PublicationsPage() {
         <Reveal as="section" className="mt-10" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">In Preparation</h2>
           <ul className="mt-4">
-            {IN_PREPARATION.map((citation) => (
-              <Citation key={citation} text={citation} />
+            {IN_PREPARATION.map((citation, i) => (
+              <Citation key={citation} text={citation} index={IN_PREPARATION.length > 1 ? i + 1 : undefined} />
             ))}
           </ul>
         </Reveal>
@@ -139,8 +159,14 @@ export default function PublicationsPage() {
         <Reveal as="section" className="mt-10" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">Conference</h2>
           <ul className="mt-4">
-            {CONFERENCE.map((entry) => (
-              <Citation key={entry.citation} text={entry.citation} href={entry.href} linkLabel={entry.linkLabel} />
+            {CONFERENCE.map((entry, i) => (
+              <Citation
+                key={entry.citation}
+                text={entry.citation}
+                href={entry.href}
+                linkLabel={entry.linkLabel}
+                index={CONFERENCE.length > 1 ? i + 1 : undefined}
+              />
             ))}
           </ul>
         </Reveal>

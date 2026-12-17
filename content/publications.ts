@@ -65,6 +65,7 @@ export const FOUNDATIONS_URL = "https://www.mdpi.com/4259600";
 export const PREPRINTS: Publication[] = [];
 
 export const IN_PREPARATION: string[] = [
+  "Ravikumar, H., Engelhardt, M., et al. Dependence of the Sivers TMD Shift on Quark Longitudinal Momentum Fraction x from Lattice QCD. Manuscript in preparation for Physical Review D.",
   "Ravikumar, H. et al. Analytical modeling of grain magnetization dynamics in Heat-Assisted Magnetic Recording. Manuscript in preparation for IEEE Transactions on Magnetics.",
 ];
 

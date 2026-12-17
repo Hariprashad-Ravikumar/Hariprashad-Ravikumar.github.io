@@ -2,9 +2,24 @@ import type { Publication } from "@/content/publications";
 import { ArxivIcon } from "@/components/ui/brand-icons";
 import JournalCredibility from "@/components/ui/JournalCredibility";
 
-export default function PubEntry({ pub, showCredibility = false }: { pub: Publication; showCredibility?: boolean }) {
+export default function PubEntry({
+  pub,
+  showCredibility = false,
+  index,
+}: {
+  pub: Publication;
+  showCredibility?: boolean;
+  /** 1-based number shown in front of the entry; omit for an unnumbered list. */
+  index?: number;
+}) {
   return (
-    <li className="border-t border-[var(--glass-border)] py-4">
+    <li className="flex gap-3 border-t border-[var(--glass-border)] py-4">
+      {index !== undefined && (
+        <span aria-hidden="true" className="text-body w-6 shrink-0 tabular-nums text-[var(--ink-500)]">
+          {index}.
+        </span>
+      )}
+      <div className="min-w-0 flex-1">
       <p className="text-body text-[var(--ink-900)]">
         {pub.authors} <span className="font-semibold">{pub.title}</span> {pub.venue}
       </p>
@@ -32,6 +47,7 @@ export default function PubEntry({ pub, showCredibility = false }: { pub: Public
             </span>
           ),
         )}
+      </div>
       </div>
     </li>
   );
