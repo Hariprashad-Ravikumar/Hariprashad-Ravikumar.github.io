@@ -24,8 +24,11 @@ function caseStudyText(slug: string): string {
       .replace(/<[A-Z][\w.]*\b[\s\S]*?\/>/g, "")
       // Any tag left (wrappers, buttons, lists): keep its text, drop the tag.
       .replace(/<\/?[A-Za-z][\w.]*(\s[^<>]*)?>/g, "")
+      .replace(/&amp;/g, "&")
       .replace(/^[ \t]+|[ \t]+$/gm, "")
       .replace(/\n{3,}/g, "\n\n")
+      // A heading whose section was only a component (e.g. the Stack badges) is left empty.
+      .replace(/^#{2,}[^\n]*\n+(?=#{2,} |$(?![\s\S]))/gm, "")
       .trim();
   } catch {
     return "";
