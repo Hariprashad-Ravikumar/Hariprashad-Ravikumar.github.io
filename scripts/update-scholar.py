@@ -12,11 +12,15 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone
 
 USER = "o6cDFRwAAAAJ"
-URL = f"https://scholar.google.com/citations?user={USER}&hl=en&cstart=0&pagesize=100"
+URLS = [
+    f"https://scholar.google.com/citations?user={USER}&hl=en&cstart=0&pagesize=100",
+    f"https://scholar.google.com/citations?hl=en&user={USER}",
+]
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "scholar.json")
 
 
@@ -34,9 +38,9 @@ def to_int(s: str) -> int:
     return int(s) if s.isdigit() else 0
 
 
-def main() -> None:
+def fetch(url: str) -> str:
     req = urllib.request.Request(
-        URL,
+        url,
         headers={
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
@@ -44,11 +48,22 @@ def main() -> None:
             "Accept-Language": "en-US,en;q=0.9",
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            page = r.read().decode("utf-8", "replace")
-    except Exception as e:  # noqa: BLE001 - any network failure means "keep old data"
-        skip(f"request failed ({e})")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def main() -> None:
+    page, errors = "", []
+    for i, url in enumerate(URLS):
+        if i:
+            time.sleep(20)  # one gentle retry, never a burst
+        try:
+            page = fetch(url)
+            break
+        except Exception as e:  # noqa: BLE001 - any network failure means "keep old data"
+            errors.append(str(e))
+    if not page:
+        skip(f"request failed ({'; '.join(errors)})")
 
     if "gsc_rsb_st" not in page or "gsc_a_t" not in page:
         skip("profile page not returned (likely blocked or a CAPTCHA)")
