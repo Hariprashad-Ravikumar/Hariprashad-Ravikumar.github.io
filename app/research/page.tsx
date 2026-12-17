@@ -22,7 +22,7 @@ const THRUSTS = [
     title: "Lattice QCD and transverse momentum dependent distributions",
     meta: "PhD, Dr. Michael Engelhardt, NMSU",
     body: `How do quarks and gluons move inside the proton? End-to-end ML pipeline over ${METRICS.observables.value} observables from Monte Carlo simulation, ${METRICS.accuracy.value} accuracy via symbolic regression (PySR); GPU-accelerated CUDA C++ reduced processing time ${METRICS.speedup.value}; jackknife/bootstrap uncertainty quantification.`,
-    tags: ["CUDA C++", "PySR", "Monte Carlo", "Jackknife/Bootstrap"],
+    tags: ["CUDA C++", "PySR", "Monte Carlo", "Jackknife/bootstrap"],
     figuresKey: "lattice-tmd",
   },
   {
@@ -36,7 +36,7 @@ const THRUSTS = [
     title: "Conformal algebra interpolation",
     meta: "Collaboration with Prof. Chueng-Ryong Ji, NC State",
     body: "Mathematica symbolic-computation workflows analyzing algebraic structures and relativistic symmetry constraints. Published in Physical Review D 113, 096018 (2026); (3+1)-dimensional extension published in Foundations 6(4), 48 (2026) (arXiv:2609.36297).",
-    tags: ["Mathematica", "Symbolic Computation"],
+    tags: ["Mathematica", "Symbolic computation"],
     figuresKey: "conformal-algebra",
     credibility: true,
   },
@@ -114,7 +114,7 @@ export default function ResearchPage() {
             In addition to my core research and industry work, I maintain active independent
             collaborations. With <strong>Los Alamos National Laboratory</strong>, I develop and
             optimize parallelized C++ CUDA kernels on HPC clusters (NERSC Perlmutter) to accelerate
-            multi-terabyte calculations for nucleon Electric Dipole Moments (EDMs). Concurrently, I
+            multi-terabyte calculations for nucleon electric dipole moments (EDMs). Concurrently, I
             collaborate with <strong>North Carolina State University</strong>, utilizing Mathematica
             symbolic computation workflows on HPC clusters to analyze complex algebraic structures and
             relativistic symmetry constraints.
