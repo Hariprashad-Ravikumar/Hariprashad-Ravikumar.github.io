@@ -29,7 +29,7 @@ export default function ContactBand() {
           <BrandWordmark brand="linkedin" className="text-[16px]" />
         </LinkButton>
         <LinkButton href="/cv/CV_HARI.pdf" variant="secondary" target="_blank" rel="noopener noreferrer">
-          Download Résumé
+          Download résumé
         </LinkButton>
       </div>
     </Reveal>

@@ -45,7 +45,7 @@ export default function WDSpotlight() {
           Read the case study
         </LinkButton>
         <LinkButton href="/resume/" variant="secondary">
-          Full Résumé
+          Full résumé
         </LinkButton>
       </div>
     </Section>

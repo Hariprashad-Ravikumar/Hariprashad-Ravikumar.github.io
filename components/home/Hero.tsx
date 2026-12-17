@@ -112,11 +112,11 @@ export default function Hero() {
       >
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton href="/projects/" variant="primary">
-            View Projects
+            View projects
           </LinkButton>
           <span className="gradient-ring-cta">
             <LinkButton href="/cv/CV_HARI.pdf" variant="secondary" target="_blank" rel="noopener noreferrer">
-              Download Résumé
+              Download résumé
             </LinkButton>
           </span>
         </div>
