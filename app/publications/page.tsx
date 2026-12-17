@@ -79,7 +79,8 @@ function ThesisEntry({ thesis, citedBy }: { thesis: Thesis; citedBy?: number }) 
 import { CONFERENCE, IN_PREPARATION, MASTERS_THESIS, PEER_REVIEWED, PHD_THESIS, PREPRINTS } from "@/content/publications";
 import type { Thesis } from "@/content/publications";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
-import { citationsFor, formatScholarDate, getScholarStats } from "@/lib/scholar";
+import { citationsFor, getScholarStats } from "@/lib/scholar";
+import ScholarCard from "@/components/content/ScholarCard";
 
 export const metadata = buildMetadata({
   title: "Publications | Hariprashad Ravikumar",
@@ -117,26 +118,16 @@ export default function PublicationsPage() {
   return (
     <Container>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articles).replace(/</g, "\\u003c") }} />
-      <div className="max-w-4xl py-10 md:py-14">
+      <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Publications</h1>
         <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
           Peer-reviewed papers, work in progress, theses, and conference contributions.
         </p>
-        {scholar && (
-          <p className="mt-3 text-sm text-[var(--ink-500)]">
-            <a
-              href={scholar.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[var(--brand-500)] hover:underline"
-            >
-              Google Scholar
-            </a>
-            : {scholar.citations.toLocaleString("en-US")} citations · h-index {scholar.hIndex} · as of{" "}
-            {formatScholarDate(scholar.updated)}
-          </p>
-        )}
 
+        {/* Desktop: publications left, Scholar box in a sticky right column.
+            Phone: one column, Scholar box after the publications. */}
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12 xl:gap-16">
+        <div className="min-w-0 max-w-4xl">
         <Reveal as="section" className="mt-10">
           <h2 className="text-h2 text-[var(--ink-900)]">Peer-Reviewed Publications</h2>
           <ul className="mt-4">
@@ -200,6 +191,14 @@ export default function PublicationsPage() {
             ))}
           </ul>
         </Reveal>
+        </div>
+
+        {scholar && (
+          <aside className="mt-12 lg:sticky lg:top-24 lg:mt-10 lg:self-start">
+            <ScholarCard stats={scholar} />
+          </aside>
+        )}
+        </div>
       </div>
     </Container>
   );
