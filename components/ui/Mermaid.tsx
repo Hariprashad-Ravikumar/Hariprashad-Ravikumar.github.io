@@ -119,11 +119,11 @@ function enhanceDiagram(container: HTMLDivElement) {
 
 /** Light classDef colours -> dark equivalents (classDef can't take var(): the parser rejects it). */
 const DARK_SWAPS: Array<[string, string]> = [
-  ["fill:#eef1fc,stroke:#2e4fd6,color:#1a1d24", "fill:#222a4a,stroke:#8fa4ff,color:#ece9e2"],
-  ["fill:#e9f7f5,stroke:#14897d,color:#1a1d24", "fill:#17332f,stroke:#3cc9ba,color:#ece9e2"],
-  ["fill:#f6f3ec,stroke:#a16207,color:#1a1d24", "fill:#2e2a1f,stroke:#d6a84a,color:#ece9e2"],
-  ["fill:#fcfbf8,stroke:#8a909c,color:#1a1d24", "fill:#1b1f27,stroke:#8a909c,color:#ece9e2"],
-  ["fill:#f3f1ec,stroke:#5b6170,color:#1a1d24", "fill:#23272f,stroke:#a4aab6,color:#ece9e2"],
+  ["fill:#eef1fc,stroke:#2e4fd6,color:#1a1d24", "fill:#272a3a,stroke:#8d9ddf,color:#ede9e1"],
+  ["fill:#e9f7f5,stroke:#14897d,color:#1a1d24", "fill:#21302c,stroke:#6fb5a9,color:#ede9e1"],
+  ["fill:#f6f3ec,stroke:#a16207,color:#1a1d24", "fill:#2e2a1f,stroke:#d6a84a,color:#ede9e1"],
+  ["fill:#fcfbf8,stroke:#8a909c,color:#1a1d24", "fill:#242220,stroke:#968f84,color:#ede9e1"],
+  ["fill:#f3f1ec,stroke:#5b6170,color:#1a1d24", "fill:#2b2925,stroke:#aaa398,color:#ede9e1"],
 ];
 const themed = (src: string, dark: boolean) =>
   dark ? DARK_SWAPS.reduce((acc, [a, b]) => acc.replaceAll(a, b), src) : src;
@@ -158,11 +158,11 @@ export default function Mermaid({ children }: { children: string }) {
       themeVariables: dark
         ? {
             fontSize: "13px",
-            textColor: "#ece9e2",
-            lineColor: "#a4aab6",
-            edgeLabelBackground: "#1b1f27",
-            clusterBkg: "#1b1f27",
-            clusterBorder: "#2c323d",
+            textColor: "#ede9e1",
+            lineColor: "#aaa398",
+            edgeLabelBackground: "#242220",
+            clusterBkg: "#242220",
+            clusterBorder: "#37342f",
           }
         : {
             fontSize: "13px",

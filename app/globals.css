@@ -140,40 +140,45 @@
    app/layout.tsx (stored choice, else the OS preference). */
 :root[data-theme="dark"] {
   color-scheme: dark;
+  /* Warm charcoal: the light theme with the lights off. Same blue accent,
+     softened for a dark page; no teal or neon. */
+  --aurora-1: #a6b2e6;
+  --aurora-2: #8d9ddf;
+  --aurora-3: #7283c9;
 
-  --background-pearl: #14171c;
-  --background-blue: #1b2140;
-  --background-teal: #14302e;
+  --background-pearl: #1b1a17;
+  --background-blue: #201e1b;
+  --background-teal: #1f1d1a;
 
-  --ink-900: #ece9e2;
-  --ink-700: #d3d0c9;
-  --ink-500: #a4aab6;
-  --ink-400: #8b93a1;
+  --ink-900: #ede9e1;
+  --ink-700: #d4cfc6;
+  --ink-500: #aaa398;
+  --ink-400: #938c81;
 
-  --brand-900: #c3ccff;
-  --brand-700: #a5b1ff;
-  --brand-500: #8fa4ff;
-  --brand-300: #6f84f0;
+  --brand-900: #c9d0ee;
+  --brand-700: #a6b2e6;
+  --brand-500: #8d9ddf;
+  --brand-300: #7283c9;
 
-  --accent-500: #3cc9ba;
-  --accent-400: #5fd9cc;
-  --accent-700: #4fd1c3;
+  --accent-500: #8d9ddf;
+  --accent-400: #a6b2e6;
+  --accent-700: #a6b2e6;
 
-  --surface-50: #14171c;
-  --surface-0: #1b1f27;
-  --line: #2c323d;
+  --surface-50: #1b1a17;
+  --surface-0: #242220;
+  --line: #37342f;
   /* GitHub contribution chart (GitHub's own dark palette) */
-  --gh-0: #161b22;
+  --gh-0: #2c2a26;
   --gh-1: #0e4429;
   --gh-2: #006d32;
   --gh-3: #26a641;
   --gh-4: #39d353;
   --gh-cell-outline: rgba(255, 255, 255, 0.05);
 
-  --cta-bg: #c3ccff;
-  --cta-fg: #0a0e27;
+  --cta-bg: #c9d0ee;
+  --cta-fg: #1b1a17;
   --navy-solid: #1a2160;
-  --chrome-rgb: 20 23 28;
+  --chrome-rgb: 27 26 23;
   --glass-edge: rgba(255, 255, 255, 0.1);
   --sheen: rgba(255, 255, 255, 0.16);
 
@@ -189,13 +194,13 @@
   --icon-inspire-bg: #e6edf3;
   --icon-inspire-fg: #001529;
 
-  --mm-frontend: #23275a;
+  --mm-frontend: #272a3a;
   --mm-frontend-stroke: #818cf8;
   --mm-backend: #153524;
   --mm-backend-stroke: #4ade80;
   --mm-storage: #3a2f12;
   --mm-storage-stroke: #fbbf24;
-  --mm-external: #232830;
+  --mm-external: #2a2825;
   --mm-external-stroke: #94a3b8;
   --mm-devops: #3d1d20;
   --mm-devops-stroke: #f87171;

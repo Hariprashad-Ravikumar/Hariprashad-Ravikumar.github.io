@@ -23,7 +23,7 @@ export default function GitHubActivity({
   const allTime = contributions.years.reduce((s, y) => s + y.total, 0);
   const first = contributions.years[contributions.years.length - 1].year;
   return (
-    <section aria-labelledby="github-activity" className="mt-16">
+    <section aria-labelledby="github-activity" id="github" className="mt-16 scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <h2 id="github-activity" className="text-h3 text-[var(--ink-900)]">
