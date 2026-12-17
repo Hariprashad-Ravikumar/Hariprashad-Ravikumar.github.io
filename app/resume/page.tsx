@@ -35,7 +35,7 @@ export default function ResumePage() {
 
         <div className="min-w-0 flex-1">
           <h1 className="text-h1 text-[var(--ink-900)]">Résumé</h1>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mb-8 mt-5 flex flex-wrap gap-3">
             <LinkButton href="/cv/CV_HARI.pdf" variant="primary" target="_blank" rel="noopener noreferrer">
               Download PDF
             </LinkButton>
@@ -66,9 +66,9 @@ export default function ResumePage() {
                 <tbody>
                   {EDUCATION.map((row) => (
                     <tr key={row.degree} className="border-t border-[var(--glass-border)] first:border-t-0">
-                      <td className="py-2 pr-4 text-sm text-[var(--ink-500)]">{row.dates}</td>
-                      <td className="py-2 pr-4 text-sm font-semibold text-[var(--ink-900)]">{row.degree}</td>
-                      <td className="py-2 text-sm text-[var(--ink-700)]">{row.org}</td>
+                      <td className="whitespace-nowrap py-2 pr-4 align-top text-sm text-[var(--ink-500)]">{row.dates}</td>
+                      <td className="whitespace-nowrap py-2 pr-4 align-top text-sm font-semibold text-[var(--ink-900)]">{row.degree}</td>
+                      <td className="py-2 align-top text-sm text-[var(--ink-700)]">{row.org}</td>
                     </tr>
                   ))}
                 </tbody>
