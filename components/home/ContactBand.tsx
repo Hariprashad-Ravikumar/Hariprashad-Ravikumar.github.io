@@ -1,6 +1,7 @@
 import { LinkButton } from "@/components/ui/Button";
 import { METRICS } from "@/content/metrics";
-import { LinkedInIcon, MailIcon } from "@/components/ui/brand-icons";
+import { MailIcon } from "@/components/ui/brand-icons";
+import BrandWordmark from "@/components/ui/BrandWordmark";
 import Reveal from "@/components/ui/Reveal";
 import EmailReveal from "@/components/ui/EmailReveal";
 
@@ -25,8 +26,7 @@ export default function ContactBand() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <LinkedInIcon className="h-4 w-auto" />
-          LinkedIn
+          <BrandWordmark brand="linkedin" className="text-[16px]" />
         </LinkButton>
         <LinkButton href="/cv/CV_HARI.pdf" variant="secondary" target="_blank" rel="noopener noreferrer">
           Download Résumé

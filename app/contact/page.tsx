@@ -6,6 +6,7 @@ import EmailReveal from "@/components/ui/EmailReveal";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import InspireHEPWordmark from "@/components/ui/InspireHEPWordmark";
+import BrandWordmark, { WORDMARK_HAS_MARK, type WordmarkBrand } from "@/components/ui/BrandWordmark";
 import { buildMetadata } from "@/lib/seo";
 import {
   ArxivIcon,
@@ -25,6 +26,8 @@ export const metadata = buildMetadata({
   path: "/contact/",
   image: "/og/contact.png",
 });
+
+const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv" };
 
 const PROFESSIONAL = [
   { label: "LinkedIn", host: "linkedin.com", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
@@ -65,12 +68,14 @@ function ProfileGrid({ title, items }: { title: string; items: Profile[] }) {
               rel="noopener noreferrer"
               className="material-trim group flex min-h-16 items-center gap-3 rounded-[var(--r-md)] px-4 py-3"
             >
-              <Icon className="h-6 w-6 shrink-0" />
+              {!(WORDMARK_FOR[label] && WORDMARK_HAS_MARK[WORDMARK_FOR[label]]) && <Icon className="h-6 w-6 shrink-0" />}
               <span className="min-w-0 flex-1">
                 {label === "Google Scholar" ? (
                   <GoogleScholarWordmark className="text-[17px] text-[var(--ink-900)] group-hover:text-[var(--brand-500)]" />
                 ) : label === "InspireHEP" ? (
                   <InspireHEPWordmark className="text-[17px] text-[var(--ink-900)] group-hover:text-[var(--brand-500)]" />
+                ) : WORDMARK_FOR[label] ? (
+                  <BrandWordmark brand={WORDMARK_FOR[label]} className="text-[17px] text-[var(--ink-900)] group-hover:text-[var(--brand-500)]" />
                 ) : (
                   <span className="block text-sm font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{label}</span>
                 )}

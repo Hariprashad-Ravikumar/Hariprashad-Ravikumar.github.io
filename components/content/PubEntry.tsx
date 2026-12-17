@@ -1,5 +1,5 @@
 import type { Publication } from "@/content/publications";
-import { ArxivIcon } from "@/components/ui/brand-icons";
+import BrandWordmark from "@/components/ui/BrandWordmark";
 import JournalCredibility from "@/components/ui/JournalCredibility";
 
 export default function PubEntry({
@@ -41,8 +41,7 @@ export default function PubEntry({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 hover:underline"
             >
-              {link.label === "arXiv" && <ArxivIcon className="h-3.5 w-auto" />}
-              {link.label}
+              {link.label === "arXiv" ? <BrandWordmark brand="arxiv" underline /> : link.label}
             </a>
           ) : (
             <span key={link.label} className="text-[var(--ink-400)] opacity-60" title="TODO(hari): link not yet available">

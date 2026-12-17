@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { aiProviderUrl, extractAIContext } from "@/lib/ai-context";
 import { SITE_URL } from "@/lib/seo";
 import { ICONS } from "@/components/ui/brand-icons";
+import BrandWordmark from "@/components/ui/BrandWordmark";
 
 // Compact footer row: quiet text links, not buttons, so it never competes
 // with page content.
@@ -49,7 +50,7 @@ export default function AIShare() {
         <span>Ask an AI about this page:</span>
         <a className={actionClass} aria-label="Claude (opens in a new tab)" href={aiProviderUrl("claude", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "claude")}>
           <Image src="/images/brands/claude-spark.svg" alt="" width={14} height={14} className="h-3.5 w-3.5 object-contain" />
-          Claude
+          <BrandWordmark brand="claude" underline className="text-[15px]" />
         </a>
         <a className={actionClass} aria-label="ChatGPT (opens in a new tab)" href={aiProviderUrl("chatgpt", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "chatgpt")}>
           <svg aria-hidden="true" viewBox={ICONS.openai.viewBox} fill="currentColor" className="h-3.5 w-3.5">

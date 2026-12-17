@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArxivIcon } from "@/components/ui/brand-icons";
+import BrandWordmark from "@/components/ui/BrandWordmark";
 import { LinkButton } from "@/components/ui/Button";
 import JournalCredibility from "@/components/ui/JournalCredibility";
 import { PEER_REVIEWED } from "@/content/publications";
@@ -24,8 +24,13 @@ export default function PublicationHighlight() {
         {pub.links.map((link) =>
           link.href ? (
             <LinkButton key={link.label} href={link.href} variant="secondary" target="_blank" rel="noopener noreferrer">
-              {link.label === "arXiv" && <ArxivIcon className="h-4 w-auto" />}
-              {link.label === "DOI" ? "Read the paper" : link.label}
+              {link.label === "arXiv" ? (
+                <BrandWordmark brand="arxiv" className="text-[16px]" />
+              ) : link.label === "DOI" ? (
+                "Read the paper"
+              ) : (
+                link.label
+              )}
             </LinkButton>
           ) : null,
         )}

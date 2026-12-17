@@ -4,6 +4,7 @@ import EmailReveal from "@/components/ui/EmailReveal";
 import AIShare from "@/components/ui/AIShare";
 import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import InspireHEPWordmark from "@/components/ui/InspireHEPWordmark";
+import BrandWordmark, { WORDMARK_HAS_MARK, type WordmarkBrand } from "@/components/ui/BrandWordmark";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import {
   ArxivIcon,
@@ -17,6 +18,8 @@ import {
   OrcidIcon,
   ResearchGateIcon,
 } from "@/components/ui/brand-icons";
+
+const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv" };
 
 const LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
@@ -71,11 +74,13 @@ export default function Footer() {
                   rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="inline-flex min-h-11 items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline"
                 >
-                  {link.Icon && <link.Icon className="h-3.5 w-auto" />}
+                  {link.Icon && !(WORDMARK_FOR[link.label] && WORDMARK_HAS_MARK[WORDMARK_FOR[link.label]]) && <link.Icon className="h-3.5 w-auto" />}
                   {link.label === "Google Scholar" ? (
                     <GoogleScholarWordmark underline className="text-[15px]" />
                   ) : link.label === "InspireHEP" ? (
                     <InspireHEPWordmark underline className="text-[15px]" />
+                  ) : WORDMARK_FOR[link.label] ? (
+                    <BrandWordmark brand={WORDMARK_FOR[link.label]} underline className="text-[15px]" />
                   ) : (
                     link.label
                   )}
