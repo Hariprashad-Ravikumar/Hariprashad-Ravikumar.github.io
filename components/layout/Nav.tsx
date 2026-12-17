@@ -78,14 +78,19 @@ export default function Nav() {
   // While the menu is open the page behind it stays put, and Escape closes it.
   useEffect(() => {
     if (!open) return;
+    // iOS ignores overflow on body alone, so lock the root element too.
+    const root = document.documentElement;
     const prev = document.body.style.overflow;
+    const prevRoot = root.style.overflow;
     document.body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      root.style.overflow = prevRoot;
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -93,7 +98,8 @@ export default function Nav() {
   return (
     <>
       <motion.header
-        className="material-chrome sticky top-0 z-50 border-t-0"
+        data-menu-open={open ? "" : undefined}
+        className="site-header material-chrome sticky top-0 z-50 border-t-0"
         style={{
           backdropFilter: backdropBlur,
           WebkitBackdropFilter: backdropBlur,
@@ -179,12 +185,11 @@ export default function Nav() {
         {open && (
           <motion.div
             key="mobile-menu"
-            initial={{ opacity: 0, scale: 0.98, backdropFilter: "blur(0px) saturate(100%)" }}
-            animate={{ opacity: 1, scale: 1, backdropFilter: "blur(40px) saturate(180%)" }}
-            exit={{ opacity: 0, scale: 0.98, backdropFilter: "blur(0px) saturate(100%)" }}
-            transition={springDefault}
-            style={{ transformOrigin: "top", WebkitBackdropFilter: "blur(40px) saturate(180%)" }}
-            className="material-chrome mobile-nav-panel fixed inset-0 top-16 z-40 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="mobile-nav-panel fixed inset-0 z-40 overflow-y-auto overscroll-contain pt-16 lg:hidden"
           >
             <Container>
               <ul className="flex flex-col py-4">

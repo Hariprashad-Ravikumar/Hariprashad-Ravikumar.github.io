@@ -32,7 +32,7 @@ const LINKS = [
     Icon: ResearchGateIcon,
   },
   { label: "ORCID", href: "https://orcid.org/0000-0002-3276-852X", Icon: OrcidIcon },
-  { label: "arXiv", href: "https://arxiv.org/abs/2601.19251", Icon: ArxivIcon },
+  { label: "arXiv", href: "https://arxiv.org/search/hep-th?searchtype=author&query=Ravikumar,+H", Icon: ArxivIcon },
 ];
 
 /** Next.js mark drawn as the solid circle with a cut-out "N", so it reads
