@@ -82,7 +82,7 @@ function Rail({
   const w = route ? 3 : 2;
   return (
     <span
-      className="absolute rounded-full"
+      className="absolute"
       style={{
         left: `calc(${x}% - ${w / 2}px)`,
         top: from,
