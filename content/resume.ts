@@ -1,6 +1,6 @@
 /**
  * §10.8 CV content, plus items marked "unchanged" carried over verbatim from
- * the legacy cv.html. Graduate-Level Coursework isn't one of the plan's 9
+ * the legacy cv.html. Graduate-level coursework isn't one of the plan's 9
  * numbered sections but wasn't flagged for removal either — kept per §17.7
  * ("ask before deleting anything under cv/"), just not sub-nav-priority.
  */

@@ -78,7 +78,7 @@ export default function ResumePage() {
             </div>
 
             <div className="mt-3">
-              <p className="text-h3 text-[var(--ink-900)]">Graduate-Level Coursework</p>
+              <p className="text-h3 text-[var(--ink-900)]">Graduate-level coursework</p>
               <div className="overflow-x-auto">
                 <table className="mt-2 w-full text-left">
                   <tbody>
@@ -173,7 +173,7 @@ export default function ResumePage() {
 
           <ResumeSection id="schools" title="Schools and workshops">
             <div>
-              <p className="text-h3 text-[var(--ink-900)]">Internships & Schools Attended</p>
+              <p className="text-h3 text-[var(--ink-900)]">Schools attended</p>
               <ul className="mt-2 flex flex-col gap-3">
                 {SCHOOLS.map((school) => (
                   <li key={school.title}>
@@ -187,7 +187,7 @@ export default function ResumePage() {
               </ul>
             </div>
             <div className="mt-3">
-              <p className="text-h3 text-[var(--ink-900)]">Workshops & Courses Attended</p>
+              <p className="text-h3 text-[var(--ink-900)]">Workshops and courses attended</p>
               <ul className="mt-2 flex flex-col gap-3">
                 {WORKSHOPS.map((workshop) => (
                   <li key={workshop.title}>
