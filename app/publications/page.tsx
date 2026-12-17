@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import Container from "@/components/layout/Container";
 import PubEntry from "@/components/content/PubEntry";
 import Reveal from "@/components/ui/Reveal";
 
 /** Splits "Authors (Year). Title. Rest" so every entry on the page bolds its
  * title the same way the peer-reviewed entries do. */
-function Citation({ text, href, linkLabel }: { text: string; href?: string; linkLabel?: string }) {
+function Citation({ text, href, linkLabel, children }: { text: string; href?: string; linkLabel?: string; children?: ReactNode }) {
   const m = text.match(/^(.+?(?:\(\d{4}\)\.|et al\.))\s+(.+?\.)\s+(.*)$/);
   return (
     <li className="border-t border-[var(--glass-border)] py-4">
@@ -18,6 +19,7 @@ function Citation({ text, href, linkLabel }: { text: string; href?: string; link
           text
         )}
       </p>
+      {children}
       {href && (
         <div className="mt-2 text-sm font-medium text-[var(--brand-500)]">
           <a href={encodeURI(href)} target="_blank" rel="noopener noreferrer" className="hover:underline">
@@ -28,13 +30,33 @@ function Citation({ text, href, linkLabel }: { text: string; href?: string; link
     </li>
   );
 }
-import { CONFERENCE, IN_PREPARATION, PEER_REVIEWED, PREPRINTS, THESES } from "@/content/publications";
+function ThesisEntry({ thesis }: { thesis: Thesis }) {
+  return (
+    <Citation text={thesis.citation}>
+      {thesis.committee && <p className="mt-2 text-sm text-[var(--ink-700)]">{thesis.committee}</p>}
+      {thesis.summary && <p className="mt-2 text-sm leading-relaxed text-[var(--ink-700)]">{thesis.summary}</p>}
+      {thesis.keywords && thesis.keywords.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Keywords">
+          {thesis.keywords.map((k) => (
+            <li key={k} className="rounded-full border border-[var(--line)] px-2.5 py-0.5 text-xs text-[var(--ink-700)]">
+              {k}
+            </li>
+          ))}
+        </ul>
+      )}
+      {thesis.availability && <p className="mt-3 text-sm font-medium text-[var(--ink-500)]">{thesis.availability}</p>}
+    </Citation>
+  );
+}
+
+import { CONFERENCE, IN_PREPARATION, MASTERS_THESIS, PEER_REVIEWED, PHD_THESIS, PREPRINTS } from "@/content/publications";
+import type { Thesis } from "@/content/publications";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Publications | Hariprashad Ravikumar",
   description:
-    "Peer-reviewed work including Physical Review D 113, 096018 (2026), plus preprints, manuscripts in preparation, and conference proceedings.",
+    "Peer-reviewed work including Physical Review D 113, 096018 (2026), plus a PhD dissertation on lattice QCD, manuscripts in preparation, theses, and conference talks.",
   path: "/publications/",
   image: "/og/publications.png",
 });
@@ -68,7 +90,7 @@ export default function PublicationsPage() {
       <div className="max-w-4xl py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Publications</h1>
         <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
-          Peer-reviewed papers, work in progress, conference contributions, and theses.
+          Peer-reviewed papers, work in progress, theses, and conference contributions.
         </p>
 
         <Reveal as="section" className="mt-10">
@@ -101,19 +123,24 @@ export default function PublicationsPage() {
         </Reveal>
 
         <Reveal as="section" className="mt-10" delay={0.05}>
-          <h2 className="text-h2 text-[var(--ink-900)]">Conference</h2>
+          <h2 className="text-h2 text-[var(--ink-900)]">PhD Thesis</h2>
           <ul className="mt-4">
-            {CONFERENCE.map((entry) => (
-              <Citation key={entry.citation} text={entry.citation} href={entry.href} linkLabel={entry.linkLabel} />
-            ))}
+            <ThesisEntry thesis={PHD_THESIS} />
           </ul>
         </Reveal>
 
         <Reveal as="section" className="mt-10" delay={0.05}>
-          <h2 className="text-h2 text-[var(--ink-900)]">Theses</h2>
+          <h2 className="text-h2 text-[var(--ink-900)]">Master&apos;s Thesis</h2>
           <ul className="mt-4">
-            {THESES.map((entry) => (
-              <Citation key={entry.citation} text={entry.citation} />
+            <ThesisEntry thesis={MASTERS_THESIS} />
+          </ul>
+        </Reveal>
+
+        <Reveal as="section" className="mt-10" delay={0.05}>
+          <h2 className="text-h2 text-[var(--ink-900)]">Conference</h2>
+          <ul className="mt-4">
+            {CONFERENCE.map((entry) => (
+              <Citation key={entry.citation} text={entry.citation} href={entry.href} linkLabel={entry.linkLabel} />
             ))}
           </ul>
         </Reveal>

@@ -78,12 +78,37 @@ export const CONFERENCE: { citation: string; href?: string; linkLabel?: string }
   },
 ];
 
-export const THESES: { citation: string }[] = [
-  {
-    citation:
-      "Ravikumar, H. (2021). The Poincaré Algebra Interpolation between Instant Form Dynamics (IFD) and Light-Front Dynamics (LFD). MSc thesis, NIT Jalandhar. Supervised by Prof. Harleen Dahiya, in collaboration with Prof. Chueng-Ryong Ji.",
-  },
-];
+export type Thesis = {
+  citation: string;
+  /** Short plain-language summary shown under the citation. */
+  summary?: string;
+  committee?: string;
+  keywords?: string[];
+  /** Where it can be read, or a note on when it will be. */
+  availability?: string;
+};
+
+export const PHD_THESIS: Thesis = {
+  citation:
+    "Ravikumar, H. (2026). Dependence of the Sivers TMD Shift on Quark Longitudinal Momentum Fraction x from Lattice QCD. PhD dissertation, Department of Physics, New Mexico State University.",
+  summary:
+    "Computes how the isovector (u\u2212d) Sivers shift depends on the quark momentum fraction x in lattice QCD with 2+1 flavors of clover-improved Wilson fermions (a = 0.114 fm, pion mass 317 MeV). Scans the full accessible range of b\u00b7P using off-axis staple-shaped Wilson lines obtained by interpolation, then uses PySR symbolic regression and a global fit to extrapolate to the light-cone limit. The x-weighted Sivers shift at |b_T| = 0.34 fm is about 0.006\u20130.011 GeV for 0.3 \u2264 x \u2264 0.4, and is close to, but not exactly, factorized in x and |b_T| (6\u20138% from the best factorized form).",
+  committee:
+    "Advisor: Michael G. Engelhardt. Committee: Matthew D. Sievert, Ludi Miao, Tuan Le.",
+  keywords: [
+    "Lattice QCD",
+    "Sivers function",
+    "TMDs",
+    "Parton distribution functions",
+    "Symbolic regression",
+  ],
+  availability: "Forthcoming on ProQuest Dissertations & Theses (publication no. 33030427).",
+};
+
+export const MASTERS_THESIS: Thesis = {
+  citation:
+    "Ravikumar, H. (2021). The Poincaré Algebra Interpolation between Instant Form Dynamics (IFD) and Light-Front Dynamics (LFD). MSc thesis, NIT Jalandhar. Supervised by Prof. Harleen Dahiya, in collaboration with Prof. Chueng-Ryong Ji.",
+};
 
 export const GOOGLE_SCHOLAR_URL: string | null =
   "https://scholar.google.com/citations?user=o6cDFRwAAAAJ&hl=en";
