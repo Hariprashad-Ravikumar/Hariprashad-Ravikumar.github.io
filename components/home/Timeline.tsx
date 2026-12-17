@@ -12,7 +12,7 @@ import SpotlightCard from "@/components/ui/SpotlightCard";
    joins the two research entries and runs past the internship, to show that
    they are one continuous role. */
 
-const LINE = "color-mix(in srgb, var(--ink-500) 55%, transparent)";
+const LINE = "color-mix(in srgb, var(--ink-500) 75%, transparent)";
 const DOT = "var(--brand-500)";
 
 type Card = {
