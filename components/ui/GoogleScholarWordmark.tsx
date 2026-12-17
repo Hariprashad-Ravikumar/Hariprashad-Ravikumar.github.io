@@ -6,9 +6,9 @@
  *  alt plus the word give links an accessible name of "Google Scholar". */
 export const GOOGLE_WORDMARK = "/images/logos/google-wordmark.svg";
 
-export default function GoogleScholarWordmark({ className = "" }: { className?: string }) {
+export default function GoogleScholarWordmark({ className = "", underline = false }: { className?: string; underline?: boolean }) {
   return (
-    <span data-ai-text="Google Scholar" className={`gs-wordmark relative inline-block whitespace-nowrap leading-none transition-colors ${className}`}>
+    <span data-ai-text="Google Scholar" className={`gs-wordmark${underline ? " gs-underline" : ""} relative inline-block whitespace-nowrap leading-none transition-colors ${className}`}>
       {/* The wordmark's baseline sits at 75% of its height; vertical-align
           lowers it so "Google" and "Scholar" share one baseline. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}

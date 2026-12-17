@@ -852,10 +852,10 @@ body:has([data-not-found]) [data-ai-share] {
   display: none;
 }
 
-/* Google + Scholar wordmark: one even underline under the whole logo (image
+/* Google + Scholar wordmark, where its neighbours are underlined links (footer): one even underline under the whole logo (image
    and word), drawn below the "g" descenders, shown on hover and keyboard focus
    like other links. text-decoration can't underline an image, hence ::after. */
-.gs-wordmark::after {
+.gs-wordmark.gs-underline::after {
   content: "";
   position: absolute;
   left: 0;
@@ -866,8 +866,8 @@ body:has([data-not-found]) [data-ai-share] {
   opacity: 0;
   transition: opacity 150ms ease;
 }
-a:hover .gs-wordmark::after,
-a:focus-visible .gs-wordmark::after {
+a:hover .gs-wordmark.gs-underline::after,
+a:focus-visible .gs-wordmark.gs-underline::after {
   opacity: 1;
 }
 /* The link's own hover underline would reach "Scholar" through the flex item

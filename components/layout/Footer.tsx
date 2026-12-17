@@ -71,7 +71,7 @@ export default function Footer() {
                   className="inline-flex min-h-11 items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline"
                 >
                   {link.Icon && <link.Icon className="h-3.5 w-auto" />}
-                  {link.label === "Google Scholar" ? <GoogleScholarWordmark className="text-[15px]" /> : link.label}
+                  {link.label === "Google Scholar" ? <GoogleScholarWordmark underline className="text-[15px]" /> : link.label}
                 </a>
               ) : (
                 // Not opacity-reduced — that drops contrast below WCAG AA.
