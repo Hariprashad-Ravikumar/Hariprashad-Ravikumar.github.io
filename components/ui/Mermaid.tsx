@@ -226,7 +226,7 @@ export default function Mermaid({ children }: { children: string }) {
 
   return (
     <div
-      className="flex justify-center overflow-x-auto w-full max-w-full [&>svg]:min-w-[480px] sm:[&>svg]:min-w-0"
+      className="w-full max-w-full overflow-x-auto overscroll-x-contain [&>svg]:mx-auto [&>svg]:block [&>svg]:min-w-[480px] sm:[&>svg]:min-w-0"
       ref={ref}
       data-ai-text={`\n\n\`\`\`mermaid\n${children.trim()}\n\`\`\`\n\n`}
     >

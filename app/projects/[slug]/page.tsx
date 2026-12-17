@@ -194,7 +194,7 @@ export default async function ProjectCaseStudyPage({
         {h1Override ? (
           <h1 className="text-h1 text-[var(--ink-900)]">
             <span className="block font-bold">{h1Override.line1}</span>
-            <span className="block font-bold">{h1Override.line2}</span>
+            <span className="mt-1 block text-[0.62em] font-semibold leading-tight text-[var(--ink-700)]">{h1Override.line2}</span>
             <span className="mt-3 flex items-center gap-2.5 text-lg font-normal text-[var(--ink-500)] sm:text-xl">
               <Picture
                 src="/images/wd/WD_Logo"
