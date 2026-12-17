@@ -155,7 +155,7 @@ function EmailSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           } catch {
             /* Already gone with its container. */
           }
-        }, 320);
+        }, 400);
     };
   }, [open]);
 
@@ -171,6 +171,8 @@ function EmailSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   };
 
   const panelInitial = reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 };
+  // The panel leaves on a short timed exit, not the spring, so it is gone
+  // before the check widget is removed 400ms after closing.
   const panelAnimate = reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 };
 
   return (
@@ -194,7 +196,7 @@ function EmailSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             tabIndex={-1}
             initial={panelInitial}
             animate={panelAnimate}
-            exit={panelInitial}
+            exit={{ ...panelInitial, transition: { duration: reducedMotion ? 0.001 : 0.18, ease: "easeIn" } }}
             transition={reducedMotion ? { duration: 0.15 } : springDefault}
             className="material-surface w-full max-w-[360px] rounded-[var(--r-lg)] p-5 text-[var(--ink-900)] shadow-[var(--shadow-lg)] outline-none"
           >
