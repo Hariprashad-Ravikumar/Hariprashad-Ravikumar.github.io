@@ -16,7 +16,9 @@ import {
  * numbers are already correct by the time a reader scrolls to them.
  */
 function useCountUp(value: string) {
-  const match = value.match(/^([\d,]+)(.*)$/);
+  // Whole numbers only. A decimal like "1.057" or "93.9%" is shown as is, so
+  // the page never shows a wrong in-between number like "0.057".
+  const match = value.match(/^([\d,]+)(?![.\d])(.*)$/);
   const [display, setDisplay] = useState(match ? `0${match[2]}` : value);
 
   useEffect(() => {
@@ -63,7 +65,10 @@ export default function MetricTile({
       variants={sectionRevealVariants}
       transition={sectionRevealTransition}
     >
-      <span className="text-mono-metric text-[var(--brand-900)]">{display}</span>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true" className="text-mono-metric text-[var(--brand-900)]">
+        {display}
+      </span>
       <span className="text-small text-[var(--ink-500)]">{label}</span>
     </motion.div>
   );
