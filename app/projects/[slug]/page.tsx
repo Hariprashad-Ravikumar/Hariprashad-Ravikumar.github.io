@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Container from "@/components/layout/Container";
 import Picture from "@/components/ui/Picture";
+import YouTubeLoop from "@/components/media/YouTubeLoop";
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/Button";
 import { GitHubIcon, GoogleCloudIcon, HuggingFaceIcon, LinkedInIcon } from "@/components/ui/brand-icons";
@@ -104,6 +105,8 @@ function CaseStudyLead({ project }: { project: Project }) {
             <source src={cover.mp4} type="video/mp4" />
             <source src={cover.webm} type="video/webm" />
           </video>
+        ) : cover.mode === "youtube" ? (
+          <YouTubeLoop id={cover.id} title={cover.alt} />
         ) : cover.mode === "generated" || cover.mode === "photo" ? (
           <Picture src={cover.src} alt={cover.alt} width={1920} height={1080} sizes="(min-width: 1120px) 1072px, 100vw" className="aspect-video h-auto w-full object-cover" priority />
         ) : null}

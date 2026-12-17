@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Picture from "@/components/ui/Picture";
+import YouTubeLoop from "@/components/media/YouTubeLoop";
 import {
   prefersReducedMotion,
   sectionRevealTransition,
@@ -21,7 +22,8 @@ export type CoverMode =
       tags: string[];
     }
   | { mode: "video"; mp4: string; webm: string; poster: string; alt: string }
-  | { mode: "gif"; src: string; alt: string; width: number; height: number };
+  | { mode: "gif"; src: string; alt: string; width: number; height: number }
+  | { mode: "youtube"; id: string; alt: string };
 
 // Materialize-in: scale + fade together, once, as the cover enters view.
 // Consistent across all three cover modes so a mixed grid doesn't pop in
@@ -133,6 +135,21 @@ export default function ProjectCover(props: CoverMode) {
           decoding="async"
           className="h-full w-full object-cover"
         />
+      </motion.div>
+    );
+  }
+
+  if (props.mode === "youtube") {
+    return (
+      <motion.div
+        className="relative z-10 w-full overflow-hidden rounded-t-[var(--r-md)]"
+        initial="hidden"
+        whileInView="visible"
+        viewport={sectionRevealViewport}
+        variants={coverRevealVariants}
+        transition={sectionRevealTransition}
+      >
+        <YouTubeLoop id={props.id} title={props.alt} />
       </motion.div>
     );
   }
