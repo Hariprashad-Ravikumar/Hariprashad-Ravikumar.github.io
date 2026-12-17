@@ -10,6 +10,7 @@ import Education from "@/components/home/Education";
 import TechStack from "@/components/home/TechStack";
 import PublicationHighlight from "@/components/home/PublicationHighlight";
 import ContactBand from "@/components/home/ContactBand";
+import LiveActivity from "@/components/home/LiveActivity";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
       <PhysicsToML />
       <FeaturedProjects />
       <PublicationHighlight />
+      <LiveActivity />
       <TechStack />
       <ContactBand />
     </Container>

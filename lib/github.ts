@@ -48,3 +48,38 @@ export function formatGitHubDate(iso: string): string {
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
+
+/** Public GitHub summary for the homepage (scripts/update-github-profile.py). */
+export type GitHubRepoSummary = {
+  name: string;
+  description: string;
+  url: string;
+  language: string | null;
+  color: string | null;
+  /** YYYY-MM-DD of the last push. */
+  pushed: string;
+};
+export type GitHubLanguage = { name: string; color: string | null; count: number };
+export type GitHubProfile = {
+  login: string;
+  profileUrl: string;
+  updated: string;
+  publicRepos: number;
+  recent: GitHubRepoSummary[];
+  languages: GitHubLanguage[];
+  mergedPRs: { title: string; repo: string; url: string; merged: string }[];
+};
+
+export function getGitHubProfile(): GitHubProfile | null {
+  const data = readJson<GitHubProfile>("github-profile.json");
+  if (!data || !Array.isArray(data.recent) || !Array.isArray(data.languages)) return null;
+  return data;
+}
+
+/** "Dec 7" from "2026-12-07", in UTC; adds the year when it isn't `refYear`. */
+export function formatShortDate(iso: string, refYear?: number): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  const sameYear = refYear === undefined || d.getUTCFullYear() === refYear;
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", ...(sameYear ? {} : { year: "numeric" }), timeZone: "UTC" });
+}

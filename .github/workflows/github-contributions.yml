@@ -16,15 +16,18 @@ jobs:
       - run: python3 scripts/update-github-contributions.py
         env: { GITHUB_TOKEN: "${{ github.token }}" }
       - run: python3 scripts/update-github-achievements.py
+      # Recent public repos and languages for the homepage strip.
+      - run: python3 scripts/update-github-profile.py
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
       - name: Commit and redeploy if the chart or badges changed
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          git add -N data/github-contributions.json data/github-achievements.json public/images/github-achievements 2>/dev/null || true
-          if git diff --quiet -- data/github-contributions.json data/github-achievements.json public/images/github-achievements; then echo "No change."; exit 0; fi
+          git add -N data/github-contributions.json data/github-achievements.json data/github-profile.json public/images/github-achievements 2>/dev/null || true
+          if git diff --quiet -- data/github-contributions.json data/github-achievements.json data/github-profile.json public/images/github-achievements; then echo "No change."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/github-contributions.json data/github-achievements.json public/images/github-achievements 2>/dev/null || git add data/github-contributions.json
-          git commit -q -m "Update GitHub contributions"
+          git add data/github-contributions.json data/github-achievements.json data/github-profile.json public/images/github-achievements 2>/dev/null || git add data/github-contributions.json
+          git commit -q -m "Update GitHub contributions and profile"
           git pull -q --rebase origin main
           git push
           # A push made with GITHUB_TOKEN doesn't start other workflows, so start the deploy here.

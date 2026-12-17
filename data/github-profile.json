@@ -1,0 +1,60 @@
+{
+ "login": "Hariprashad-Ravikumar",
+ "profileUrl": "https://github.com/Hariprashad-Ravikumar",
+ "updated": "2026-12-17",
+ "publicRepos": 33,
+ "recent": [
+  {
+   "name": "Sivers_TMD_Lattice_Analysis_Mathematica_PySR",
+   "description": "Data Analysis for Lattice Siverse TMD Projects",
+   "url": "https://github.com/Hariprashad-Ravikumar/Sivers_TMD_Lattice_Analysis_Mathematica_PySR",
+   "language": "Wolfram Language",
+   "color": "#dd1100",
+   "pushed": "2026-12-07"
+  },
+  {
+   "name": "QLUA_codes_for_TMD",
+   "description": "This repo contains additional QLUA code developed for TMD lattice QCD calaculations",
+   "url": "https://github.com/Hariprashad-Ravikumar/QLUA_codes_for_TMD",
+   "language": "Jupyter Notebook",
+   "color": "#DA5B0B",
+   "pushed": "2026-11-10"
+  },
+  {
+   "name": "CV-GitHub-Actions-LaTeX-ci-cd",
+   "description": "Fully automated GitHub Actions workflow to compile LaTeX CV and deploy PDF directly to my GitHub Pages.",
+   "url": "https://github.com/Hariprashad-Ravikumar/CV-GitHub-Actions-LaTeX-ci-cd",
+   "language": "TeX",
+   "color": "#3D6117",
+   "pushed": "2026-11-02"
+  }
+ ],
+ "languages": [
+  {
+   "name": "Jupyter Notebook",
+   "color": "#DA5B0B",
+   "count": 12
+  },
+  {
+   "name": "TeX",
+   "color": "#3D6117",
+   "count": 11
+  },
+  {
+   "name": "HTML",
+   "color": "#e34c26",
+   "count": 3
+  },
+  {
+   "name": "Wolfram Language",
+   "color": "#dd1100",
+   "count": 3
+  },
+  {
+   "name": "Python",
+   "color": "#3572A5",
+   "count": 2
+  }
+ ],
+ "mergedPRs": []
+}
