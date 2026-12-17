@@ -152,7 +152,7 @@ export default function PublicationsPage() {
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12 xl:gap-16">
         <div className="min-w-0 max-w-4xl">
         <Reveal as="section" className="mt-10">
-          <h2 className="text-h2 text-[var(--ink-900)]">Peer-Reviewed Publications</h2>
+          <h2 className="text-h2 text-[var(--ink-900)]">Peer-reviewed publications</h2>
           <ul className="mt-4">
             {PEER_REVIEWED.map((pub, i) => (
               <PubEntry
@@ -178,7 +178,7 @@ export default function PublicationsPage() {
         )}
 
         <Reveal as="section" className="mt-10" delay={0.05}>
-          <h2 className="text-h2 text-[var(--ink-900)]">In Preparation</h2>
+          <h2 className="text-h2 text-[var(--ink-900)]">In preparation</h2>
           <ul className="mt-4">
             {IN_PREPARATION.map((citation, i) => (
               <Citation key={citation} text={citation} index={IN_PREPARATION.length > 1 ? i + 1 : undefined} />
@@ -187,14 +187,14 @@ export default function PublicationsPage() {
         </Reveal>
 
         <Reveal as="section" className="mt-10" delay={0.05}>
-          <h2 className="text-h2 text-[var(--ink-900)]">PhD Thesis</h2>
+          <h2 className="text-h2 text-[var(--ink-900)]">PhD thesis</h2>
           <ul className="mt-4">
             <ThesisEntry thesis={PHD_THESIS} citedBy={citationsFor(scholar, PHD_THESIS.citation.replace(/^.*?\(\d{4}\)\.\s+/, "").split(". ")[0])} />
           </ul>
         </Reveal>
 
         <Reveal as="section" className="mt-10" delay={0.05}>
-          <h2 className="text-h2 text-[var(--ink-900)]">Master&apos;s Thesis</h2>
+          <h2 className="text-h2 text-[var(--ink-900)]">Master&apos;s thesis</h2>
           <ul className="mt-4">
             <ThesisEntry thesis={MASTERS_THESIS} citedBy={citationsFor(scholar, MASTERS_THESIS.citation.replace(/^.*?\(\d{4}\)\.\s+/, "").split(". ")[0])} />
           </ul>

@@ -11,7 +11,7 @@ import ThemeToggle from "./ThemeToggle";
 import CommandMenu, { SearchButton } from "./CommandMenu";
 
 const LINKS = [
-  { href: "/projects/wd-internship-2026", label: "Work Experience" },
+  { href: "/projects/wd-internship-2026", label: "Work experience" },
   { href: "/research", label: "Research" },
   { href: "/projects", label: "Projects" },
   { href: "/publications", label: "Publications" },
@@ -46,7 +46,7 @@ function NavPill({ href, label, active }: { href: string; label: string; active:
 
 /** Pathnames come back with a trailing slash (trailingSlash: true), while
  * LINKS have none; compare without it. Case studies count as Projects,
- * except the WD one, which is Work Experience. */
+ * except the WD one, which is Work experience. */
 function normalize(path: string) {
   return path.replace(/\/+$/, "") || "/";
 }

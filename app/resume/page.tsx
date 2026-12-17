@@ -44,7 +44,7 @@ export default function ResumePage() {
             <EmailReveal variant="secondary">Show email</EmailReveal>
           </div>
 
-          <ResumeSection id="industry" title="Industry Experience">
+          <ResumeSection id="industry" title="Industry experience">
             {INDUSTRY_EXPERIENCE.map((role) => (
               <div key={role.role}>
                 <p className="text-h3 text-[var(--ink-900)]">{role.role}</p>
@@ -96,7 +96,7 @@ export default function ResumePage() {
             </div>
           </ResumeSection>
 
-          <ResumeSection id="skills" title="Technical Skills">
+          <ResumeSection id="skills" title="Technical skills">
             {TECHNICAL_SKILLS.map((group) => (
               <div key={group.group} className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
                 <p className="w-44 shrink-0 text-sm font-semibold text-[var(--ink-900)]">{group.group}</p>
@@ -109,7 +109,7 @@ export default function ResumePage() {
             ))}
           </ResumeSection>
 
-          <ResumeSection id="research" title="Research Experience">
+          <ResumeSection id="research" title="Research experience">
             {RESEARCH_EXPERIENCE.map((role) => (
               <div key={role.role}>
                 <p className="text-h3 text-[var(--ink-900)]">{role.role}</p>
@@ -171,7 +171,7 @@ export default function ResumePage() {
             </ul>
           </ResumeSection>
 
-          <ResumeSection id="schools" title="Schools & Workshops">
+          <ResumeSection id="schools" title="Schools and workshops">
             <div>
               <p className="text-h3 text-[var(--ink-900)]">Internships & Schools Attended</p>
               <ul className="mt-2 flex flex-col gap-3">

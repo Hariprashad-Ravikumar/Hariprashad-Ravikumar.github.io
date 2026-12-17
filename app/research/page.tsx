@@ -19,21 +19,21 @@ export const metadata = buildMetadata({
 
 const THRUSTS = [
   {
-    title: "Lattice QCD & Transverse Momentum Dependent Distributions",
+    title: "Lattice QCD and transverse momentum dependent distributions",
     meta: "PhD, Dr. Michael Engelhardt, NMSU",
     body: `How do quarks and gluons move inside the proton? End-to-end ML pipeline over ${METRICS.observables.value} observables from Monte Carlo simulation, ${METRICS.accuracy.value} accuracy via symbolic regression (PySR); GPU-accelerated CUDA C++ reduced processing time ${METRICS.speedup.value}; jackknife/bootstrap uncertainty quantification.`,
     tags: ["CUDA C++", "PySR", "Monte Carlo", "Jackknife/Bootstrap"],
     figuresKey: "lattice-tmd",
   },
   {
-    title: "Nucleon Electric Dipole Moments",
+    title: "Nucleon electric dipole moments",
     meta: "Collaboration with Los Alamos National Laboratory",
     body: `Parallelized C++/CUDA kernels on NERSC Perlmutter that speed up multi-terabyte lattice calculations of nucleon electric dipole moments, run through custom SLURM workflows over ${METRICS.computeHours.value} CPU/GPU hours.`,
     tags: ["CUDA", "SLURM", "NERSC Perlmutter"],
     figuresKey: "nucleon-edm",
   },
   {
-    title: "Conformal Algebra Interpolation",
+    title: "Conformal algebra interpolation",
     meta: "Collaboration with Prof. Chueng-Ryong Ji, NC State",
     body: "Mathematica symbolic-computation workflows analyzing algebraic structures and relativistic symmetry constraints. Published in Physical Review D 113, 096018 (2026); (3+1)-dimensional extension published in Foundations 6(4), 48 (2026) (arXiv:2609.36297).",
     tags: ["Mathematica", "Symbolic Computation"],

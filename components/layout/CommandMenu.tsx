@@ -27,7 +27,7 @@ type Item = {
 
 const PAGES: Item[] = [
   { id: "p-home", label: "Home", group: "Pages", href: "/", keywords: "start main" },
-  { id: "p-work", label: "Work Experience", group: "Pages", href: "/projects/wd-internship-2026/", keywords: "western digital hamr internship industry" },
+  { id: "p-work", label: "Work experience", group: "Pages", href: "/projects/wd-internship-2026/", keywords: "western digital hamr internship industry" },
   { id: "p-research", label: "Research", group: "Pages", href: "/research/", keywords: "lattice qcd physics phd usqcd conformal" },
   { id: "p-projects", label: "Projects", group: "Pages", href: "/projects/", keywords: "portfolio code" },
   { id: "p-pubs", label: "Publications", group: "Pages", href: "/publications/", keywords: "papers journal arxiv" },
@@ -39,14 +39,14 @@ const PAGES: Item[] = [
 const SECTIONS: Item[] = [
   { id: "s-exp", label: "Experience timeline", group: "Sections", href: "/#experience", keywords: "jobs roles" },
   { id: "s-edu", label: "Education", group: "Sections", href: "/#education", keywords: "degrees phd masters nmsu nit jalandhar" },
-  { id: "r-industry", label: "Résumé: Industry Experience", group: "Sections", href: "/resume/#industry", keywords: "resume work" },
+  { id: "r-industry", label: "Résumé: Industry experience", group: "Sections", href: "/resume/#industry", keywords: "resume work" },
   { id: "r-education", label: "Résumé: Education", group: "Sections", href: "/resume/#education", keywords: "resume degrees" },
-  { id: "r-skills", label: "Résumé: Technical Skills", group: "Sections", href: "/resume/#skills", keywords: "resume tools languages" },
-  { id: "r-research", label: "Résumé: Research Experience", group: "Sections", href: "/resume/#research", keywords: "resume" },
+  { id: "r-skills", label: "Résumé: Technical skills", group: "Sections", href: "/resume/#skills", keywords: "resume tools languages" },
+  { id: "r-research", label: "Résumé: Research experience", group: "Sections", href: "/resume/#research", keywords: "resume" },
   { id: "r-pubs", label: "Résumé: Publications", group: "Sections", href: "/resume/#publications", keywords: "resume papers" },
   { id: "r-awards", label: "Résumé: Awards", group: "Sections", href: "/resume/#awards", keywords: "resume honors" },
   { id: "r-certs", label: "Résumé: Certifications", group: "Sections", href: "/resume/#certifications", keywords: "resume certificates courses" },
-  { id: "r-schools", label: "Résumé: Schools & Workshops", group: "Sections", href: "/resume/#schools", keywords: "resume summer school" },
+  { id: "r-schools", label: "Résumé: Schools and workshops", group: "Sections", href: "/resume/#schools", keywords: "resume summer school" },
   { id: "r-teaching", label: "Résumé: Teaching", group: "Sections", href: "/resume/#teaching", keywords: "resume ta" },
 ];
 

@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 
 const SECTIONS = [
-  { id: "industry", label: "Industry Experience" },
+  { id: "industry", label: "Industry experience" },
   { id: "education", label: "Education" },
-  { id: "skills", label: "Technical Skills" },
-  { id: "research", label: "Research Experience" },
+  { id: "skills", label: "Technical skills" },
+  { id: "research", label: "Research experience" },
   { id: "publications", label: "Publications" },
   { id: "awards", label: "Awards" },
   { id: "certifications", label: "Certifications" },
-  { id: "schools", label: "Schools & Workshops" },
+  { id: "schools", label: "Schools and workshops" },
   { id: "teaching", label: "Teaching" },
 ];
 

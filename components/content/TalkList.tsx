@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import MathText from "@/components/ui/MathText";
 import { TALKS, type Topic } from "@/content/talks";
 
-const TOPICS: Topic[] = ["HAMR / Industry", "Lattice QCD", "Conformal Algebra", "Quantum Computing", "Seminars"];
+const TOPICS: Topic[] = ["HAMR and industry", "Lattice QCD", "Conformal algebra", "Quantum computing", "Seminars"];
 
 function yearOf(date: string): string {
   const match = date.match(/\d{4}/);
