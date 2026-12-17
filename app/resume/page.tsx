@@ -173,7 +173,7 @@ export default function ResumePage() {
 
           <ResumeSection id="schools" title="Schools and workshops">
             <div>
-              <p className="text-h3 text-[var(--ink-900)]">Schools attended</p>
+              <p className="text-h3 text-[var(--ink-900)]">Internships and schools attended</p>
               <ul className="mt-2 flex flex-col gap-3">
                 {SCHOOLS.map((school) => (
                   <li key={school.title}>
