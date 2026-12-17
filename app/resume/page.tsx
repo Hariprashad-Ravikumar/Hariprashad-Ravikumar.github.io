@@ -34,21 +34,13 @@ export default function ResumePage() {
         <ResumeSideNav />
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-h1 text-[var(--ink-900)]">Résumé</h1>
+          <h1 className="text-h1 text-[var(--ink-900)]">Résumé</h1>
+          <div className="mt-4 flex flex-wrap gap-3">
             <LinkButton href="/cv/CV_HARI.pdf" variant="primary" target="_blank" rel="noopener noreferrer">
               Download PDF
             </LinkButton>
+            <EmailReveal variant="secondary">Show email</EmailReveal>
           </div>
-
-          <div className="text-small mt-2 text-[var(--ink-500)]">
-            <p>
-              <EmailReveal className="cursor-pointer text-[var(--brand-500)] hover:underline">
-                Show email
-              </EmailReveal>
-            </p>
-          </div>
-
 
           <ResumeSection id="industry" title="Industry Experience">
             {INDUSTRY_EXPERIENCE.map((role) => (
@@ -125,14 +117,18 @@ export default function ResumePage() {
           </ResumeSection>
 
           <ResumeSection id="publications" title="Publications">
-            <p className="text-body prose-measure text-[var(--ink-700)]">
-              See the full list, including peer-reviewed work, preprints, manuscripts in preparation, and
-              conference proceedings, on the{" "}
-              <Link href="/publications/" className="text-[var(--brand-500)] hover:underline">
-                Publications
-              </Link>{" "}
-              page.
-            </p>
+            <Link
+              href="/publications/"
+              className="material-trim group flex items-center justify-between gap-4 rounded-[var(--r-md)] p-4 sm:p-5"
+            >
+              <span>
+                <span className="text-body block font-semibold text-[var(--ink-900)]">See all publications</span>
+                <span className="text-small block text-[var(--ink-500)]">
+                  Peer-reviewed work, preprints, manuscripts in preparation and conference proceedings.
+                </span>
+              </span>
+              <span aria-hidden="true" className="text-[var(--brand-500)] transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
           </ResumeSection>
 
           <ResumeSection id="awards" title="Awards">
@@ -157,14 +153,14 @@ export default function ResumePage() {
                     </p>
                   )}
                   {cert.credentialId && (
-                    <p className="text-small text-[var(--ink-500)]">Credential ID: {cert.credentialId}</p>
+                    <p className="mt-0.5 font-mono text-xs text-[var(--ink-400)]">ID {cert.credentialId}</p>
                   )}
                   {cert.href && (
                     <a
                       href={cert.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-small text-[var(--brand-500)] hover:underline"
+                      className="text-small mt-0.5 inline-block font-medium text-[var(--brand-500)] hover:underline"
                     >
                       View certificate
                     </a>
@@ -181,8 +177,9 @@ export default function ResumePage() {
                 {SCHOOLS.map((school) => (
                   <li key={school.title}>
                     <p className="text-body font-semibold text-[var(--ink-900)]">{school.title}</p>
-                    <p className="text-small text-[var(--ink-500)]">{school.org}</p>
-                    <p className="text-small text-[var(--ink-500)]">{school.dates}</p>
+                    <p className="text-small text-[var(--ink-500)]">
+                      {school.org} · {school.dates}
+                    </p>
                     {school.note && <p className="text-small text-[var(--ink-500)]">{school.note}</p>}
                   </li>
                 ))}
@@ -194,8 +191,9 @@ export default function ResumePage() {
                 {WORKSHOPS.map((workshop) => (
                   <li key={workshop.title}>
                     <p className="text-body font-semibold text-[var(--ink-900)]">{workshop.title}</p>
-                    <p className="text-small text-[var(--ink-500)]">{workshop.org}</p>
-                    <p className="text-small text-[var(--ink-500)]">{workshop.dates}</p>
+                    <p className="text-small text-[var(--ink-500)]">
+                      {workshop.org} · {workshop.dates}
+                    </p>
                     {workshop.note && <p className="text-small text-[var(--ink-500)]">{workshop.note}</p>}
                   </li>
                 ))}

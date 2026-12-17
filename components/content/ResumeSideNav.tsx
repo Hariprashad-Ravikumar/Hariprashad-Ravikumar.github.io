@@ -38,7 +38,7 @@ export default function ResumeSideNav() {
   }, []);
 
   return (
-    <nav aria-label="Résumé sections" className="sticky top-24 hidden w-52 shrink-0 flex-col gap-1 lg:flex">
+    <nav aria-label="Résumé sections" className="sticky top-24 hidden w-52 shrink-0 flex-col gap-0.5 self-start lg:flex">
       {SECTIONS.map((section) => {
         const active = section.id === activeId;
         return (
@@ -46,9 +46,9 @@ export default function ResumeSideNav() {
             key={section.id}
             href={`#${section.id}`}
             aria-current={active ? "location" : undefined}
-            className={`flex min-h-11 items-center rounded-[var(--r-sm)] px-3 text-sm transition-colors ${
+            className={`flex min-h-10 items-center rounded-[var(--r-sm)] px-3 text-sm transition-colors ${
               active
-                ? "bg-[var(--glass-trim-bg)] text-[var(--ink-900)] font-medium"
+                ? "bg-[color-mix(in_srgb,var(--brand-500)_12%,transparent)] font-semibold text-[var(--brand-500)]"
                 : "text-[var(--ink-500)] hover:bg-[var(--surface-50)] hover:text-[var(--ink-900)]"
             }`}
           >

@@ -24,55 +24,85 @@ export const metadata = buildMetadata({
   image: "/og/contact.png",
 });
 
-const LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
-  { label: "GitHub", href: "https://github.com/Hariprashad-Ravikumar", Icon: GitHubIcon },
+const PROFESSIONAL = [
+  { label: "LinkedIn", host: "linkedin.com", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
+  { label: "GitHub", host: "github.com", href: "https://github.com/Hariprashad-Ravikumar", Icon: GitHubIcon },
   {
     label: "Handshake",
+    host: "joinhandshake.com",
     href: "https://app.joinhandshake.com/profiles/hariprashad-ravikumar",
     Icon: HandshakeIcon,
   },
-  { label: "Google Scholar", href: GOOGLE_SCHOLAR_URL!, Icon: GoogleScholarIcon },
-  { label: "InspireHEP", href: "https://inspirehep.net/authors/2905335", Icon: InspireHEPIcon },
+];
+
+const RESEARCH = [
+  { label: "Google Scholar", host: "scholar.google.com", href: GOOGLE_SCHOLAR_URL!, Icon: GoogleScholarIcon },
+  { label: "InspireHEP", host: "inspirehep.net", href: "https://inspirehep.net/authors/2905335", Icon: InspireHEPIcon },
   {
     label: "ResearchGate",
+    host: "researchgate.net",
     href: "https://www.researchgate.net/profile/Hariprashad-Ravikumar",
     Icon: ResearchGateIcon,
   },
-  { label: "ORCID", href: "https://orcid.org/0000-0002-3276-852X", Icon: OrcidIcon },
-  { label: "arXiv", href: "https://arxiv.org/abs/2601.19251", Icon: ArxivIcon },
+  { label: "ORCID", host: "orcid.org", href: "https://orcid.org/0000-0002-3276-852X", Icon: OrcidIcon },
+  { label: "arXiv", host: "arxiv.org", href: "https://arxiv.org/abs/2601.19251", Icon: ArxivIcon },
 ];
+
+type Profile = (typeof PROFESSIONAL)[number];
+
+function ProfileGrid({ title, items }: { title: string; items: Profile[] }) {
+  return (
+    <section className="mt-10">
+      <h2 className="text-eyebrow text-[var(--ink-500)]">{title}</h2>
+      <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ label, host, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="material-trim group flex min-h-16 items-center gap-3 rounded-[var(--r-md)] px-4 py-3"
+            >
+              <Icon className="h-6 w-6 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{label}</span>
+                <span className="block truncate text-xs text-[var(--ink-500)]">{host}</span>
+              </span>
+              <span aria-hidden="true" className="text-[var(--ink-400)] transition-transform group-hover:translate-x-0.5">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function ContactPage() {
   return (
     <Container>
       <Reveal as="div" className="py-14 md:py-20">
-        <h1 className="text-h1 text-[var(--ink-900)]">Get in touch</h1>
-        <p className="text-h3 prose-measure mt-2 font-normal text-[var(--ink-500)]">
-          Happy to connect about applied AI and research engineering.
-        </p>
-
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <EmailReveal variant="primary">
-            <MailIcon className="h-4 w-auto" />
-            Show email
-          </EmailReveal>
-          {LINKS.map((link) => (
-            <LinkButton
-              key={link.label}
-              href={link.href}
-              variant="secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <link.Icon className="h-4 w-auto" />
-              {link.label}
-            </LinkButton>
-          ))}
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h1 className="text-h1 text-[var(--ink-900)]">Get in touch</h1>
+            <p className="text-h3 prose-measure mt-2 font-normal text-[var(--ink-500)]">
+              Happy to connect about applied AI and research engineering.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <EmailReveal variant="primary">
+                <MailIcon className="h-4 w-auto" />
+                Show email
+              </EmailReveal>
+              <LinkButton href={PROFESSIONAL[0].href} variant="secondary" target="_blank" rel="noopener noreferrer">
+                <LinkedInIcon className="h-4 w-auto" />
+                Message on LinkedIn
+              </LinkButton>
+            </div>
+          </div>
+          <ProfileQR url={PROFESSIONAL[0].href} label="my LinkedIn profile" className="shrink-0" />
         </div>
 
-        <ProfileQR url={LINKS[0].href} label="my LinkedIn profile" className="mt-8" />
+        <ProfileGrid title="Professional" items={PROFESSIONAL} />
+        <ProfileGrid title="Research" items={RESEARCH} />
       </Reveal>
     </Container>
   );

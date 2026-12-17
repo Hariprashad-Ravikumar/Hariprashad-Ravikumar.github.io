@@ -9,7 +9,7 @@ export const INDUSTRY_EXPERIENCE = [
   {
     role: "Media Test Engineering Intern (HAMR Modeling & Simulation)",
     org: "Western Digital, San Jose, CA",
-    dates: "May–August 2026",
+    dates: "May – August 2026",
     bullets: [
       "Derived closed-form analytical models for HAMR grain magnetization dynamics from first principles (Néel–Arrhenius, Stoner–Wohlfarth), obtaining switching time, noise power, and probability-of-switching expressions across multi-write cycles to predict adjacent track erasure (ATI & xTI).",
       "Validated against Monte Carlo stochastic simulation and experimental spin-stand data on highly complex magnetic grain ensembles.",
@@ -137,7 +137,7 @@ export const SCHOOLS = [
   {
     title: "2024 CFNS Summer School on the Physics of the Electron-Ion Collider",
     org: "Center for Frontiers in Nuclear Science, Stony Brook University, New York, USA",
-    dates: "June 03 – June 14, 2024",
+    dates: "June 3 – 14, 2024",
   },
   {
     title: "2023 Hampton University Graduate Studies (HUGS) Summer Program",
@@ -158,13 +158,13 @@ export const SCHOOLS = [
   {
     title: "2018 Astrophysics Summer School: An Observational View of the Universe",
     org: "Indian Institute of Astrophysics, Bengaluru, India",
-    dates: "June 04 – August 03, 2018",
+    dates: "June 4 – August 3, 2018",
     note: "Indian Academy of Sciences IASC-INSA-NASI Summer Research Fellowship recipient. Research under the guidance of Prof. B. Ravindra (Indian Institute of Astrophysics, Bengaluru)",
   },
   {
     title: "2018 Radio Astronomy Summer School",
     org: "National Centre for Radio Astrophysics - Tata Institute of Fundamental Research, Pune, India",
-    dates: "July 02 – 06, 2018",
+    dates: "July 2 – 6, 2018",
   },
 ];
 
@@ -177,7 +177,7 @@ export const WORKSHOPS = [
   {
     title: "International Workshop on Applications of Group Theory in Physics",
     org: "Department of Physics, Assam University, Silchar, India",
-    dates: "November 02 – 11, 2020",
+    dates: "November 2 – 11, 2020",
   },
   {
     title: "Short-Term Course on Advances in High Energy Physics",
@@ -200,7 +200,7 @@ export const WORKSHOPS = [
     title:
       "Global Initiative of Academic Network's Course on The Field Theory Of Classical And Quantum Phase Transition",
     org: "National Institute of Technology Goa, India",
-    dates: "July 03 – July 13, 2017",
+    dates: "July 3 – 13, 2017",
     note: "Instructor: Prof. Flávio S Nogueira (Institute for Theoretical Solid State Physics, Germany)",
   },
 ];
