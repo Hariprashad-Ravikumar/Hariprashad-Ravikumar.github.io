@@ -852,10 +852,21 @@ body:has([data-not-found]) [data-ai-share] {
   display: none;
 }
 
-/* "Scholar" beside Google's wordmark: Google's own greys for light and dark. */
-.gs-scholar {
-  color: #5f6368;
+/* Google + Scholar wordmark: one even underline under the whole logo (image
+   and word), drawn below the "g" descenders, shown on hover and keyboard focus
+   like other links. text-decoration can't underline an image, hence ::after. */
+.gs-wordmark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: max(1px, 0.07em);
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 150ms ease;
 }
-:root[data-theme="dark"] .gs-scholar {
-  color: #bdc1c6;
+a:hover .gs-wordmark::after,
+a:focus-visible .gs-wordmark::after {
+  opacity: 1;
 }

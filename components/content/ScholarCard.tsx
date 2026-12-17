@@ -1,6 +1,7 @@
 import type { ScholarStats } from "@/lib/scholar";
 import { formatScholarDate } from "@/lib/scholar";
 import { GoogleScholarIcon } from "@/components/ui/brand-icons";
+import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -57,15 +58,11 @@ export default function ScholarCard({ stats }: { stats: ScholarStats }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Google Scholar profile (opens in a new tab)"
-        className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 py-1.5 transition-colors hover:border-[#4285F4]"
+        className="group mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 py-1.5 transition-colors hover:border-[#4285F4]"
       >
         <GoogleScholarIcon className="h-4 w-4" />
         {wordmark ? (
-          <span className="inline-flex items-baseline gap-1">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={WORDMARK} alt="Google" className="h-[17px] w-auto translate-y-[4px]" />
-            <span className="text-[17px] leading-none tracking-[-0.01em] text-[#5f6368]">Scholar</span>
-          </span>
+          <GoogleScholarWordmark className="text-[17px] text-[#5f6368] group-hover:text-[#1a73e8]" />
         ) : (
           <span className="text-[13px] font-medium text-[#5f6368]">Google Scholar</span>
         )}

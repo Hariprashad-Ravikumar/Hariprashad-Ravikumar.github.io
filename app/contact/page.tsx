@@ -2,7 +2,6 @@ import ProfileQR from "@/components/ui/ProfileQR";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
-import { LinkButton } from "@/components/ui/Button";
 import EmailReveal from "@/components/ui/EmailReveal";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
@@ -68,7 +67,7 @@ function ProfileGrid({ title, items }: { title: string; items: Profile[] }) {
               <Icon className="h-6 w-6 shrink-0" />
               <span className="min-w-0 flex-1">
                 {label === "Google Scholar" ? (
-                  <GoogleScholarWordmark className="py-px text-[17px]" />
+                  <GoogleScholarWordmark className="text-[17px] text-[var(--ink-900)] group-hover:text-[var(--brand-500)]" />
                 ) : (
                   <span className="block text-sm font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{label}</span>
                 )}
@@ -98,10 +97,6 @@ export default function ContactPage() {
                 <MailIcon className="h-4 w-auto" />
                 Show email
               </EmailReveal>
-              <LinkButton href={PROFESSIONAL[0].href} variant="secondary" target="_blank" rel="noopener noreferrer">
-                <LinkedInIcon className="h-4 w-auto" />
-                Message on LinkedIn
-              </LinkButton>
             </div>
           </div>
           <ProfileQR url={PROFESSIONAL[0].href} label="my LinkedIn profile" className="shrink-0" />
