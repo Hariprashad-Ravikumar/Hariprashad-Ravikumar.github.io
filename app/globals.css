@@ -788,3 +788,26 @@ p {
     transition: none;
   }
 }
+
+/* Search menu: a thin scrollbar that sits inside the rounded panel, and a
+   soft highlight on the typed letters. */
+.cmd-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink-500) 35%, transparent) transparent;
+}
+.cmd-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.cmd-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 10px 0;
+}
+.cmd-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink-500) 35%, transparent);
+  border-radius: 999px;
+}
+.cmd-mark {
+  background: transparent;
+  color: var(--brand-500);
+  font-weight: 600;
+}

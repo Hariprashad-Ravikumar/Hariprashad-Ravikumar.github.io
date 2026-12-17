@@ -145,7 +145,17 @@ function EmailSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
 
     return () => {
       cancelled = true;
-      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+      // Let the sheet finish fading out before the widget is taken away,
+      // so it doesn't blink out ahead of the rest of the sheet.
+      const id = widgetId;
+      if (id)
+        window.setTimeout(() => {
+          try {
+            window.turnstile?.remove(id);
+          } catch {
+            /* Already gone with its container. */
+          }
+        }, 320);
     };
   }, [open]);
 
@@ -245,7 +255,9 @@ function EmailSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
                   <p className="text-small text-[var(--ink-500)]">
                     Quick check that you&rsquo;re human, then the address appears here.
                   </p>
-                  <div ref={widgetRef} className="mt-4 min-h-[65px] w-full" />
+                  <div className="mt-4 overflow-hidden rounded-[10px]">
+                    <div ref={widgetRef} className="min-h-[65px] w-full [&_iframe]:block" />
+                  </div>
                   {status === "loading" && (
                     <p className="text-small mt-2 text-[var(--ink-500)]" aria-live="polite">
                       Loading the check…

@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type React from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -119,7 +120,36 @@ function search(query: string): Item[] {
     }
     if (ok) scored.push({ item, score });
   }
-  return scored.sort((a, b) => b.score - a.score).slice(0, 12).map((s) => s.item);
+  const top = scored.sort((a, b) => b.score - a.score).slice(0, 12).map((s) => s.item);
+  // Keep rows of one kind together, kinds ordered by their best match.
+  const order: string[] = [];
+  for (const it of top) if (!order.includes(it.group)) order.push(it.group);
+  return order.flatMap((g) => top.filter((it) => it.group === g));
+}
+
+/** Wraps the typed words inside a label in <mark>, accent-insensitively. */
+function highlight(label: string, query: string) {
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return label;
+  const folded = fold(label);
+  const hit = new Array(label.length).fill(false);
+  for (const w of words) {
+    let at = folded.indexOf(w);
+    while (at !== -1) {
+      for (let k = at; k < at + w.length && k < label.length; k++) hit[k] = true;
+      at = folded.indexOf(w, at + w.length);
+    }
+  }
+  const parts: React.ReactNode[] = [];
+  let i = 0;
+  while (i < label.length) {
+    let j = i;
+    while (j < label.length && hit[j] === hit[i]) j++;
+    const text = label.slice(i, j);
+    parts.push(hit[i] ? <mark key={i} className="cmd-mark">{text}</mark> : text);
+    i = j;
+  }
+  return parts;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -309,27 +339,35 @@ export default function CommandMenu() {
               ref={listRef}
               role="listbox"
               aria-label="Results"
-              className="max-h-[min(60vh,420px)] overflow-y-auto p-2"
+              className="cmd-scroll max-h-[min(60vh,420px)] overflow-y-auto overscroll-contain p-2"
             >
               {results.length === 0 && (
                 <li className="text-small px-3 py-6 text-center text-[var(--ink-500)]">No matches</li>
               )}
               {results.map((item, i) => (
-                <li
-                  key={item.id}
-                  id={`cmd-${item.id}`}
-                  data-index={i}
-                  role="option"
-                  aria-selected={i === active}
-                  onMouseMove={() => setActive(i)}
-                  onClick={() => choose(item)}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-[var(--r-sm)] px-3 py-2.5 ${
-                    i === active ? "bg-[var(--brand-500)]/12 text-[var(--ink-900)]" : "text-[var(--ink-700)]"
-                  }`}
-                >
-                  <span className="min-w-0 truncate text-[15px]">{item.label}</span>
-                  <span className="shrink-0 text-[12px] text-[var(--ink-500)]">{item.group}</span>
-                </li>
+                <Fragment key={item.id}>
+                  {(i === 0 || results[i - 1].group !== item.group) && (
+                    <li
+                      role="presentation"
+                      className="px-3 pt-3 pb-1 text-[11px] font-semibold tracking-[0.08em] text-[var(--ink-500)] uppercase first:pt-1"
+                    >
+                      {item.group}
+                    </li>
+                  )}
+                  <li
+                    id={`cmd-${item.id}`}
+                    data-index={i}
+                    role="option"
+                    aria-selected={i === active}
+                    onMouseMove={() => setActive(i)}
+                    onClick={() => choose(item)}
+                    className={`flex cursor-pointer items-center gap-3 rounded-[var(--r-sm)] px-3 py-2.5 ${
+                      i === active ? "bg-[var(--brand-500)]/12 text-[var(--ink-900)]" : "text-[var(--ink-700)]"
+                    }`}
+                  >
+                    <span className="min-w-0 truncate text-[15px]">{highlight(item.label, query)}</span>
+                  </li>
+                </Fragment>
               ))}
             </ul>
           </motion.div>

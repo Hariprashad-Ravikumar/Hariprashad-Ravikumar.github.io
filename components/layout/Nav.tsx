@@ -75,6 +75,21 @@ export default function Nav() {
     setOpen(false);
   }, [pathname]);
 
+  // While the menu is open the page behind it stays put, and Escape closes it.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <>
       <motion.header
@@ -172,17 +187,25 @@ export default function Nav() {
             className="material-chrome mobile-nav-panel fixed inset-0 top-16 z-40 lg:hidden"
           >
             <Container>
-              <ul className="flex flex-col gap-2 py-6">
-                {LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="block rounded-[var(--r-sm)] px-3 py-3 text-lg font-medium text-[var(--ink-900)] hover:bg-[var(--surface-50)]"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+              <ul className="flex flex-col py-4">
+                {LINKS.map((link) => {
+                  const active = isActive(pathname, link.href);
+                  return (
+                    <li key={link.href} className="border-b border-[var(--line)] last:border-b-0">
+                      <Link
+                        href={link.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={`flex min-h-14 items-center justify-between text-lg ${
+                          active ? "font-semibold text-[var(--brand-500)]" : "font-medium text-[var(--ink-900)]"
+                        }`}
+                      >
+                        {link.label}
+                        {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--brand-500)]" />}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </Container>
           </motion.div>
