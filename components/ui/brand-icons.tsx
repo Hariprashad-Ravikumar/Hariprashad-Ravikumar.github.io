@@ -98,9 +98,9 @@ export const ICONS: Record<IconKey, IconData> = {
       },
     ],
   },
-  // InspireHEP has no standalone icon mark (it's a text wordmark) — this is
-  // a vector recreation of its browser favicon (navy square + white "i"),
-  // not a traced official asset, since none exists.
+  // INSPIRE-HEP's own mark: the cyan dot cluster from the official wordmark
+  // (inspirehep.net source, ui/src/common/components/Logo/logo.svg) on the
+  // navy of INSPIRE's header. Its favicon is only a lowercase "i".
   inspirehep: {
     viewBox: "0 0 40 40",
     color: "var(--icon-inspire-bg, #001529)",
@@ -109,8 +109,10 @@ export const ICONS: Record<IconKey, IconData> = {
         d: "M0 12C0 7.79961 0 5.69941 0.817451 4.09507C1.5365 2.68386 2.68386 1.5365 4.09507 0.817451C5.69941 0 7.79961 0 12 0H28C32.2004 0 34.3006 0 35.9049 0.817451C37.3161 1.5365 38.4635 2.68386 39.1825 4.09507C40 5.69941 40 7.79961 40 12V28C40 32.2004 40 34.3006 39.1825 35.9049C38.4635 37.3161 37.3161 38.4635 35.9049 39.1825C34.3006 40 32.2004 40 28 40H12C7.79961 40 5.69941 40 4.09507 39.1825C2.68386 38.4635 1.5365 37.3161 0.817451 35.9049C0 34.3006 0 32.2004 0 28V12Z",
         fill: "var(--icon-inspire-bg, #001529)",
       },
-      { d: "M22.3 11a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 0 1 4.6 0Z", fill: "var(--icon-inspire-fg, #fff)" },
-      { d: "M17.5 19a2.5 2.5 0 0 1 5 0v10a2.5 2.5 0 0 1-5 0z", fill: "var(--icon-inspire-fg, #fff)" },
+      {
+        d: "M19.41 19.32a4.07 4.07 0 1 0 8.14 0a4.07 4.07 0 1 0 -8.14 0ZM17.34 28.43a2.56 2.56 0 1 0 5.13 0a2.56 2.56 0 1 0 -5.13 0ZM17.01 10.86a2.56 2.56 0 1 0 5.13 0a2.56 2.56 0 1 0 -5.13 0ZM12.45 6.54a1.54 1.54 0 1 0 3.07 0a1.54 1.54 0 1 0 -3.07 0ZM12.50 33.47a1.54 1.54 0 1 0 3.07 0a1.54 1.54 0 1 0 -3.07 0Z",
+        fill: "#24d6ff",
+      },
     ],
   },
   researchgate: {

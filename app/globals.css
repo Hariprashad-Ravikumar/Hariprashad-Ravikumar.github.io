@@ -59,6 +59,8 @@
   --icon-arxiv: #b31b1b;
   --icon-inspire-bg: #001529;
   --icon-inspire-fg: #ffffff;
+  /* INSPIRE-HEP's cyan, a shade deeper on light pages so its dots stay visible. */
+  --inspire-cyan: #00a8cc;
 
   /* Mermaid node palettes (WD architecture diagram classDefs). */
   --mm-frontend: #eef2ff;
@@ -191,8 +193,9 @@
   --icon-github: #f0f6fc;
   --icon-linkedin: #5aa9f0;
   --icon-arxiv: #ef6a6a;
-  --icon-inspire-bg: #e6edf3;
-  --icon-inspire-fg: #001529;
+  --icon-inspire-bg: #0b2a4a;
+  --icon-inspire-fg: #ffffff;
+  --inspire-cyan: #24d6ff;
 
   --mm-frontend: #272a3a;
   --mm-frontend-stroke: #818cf8;

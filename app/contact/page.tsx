@@ -5,6 +5,7 @@ import Reveal from "@/components/ui/Reveal";
 import EmailReveal from "@/components/ui/EmailReveal";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
+import InspireHEPWordmark from "@/components/ui/InspireHEPWordmark";
 import { buildMetadata } from "@/lib/seo";
 import {
   ArxivIcon,
@@ -68,6 +69,8 @@ function ProfileGrid({ title, items }: { title: string; items: Profile[] }) {
               <span className="min-w-0 flex-1">
                 {label === "Google Scholar" ? (
                   <GoogleScholarWordmark className="text-[17px] text-[var(--ink-900)] group-hover:text-[var(--brand-500)]" />
+                ) : label === "InspireHEP" ? (
+                  <InspireHEPWordmark className="text-[17px] text-[var(--ink-900)] group-hover:text-[var(--brand-500)]" />
                 ) : (
                   <span className="block text-sm font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{label}</span>
                 )}
