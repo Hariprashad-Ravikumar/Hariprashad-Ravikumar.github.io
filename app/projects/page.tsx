@@ -3,6 +3,8 @@ import ProjectCard from "@/components/content/ProjectCard";
 import Reveal from "@/components/ui/Reveal";
 import { PROJECTS } from "@/content/projects";
 import { buildMetadata } from "@/lib/seo";
+import GitHubActivity from "@/components/content/GitHubActivity";
+import { getAchievements, getContributions } from "@/lib/github";
 
 export const metadata = buildMetadata({
   title: "Projects | Simulation, ML & Scientific Software",
@@ -38,6 +40,8 @@ function ProjectGroup({ title, projects }: { title: string; projects: typeof PRO
 }
 
 export default function ProjectsPage() {
+  const contributions = getContributions();
+  const achievements = getAchievements();
   return (
     <Container>
       <div className="py-10 md:py-14">
@@ -47,6 +51,7 @@ export default function ProjectsPage() {
         </p>
         <ProjectGroup title="Case studies" projects={CASE_STUDIES} />
         <ProjectGroup title="More projects" projects={MORE} />
+        {contributions && <GitHubActivity contributions={contributions} achievements={achievements} />}
       </div>
     </Container>
   );

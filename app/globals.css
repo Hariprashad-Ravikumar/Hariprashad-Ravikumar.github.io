@@ -35,6 +35,13 @@
   --surface-50: #f3f1ec;
   --surface-0: #fcfbf8;
   --line: #e0dcd2;
+  /* GitHub contribution chart (GitHub's own light palette) */
+  --gh-0: #ebedf0;
+  --gh-1: #9be9a8;
+  --gh-2: #40c463;
+  --gh-3: #30a14e;
+  --gh-4: #216e39;
+  --gh-cell-outline: rgba(27, 31, 35, 0.06);
 
   /* Call-to-action fill (primary buttons, active chips). Navy in light mode,
      light periwinkle in dark — so it never relies on --brand-900 being dark. */
@@ -155,6 +162,13 @@
   --surface-50: #14171c;
   --surface-0: #1b1f27;
   --line: #2c323d;
+  /* GitHub contribution chart (GitHub's own dark palette) */
+  --gh-0: #161b22;
+  --gh-1: #0e4429;
+  --gh-2: #006d32;
+  --gh-3: #26a641;
+  --gh-4: #39d353;
+  --gh-cell-outline: rgba(255, 255, 255, 0.05);
 
   --cta-bg: #c3ccff;
   --cta-fg: #0a0e27;
