@@ -870,3 +870,8 @@ a:hover .gs-wordmark::after,
 a:focus-visible .gs-wordmark::after {
   opacity: 1;
 }
+/* The link's own hover underline would reach "Scholar" through the flex item
+   and double up with the line above, so the wordmark's link keeps only one. */
+a:has(.gs-wordmark) {
+  text-decoration-line: none !important;
+}
