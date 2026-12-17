@@ -47,6 +47,10 @@ export default function AIShare() {
     <div data-ai-exclude data-ai-share className="min-w-0 text-sm text-[var(--ink-500)]">
       <div className="flex flex-wrap items-center gap-x-4">
         <span>Ask an AI about this page:</span>
+        <a className={actionClass} aria-label="Claude (opens in a new tab)" href={aiProviderUrl("claude", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "claude")}>
+          <Image src="/images/brands/claude-spark.svg" alt="" width={14} height={14} className="h-3.5 w-3.5 object-contain" />
+          Claude
+        </a>
         <a className={actionClass} aria-label="ChatGPT (opens in a new tab)" href={aiProviderUrl("chatgpt", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "chatgpt")}>
           <svg aria-hidden="true" viewBox={ICONS.openai.viewBox} fill="currentColor" className="h-3.5 w-3.5">
             {ICONS.openai.paths.map((p, i) => (
@@ -54,10 +58,6 @@ export default function AIShare() {
             ))}
           </svg>
           ChatGPT
-        </a>
-        <a className={actionClass} aria-label="Claude (opens in a new tab)" href={aiProviderUrl("claude", url)} target="_blank" rel="noopener noreferrer" onClick={() => track("open", "claude")}>
-          <Image src="/images/brands/claude-spark.svg" alt="" width={14} height={14} className="h-3.5 w-3.5 object-contain" />
-          Claude
         </a>
         <button type="button" onClick={() => copy()} disabled={copying} className={actionClass}>
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">

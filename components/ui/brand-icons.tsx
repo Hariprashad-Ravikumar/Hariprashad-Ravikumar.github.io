@@ -410,7 +410,25 @@ export const SQLAlchemyIcon = makeIcon(ICONS.sqlalchemy);
 export const PostgreSQLIcon = makeIcon(ICONS.postgresql);
 export const RedisIcon = makeIcon(ICONS.redis);
 export const ScikitLearnIcon = makeIcon(ICONS.scikitlearn);
-export const HuggingFaceIcon = makeIcon(ICONS.huggingface);
+/**
+ * The Hugging Face mark in its own colours: yellow face, dark eyes and mouth,
+ * orange cheeks and outline. The single-colour glyph left the eyes and mouth
+ * as holes, so on a light page it read as a plain yellow blob.
+ */
+const HF_FACE =
+  "M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378";
+export function HuggingFaceIcon({ className = "h-[18px] w-auto" }: ComponentIconProps) {
+  const d = ICONS.huggingface.paths[0].d;
+  return (
+    <svg viewBox="-0.6 -0.6 25.2 25.2" aria-hidden="true" className={className}>
+      <path d={d} fill="#FF9D0B" stroke="#FF9D0B" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d={HF_FACE} fill="#3A3B45" />
+      <path d={d} fill="#FFD21E" />
+      <circle cx="5.133" cy="9.094" r="0.96" fill="#FF9D0B" />
+      <circle cx="18.971" cy="9.094" r="0.96" fill="#FF9D0B" />
+    </svg>
+  );
+}
 export const PrometheusIcon = makeIcon(ICONS.prometheus);
 export const GrafanaIcon = makeIcon(ICONS.grafana);
 export const DockerIcon = makeIcon(ICONS.docker);
