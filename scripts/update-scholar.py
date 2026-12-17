@@ -70,6 +70,7 @@ def main() -> None:
         year = str(a.get("year") or "")
         papers.append({
             "title": a["title"].strip(),
+            "publication": (a.get("publication") or "").strip(),
             "citations": int(((a.get("cited_by") or {}).get("value")) or 0),
             "year": int(year) if year.isdigit() else None,
         })

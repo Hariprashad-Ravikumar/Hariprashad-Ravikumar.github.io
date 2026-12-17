@@ -14,7 +14,7 @@ export type ScholarStats = {
   hIndexSince: number;
   i10Index: number;
   i10IndexSince: number;
-  papers: { title: string; citations: number; year: number | null }[];
+  papers: { title: string; publication?: string; citations: number; year: number | null }[];
 };
 
 /** Reads data/scholar.json at build time. Returns null when there is no snapshot
@@ -31,16 +31,26 @@ export function getScholarStats(): ScholarStats | null {
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// Scholar's titles can lose math like "(1+1)", so compare titles with digits removed.
+const loose = (s: string) => norm(s).replace(/[0-9]+/g, " ").replace(/\s+/g, " ").trim();
 
-/** Citation count for a paper, matched by title; undefined when Scholar doesn't list it. */
-export function citationsFor(stats: ScholarStats | null, title: string): number | undefined {
+/** Citation count for a paper, matched by title (and venue when two titles look alike).
+ * Undefined when Scholar doesn't list it or the match isn't certain. */
+export function citationsFor(stats: ScholarStats | null, title: string, venue = ""): number | undefined {
   if (!stats) return undefined;
-  const t = norm(title);
-  const hit = stats.papers.find((p) => {
-    const s = norm(p.title);
+  const t = loose(title);
+  let hits = stats.papers.filter((p) => {
+    const s = loose(p.title);
     return s === t || (s.length > 20 && (t.startsWith(s) || s.startsWith(t)));
   });
-  return hit?.citations;
+  if (hits.length > 1 && venue) {
+    const v = norm(venue);
+    hits = hits.filter((p) => {
+      const first = norm(p.publication ?? "").split(" ")[0];
+      return first.length > 2 && v.includes(first);
+    });
+  }
+  return hits.length === 1 ? hits[0].citations : undefined;
 }
 
 /** "Dec 17, 2026" from "2026-12-17", in UTC so the build machine's zone doesn't shift it. */

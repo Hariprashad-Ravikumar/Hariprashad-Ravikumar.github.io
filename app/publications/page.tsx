@@ -11,6 +11,7 @@ function Citation({
   linkLabel,
   children,
   index,
+  citedBy,
 }: {
   text: string;
   href?: string;
@@ -18,7 +19,10 @@ function Citation({
   children?: ReactNode;
   /** 1-based number shown in front of the entry; omit for an unnumbered list. */
   index?: number;
+  /** Google Scholar citation count, shown only when above zero. */
+  citedBy?: number;
 }) {
+  const showCites = citedBy !== undefined && citedBy > 0;
   const m = text.match(/^(.+?(?:\(\d{4}\)\.|et al\.))\s+(.+?\.)\s+(.*)$/);
   return (
     <li className="flex gap-3 border-t border-[var(--glass-border)] py-4">
@@ -39,20 +43,23 @@ function Citation({
         )}
       </p>
       {children}
-      {href && (
-        <div className="mt-2 text-sm font-medium text-[var(--brand-500)]">
-          <a href={encodeURI(href)} target="_blank" rel="noopener noreferrer" className="hover:underline">
-            {linkLabel ?? "Link"}
-          </a>
+      {(href || showCites) && (
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-[var(--brand-500)]">
+          {href && (
+            <a href={encodeURI(href)} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              {linkLabel ?? "Link"}
+            </a>
+          )}
+          {showCites && <span className="font-normal text-[var(--ink-500)]">Cited by {citedBy}</span>}
         </div>
       )}
       </div>
     </li>
   );
 }
-function ThesisEntry({ thesis }: { thesis: Thesis }) {
+function ThesisEntry({ thesis, citedBy }: { thesis: Thesis; citedBy?: number }) {
   return (
-    <Citation text={thesis.citation} href={thesis.href} linkLabel={thesis.linkLabel}>
+    <Citation text={thesis.citation} href={thesis.href} linkLabel={thesis.linkLabel} citedBy={citedBy}>
       {thesis.advisor && <p className="mt-2 text-sm text-[var(--ink-700)]">{thesis.advisor}</p>}
       {thesis.summary && <p className="mt-2 text-sm leading-relaxed text-[var(--ink-700)]">{thesis.summary}</p>}
       {thesis.keywords && thesis.keywords.length > 0 && (
@@ -139,7 +146,7 @@ export default function PublicationsPage() {
                 pub={pub}
                 showCredibility
                 index={PEER_REVIEWED.length > 1 ? i + 1 : undefined}
-                citedBy={citationsFor(scholar, pub.title)}
+                citedBy={citationsFor(scholar, pub.title, pub.venue)}
               />
             ))}
           </ul>
@@ -150,7 +157,7 @@ export default function PublicationsPage() {
             <h2 className="text-h2 text-[var(--ink-900)]">Preprints</h2>
             <ul className="mt-4">
               {PREPRINTS.map((pub) => (
-                <PubEntry key={pub.title} pub={pub} citedBy={citationsFor(scholar, pub.title)} />
+                <PubEntry key={pub.title} pub={pub} citedBy={citationsFor(scholar, pub.title, pub.venue)} />
               ))}
             </ul>
           </Reveal>
@@ -168,14 +175,14 @@ export default function PublicationsPage() {
         <Reveal as="section" className="mt-10" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">PhD Thesis</h2>
           <ul className="mt-4">
-            <ThesisEntry thesis={PHD_THESIS} />
+            <ThesisEntry thesis={PHD_THESIS} citedBy={citationsFor(scholar, PHD_THESIS.citation.replace(/^.*?\(\d{4}\)\.\s+/, "").split(". ")[0])} />
           </ul>
         </Reveal>
 
         <Reveal as="section" className="mt-10" delay={0.05}>
           <h2 className="text-h2 text-[var(--ink-900)]">Master&apos;s Thesis</h2>
           <ul className="mt-4">
-            <ThesisEntry thesis={MASTERS_THESIS} />
+            <ThesisEntry thesis={MASTERS_THESIS} citedBy={citationsFor(scholar, MASTERS_THESIS.citation.replace(/^.*?\(\d{4}\)\.\s+/, "").split(". ")[0])} />
           </ul>
         </Reveal>
 
