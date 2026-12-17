@@ -16,7 +16,6 @@ import {
   OrcidIcon,
   ResearchGateIcon,
 } from "@/components/ui/brand-icons";
-import { ArrowUpRightIcon } from "@/components/ui/ArrowIcons";
 
 export const metadata = buildMetadata({
   title: "Contact | Hariprashad Ravikumar",
@@ -69,7 +68,6 @@ function ProfileGrid({ title, items }: { title: string; items: Profile[] }) {
                 <span className="block text-sm font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{label}</span>
                 <span className="block truncate text-xs text-[var(--ink-500)]">{host}</span>
               </span>
-              <ArrowUpRightIcon className="h-[18px] w-[18px] text-[var(--ink-500)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--brand-500)]" />
             </a>
           </li>
         ))}

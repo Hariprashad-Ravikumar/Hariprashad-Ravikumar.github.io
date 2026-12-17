@@ -4,7 +4,6 @@ import { LinkButton } from "@/components/ui/Button";
 import JournalCredibility from "@/components/ui/JournalCredibility";
 import { PEER_REVIEWED } from "@/content/publications";
 import Section from "@/components/layout/Section";
-import { ArrowRightIcon } from "@/components/ui/ArrowIcons";
 
 export default function PublicationHighlight() {
   const pub = PEER_REVIEWED[0];
@@ -34,7 +33,7 @@ export default function PublicationHighlight() {
           href="/publications/"
           className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--brand-500)] underline-offset-4 hover:underline"
         >
-          All publications<ArrowRightIcon className="ml-1.5" />
+          All publications
         </Link>
       </div>
     </Section>

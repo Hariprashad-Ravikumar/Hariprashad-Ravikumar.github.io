@@ -8,7 +8,6 @@ import ProjectCover from "@/components/media/ProjectCover";
 import type { Project } from "@/content/projects";
 import { GitHubIcon, GoogleCloudIcon, HuggingFaceIcon, LinkedInIcon, type IconKey } from "@/components/ui/brand-icons";
 import { springPress } from "@/lib/springs";
-import ExternalIcon from "@/components/ui/ExternalIcon";
 
 const MotionLink = motion.create(Link);
 
@@ -77,7 +76,6 @@ export default function ProjectCard({ project }: { project: Project }) {
                     return Icon ? <Icon className="h-3.5 w-auto" /> : null;
                   })()}
                   {link.label}
-                  <ExternalIcon />
                 </motion.a>
               ),
             )}

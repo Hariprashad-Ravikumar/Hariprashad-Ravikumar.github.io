@@ -7,7 +7,6 @@ import FigureCluster from "@/components/media/FigureCluster";
 import Reveal from "@/components/ui/Reveal";
 import { METRICS } from "@/content/metrics";
 import { buildMetadata } from "@/lib/seo";
-import { ArrowRightIcon } from "@/components/ui/ArrowIcons";
 
 export const metadata = buildMetadata({
   title: "Research | Lattice QCD, HPC & Physics-Informed ML",
@@ -152,10 +151,10 @@ export default function ResearchPage() {
 
         <div className="mt-8 flex flex-wrap gap-x-6 border-t border-[var(--glass-border)] pt-4 text-sm font-medium">
           <Link href="/publications/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline">
-            Publications<ArrowRightIcon className="ml-1.5" />
+            Publications
           </Link>
           <Link href="/talks/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline">
-            Talks<ArrowRightIcon className="ml-1.5" />
+            Talks
           </Link>
         </div>
       </div>

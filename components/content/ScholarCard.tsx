@@ -1,12 +1,25 @@
 import type { ScholarStats } from "@/lib/scholar";
 import { formatScholarDate } from "@/lib/scholar";
 import { GoogleScholarIcon } from "@/components/ui/brand-icons";
-import { ArrowUpRightIcon } from "@/components/ui/ArrowIcons";
+import fs from "node:fs";
+import path from "node:path";
 
 /** Citation summary laid out like Google Scholar's own "Cited by" box:
  *  Citations, h-index and i10-index, for all years and since a recent year.
  *  Fed by the daily GitHub Action (scripts/update-scholar.py). */
+/** Google's own wordmark file. Bundle the official multicolour SVG here and the
+ *  card shows "Google Scholar" the way Scholar's own page header does. */
+const WORDMARK = "/images/logos/google-wordmark.svg";
+const hasWordmark = () => {
+  try {
+    return fs.existsSync(path.join(process.cwd(), "public", WORDMARK));
+  } catch {
+    return false;
+  }
+};
+
 export default function ScholarCard({ stats }: { stats: ScholarStats }) {
+  const wordmark = hasWordmark();
   const rows: [string, number, number][] = [
     ["Citations", stats.citations, stats.citationsSince],
     ["h-index", stats.hIndex, stats.hIndexSince],
@@ -44,11 +57,18 @@ export default function ScholarCard({ stats }: { stats: ScholarStats }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Google Scholar profile (opens in a new tab)"
-        className="group mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[#5f6368] transition-colors hover:border-[#4285F4]"
+        className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 py-1.5 transition-colors hover:border-[#4285F4]"
       >
         <GoogleScholarIcon className="h-4 w-4" />
-        <span>Google Scholar</span>
-        <ArrowUpRightIcon className="h-3 w-3 text-[#4285F4] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        {wordmark ? (
+          <span className="inline-flex items-baseline gap-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={WORDMARK} alt="" className="h-[15px] w-auto translate-y-[2px]" />
+            <span className="text-[15px] leading-none text-[#5f6368]">Scholar</span>
+          </span>
+        ) : (
+          <span className="text-[13px] font-medium text-[#5f6368]">Google Scholar</span>
+        )}
       </a>
       <p className="mt-3 text-[11px] leading-snug text-[var(--ink-500)]">
         Pulled from Google Scholar via SerpApi by a daily GitHub Action. Updated {formatScholarDate(stats.updated)}.

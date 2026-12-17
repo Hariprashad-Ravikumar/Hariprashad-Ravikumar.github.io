@@ -3,7 +3,6 @@ import type { Achievements, Contributions } from "@/lib/github";
 import { formatGitHubDate } from "@/lib/github";
 import ContributionHeatmap from "@/components/content/ContributionHeatmap";
 import { GitHubMarkIcon } from "@/components/ui/brand-icons";
-import { ArrowUpRightIcon } from "@/components/ui/ArrowIcons";
 
 /** GitHub's colours for tier labels on repeat achievements (x2 bronze, x3 silver, x4 gold). */
 const TIER_STYLE: Record<string, string> = {
@@ -43,7 +42,6 @@ export default function GitHubActivity({
         >
           <GitHubMarkIcon className="h-4 w-4" />
           <span>View on GitHub</span>
-          <ArrowUpRightIcon className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       </div>
 
