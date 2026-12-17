@@ -814,3 +814,9 @@ samp,
   color: var(--brand-500);
   font-weight: 600;
 }
+
+/* The 404 page has nothing worth summarizing. GitHub Pages serves it at
+   any missing path, so hide the AI row by what the page holds, not its URL. */
+body:has([data-not-found]) [data-ai-share] {
+  display: none;
+}

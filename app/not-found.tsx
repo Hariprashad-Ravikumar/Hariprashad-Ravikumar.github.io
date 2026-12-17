@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <Container>
-      <div className="py-24 text-center">
+      <div data-not-found className="py-24 text-center">
         <p className="text-eyebrow text-center text-[var(--accent-700)]">404</p>
         <h1 className="text-h1 mx-auto mt-2 max-w-2xl text-balance text-[var(--ink-900)]">
           This page drifted off the lattice.
