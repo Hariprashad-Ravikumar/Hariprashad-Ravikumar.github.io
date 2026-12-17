@@ -13,8 +13,18 @@ function caseStudyText(slug: string): string {
     const raw = fs.readFileSync(path.join(process.cwd(), "content", "projects", `${slug}.mdx`), "utf8");
     return raw
       .replace(/^(import|export)\s[^\n]*\n/gm, "")
-      .replace(/^\s*<[A-Za-z][\s\S]*?(\/>|<\/[A-Za-z][\w.]*>)[ \t]*$/gm, "")
       .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+      // Diagram source in template literals (Mermaid): drop.
+      .replace(/\{`[\s\S]*?`\}/g, "")
+      // Inline maths: keep the TeX.
+      .replace(/<MathText\s+text=\{?"([^"]*)"\}?\s*\/>/g, "$1")
+      // Footnote markers: keep the number.
+      .replace(/<a\s+href="#ref-\d+"[^>]*>(\[\d+\])<\/a>/g, "$1")
+      // Self-closing components (diagrams, tables, tiles, icons): drop.
+      .replace(/<[A-Z][\w.]*\b[\s\S]*?\/>/g, "")
+      // Any tag left (wrappers, buttons, lists): keep its text, drop the tag.
+      .replace(/<\/?[A-Za-z][\w.]*(\s[^<>]*)?>/g, "")
+      .replace(/^[ \t]+|[ \t]+$/gm, "")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
   } catch {
