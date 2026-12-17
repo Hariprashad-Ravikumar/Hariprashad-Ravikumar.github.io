@@ -2,7 +2,9 @@ import Section from "@/components/layout/Section";
 import BrandWordmark from "@/components/ui/BrandWordmark";
 import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import { GitHubMarkIcon, GoogleScholarIcon } from "@/components/ui/brand-icons";
-import { getScholarStats, formatScholarDate } from "@/lib/scholar";
+import Link from "next/link";
+import { citationsFor, getScholarStats, formatScholarDate } from "@/lib/scholar";
+import { MASTERS_THESIS, PEER_REVIEWED } from "@/content/publications";
 import { formatGitHubDate, formatShortDate, getContributions, getGitHubProfile, type GitHubLanguage } from "@/lib/github";
 
 /** Homepage strip: Google Scholar citations beside recent public GitHub work.
@@ -42,8 +44,26 @@ function topLanguages(langs: GitHubLanguage[]): GitHubLanguage[] {
   return [...langs.slice(0, 4), { name: "Other", color: null, count: rest }];
 }
 
+/** The site's own titles (Scholar drops math like "(1+1)"), with Scholar's counts. */
+function citedWorks(scholar: ReturnType<typeof getScholarStats>) {
+  const thesisTitle = MASTERS_THESIS.citation.replace(/^.*?\(\d{4}\)\.\s+/, "").split(". ")[0];
+  const works = [
+    ...PEER_REVIEWED.map((p) => ({
+      title: p.title.replace(/\.$/, ""),
+      venue: `${p.bibliographic?.journal ?? p.venue.split(" ")[0]}, ${p.bibliographic?.year ?? ""}`.replace(/, $/, ""),
+      cites: citationsFor(scholar, p.title, p.venue),
+    })),
+    { title: thesisTitle, venue: "Master's thesis, 2021", cites: citationsFor(scholar, thesisTitle) },
+  ];
+  return works
+    .filter((w): w is typeof w & { cites: number } => typeof w.cites === "number" && w.cites > 0)
+    .sort((a, b) => b.cites - a.cites)
+    .slice(0, 3);
+}
+
 export default function LiveActivity() {
   const scholar = getScholarStats();
+  const cited = citedWorks(scholar);
   const contributions = getContributions();
   const profile = getGitHubProfile();
   if (!scholar && !profile) return null;
@@ -78,7 +98,29 @@ export default function LiveActivity() {
               <Stat value={scholar.hIndex} label="h-index" />
               <Stat value={scholar.papers.length} label="Indexed works" />
             </dl>
-            <p className="mt-auto pt-5 text-[11px] leading-snug text-[var(--ink-500)]">
+            {cited.length > 0 && (
+              <div className="mt-5 border-t border-[var(--line)] pt-4">
+                <h3 className="text-xs font-medium text-[var(--ink-500)]">Cited work</h3>
+                <ul className="mt-1">
+                  {cited.map((w) => (
+                    <li key={w.title}>
+                      <Link href="/publications/" className="group flex items-start gap-3 py-2.5 text-sm">
+                        <span className="min-w-0 flex-1">
+                          <span className="line-clamp-2 font-medium leading-snug text-[var(--ink-900)] transition-colors group-hover:text-[var(--brand-500)]">
+                            {w.title}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-[var(--ink-500)]">{w.venue}</span>
+                        </span>
+                        <span className="shrink-0 pt-0.5 text-xs tabular-nums text-[var(--ink-500)]">
+                          {w.cites} {w.cites === 1 ? "citation" : "citations"}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <p className="mt-auto pt-4 text-[11px] leading-snug text-[var(--ink-500)]">
               From Google Scholar. Updated {formatScholarDate(scholar.updated)}.
             </p>
           </section>
