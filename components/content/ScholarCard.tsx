@@ -63,8 +63,8 @@ export default function ScholarCard({ stats }: { stats: ScholarStats }) {
         {wordmark ? (
           <span className="inline-flex items-baseline gap-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={WORDMARK} alt="" className="h-[15px] w-auto translate-y-[2px]" />
-            <span className="text-[15px] leading-none text-[#5f6368]">Scholar</span>
+            <img src={WORDMARK} alt="Google" className="h-[17px] w-auto translate-y-[4px]" />
+            <span className="text-[17px] leading-none tracking-[-0.01em] text-[#5f6368]">Scholar</span>
           </span>
         ) : (
           <span className="text-[13px] font-medium text-[#5f6368]">Google Scholar</span>
