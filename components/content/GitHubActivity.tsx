@@ -61,12 +61,13 @@ export default function GitHubActivity({
                     target="_blank"
                     rel="noopener noreferrer"
                     title={`${a.name}${a.tier ? ` ${a.tier}` : ""} on GitHub`}
+                    aria-label={`GitHub achievement: ${a.name}${a.tier ? ` ${a.tier}` : ""} (opens in a new tab)`}
                     className="group flex w-20 flex-col items-center text-center"
                   >
                     <span className="relative block h-16 w-16">
                       <Image
                         src={a.image}
-                        alt={`GitHub achievement: ${a.name}${a.tier ? ` ${a.tier}` : ""}`}
+                        alt=""
                         width={64}
                         height={64}
                         unoptimized
@@ -74,13 +75,14 @@ export default function GitHubActivity({
                       />
                       {a.tier && (
                         <span
+                          aria-hidden
                           className={`absolute -right-1 bottom-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none shadow-sm ${TIER_STYLE[a.tier] ?? TIER_STYLE.x4}`}
                         >
                           {a.tier}
                         </span>
                       )}
                     </span>
-                    <span className="mt-2 text-xs font-medium text-[var(--ink-700)] group-hover:text-[var(--ink-900)]">{a.name}</span>
+                    <span aria-hidden className="mt-2 text-xs font-medium text-[var(--ink-700)] group-hover:text-[var(--ink-900)]">{a.name}</span>
                   </a>
                 </li>
               ))}

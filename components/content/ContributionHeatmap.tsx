@@ -3,11 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ContributionYear } from "@/lib/github";
 
-const CELL = 11;
 const GAP = 3;
-const STEP = CELL + GAP;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const DAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""];
+const DAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""]; // rows run Sunday to Saturday
 
 type Cell = { date: Date; count: number; level: number } | null;
 
@@ -49,8 +47,6 @@ export default function ContributionHeatmap({ years }: { years: ContributionYear
     if (el) el.scrollLeft = el.scrollWidth;
   }, [selected]);
 
-  const gridWidth = weeks * STEP - GAP;
-
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3">
@@ -81,40 +77,50 @@ export default function ContributionHeatmap({ years }: { years: ContributionYear
       </div>
 
       <div ref={scroller} className="mt-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
-        <div className="flex w-max gap-2">
-          <div aria-hidden className="grid shrink-0 pt-[18px] text-[10px] leading-none text-[var(--ink-500)]" style={{ gridTemplateRows: `repeat(7, ${CELL}px)`, rowGap: GAP }}>
-            {DAY_LABELS.map((d, i) => (
-              <span key={i} className="flex items-center">{d}</span>
-            ))}
-          </div>
-          <div>
-            <div aria-hidden className="relative h-[18px] text-[10px] leading-none text-[var(--ink-500)]" style={{ width: gridWidth }}>
-              {months.map((m) => (
-                <span key={m.label} className="absolute top-0" style={{ left: m.col * STEP }}>
-                  {m.label}
-                </span>
-              ))}
-            </div>
-            <div
-              role="img"
-              aria-label={`${year.total} GitHub contributions in ${year.year}`}
-              className="grid"
-              style={{ gridTemplateRows: `repeat(7, ${CELL}px)`, gridAutoColumns: `${CELL}px`, gridAutoFlow: "column", gap: GAP }}
+        {/* Cells stretch to fill the card on wide screens and keep at least 10px
+            on phones, where the chart scrolls sideways instead. */}
+        <div
+          role="img"
+          aria-label={`${year.total} GitHub contributions in ${year.year}`}
+          className="grid"
+          style={{
+            gridTemplateColumns: `auto repeat(${weeks}, minmax(10px, 1fr))`,
+            gap: GAP,
+            minWidth: weeks * (10 + GAP) + 32,
+          }}
+        >
+          {months.map((m) => (
+            <span
+              key={m.label}
+              aria-hidden
+              className="w-0 whitespace-nowrap pb-1 text-[10px] leading-none text-[var(--ink-500)]"
+              style={{ gridColumn: m.col + 2, gridRow: 1 }}
             >
-              {cells.map((c, i) =>
-                c ? (
-                  <span
-                    key={i}
-                    title={cellTitle(c)}
-                    className="rounded-[2px] outline outline-1 -outline-offset-1 outline-[var(--gh-cell-outline)]"
-                    style={{ background: `var(--gh-${c.level})` }}
-                  />
-                ) : (
-                  <span key={i} />
-                ),
-              )}
-            </div>
-          </div>
+              {m.label}
+            </span>
+          ))}
+          {DAY_LABELS.map((d, i) =>
+            d ? (
+              <span
+                key={d}
+                aria-hidden
+                className="flex items-center pr-1.5 text-[10px] leading-none text-[var(--ink-500)]"
+                style={{ gridColumn: 1, gridRow: i + 2 }}
+              >
+                {d}
+              </span>
+            ) : null,
+          )}
+          {cells.map((c, i) =>
+            c ? (
+              <span
+                key={i}
+                title={cellTitle(c)}
+                className="aspect-square rounded-[2px] outline outline-1 -outline-offset-1 outline-[var(--gh-cell-outline)]"
+                style={{ gridColumn: Math.floor(i / 7) + 2, gridRow: (i % 7) + 2, background: `var(--gh-${c.level})` }}
+              />
+            ) : null,
+          )}
         </div>
       </div>
 
