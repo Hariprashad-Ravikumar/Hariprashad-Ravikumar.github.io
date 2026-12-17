@@ -72,6 +72,7 @@ function ThesisEntry({ thesis }: { thesis: Thesis }) {
 import { CONFERENCE, IN_PREPARATION, MASTERS_THESIS, PEER_REVIEWED, PHD_THESIS, PREPRINTS } from "@/content/publications";
 import type { Thesis } from "@/content/publications";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { citationsFor, formatScholarDate, getScholarStats } from "@/lib/scholar";
 
 export const metadata = buildMetadata({
   title: "Publications | Hariprashad Ravikumar",
@@ -82,6 +83,8 @@ export const metadata = buildMetadata({
 });
 
 export default function PublicationsPage() {
+  // Last good Google Scholar snapshot from the daily GitHub Action; null until the first one.
+  const scholar = getScholarStats();
   const articles = PEER_REVIEWED.flatMap((publication) => {
     const info = publication.bibliographic;
     if (!info) return [];
@@ -112,12 +115,32 @@ export default function PublicationsPage() {
         <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
           Peer-reviewed papers, work in progress, theses, and conference contributions.
         </p>
+        {scholar && (
+          <p className="mt-3 text-sm text-[var(--ink-500)]">
+            <a
+              href={scholar.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--brand-500)] hover:underline"
+            >
+              Google Scholar
+            </a>
+            : {scholar.citations.toLocaleString("en-US")} citations · h-index {scholar.hIndex} · as of{" "}
+            {formatScholarDate(scholar.updated)}
+          </p>
+        )}
 
         <Reveal as="section" className="mt-10">
           <h2 className="text-h2 text-[var(--ink-900)]">Peer-Reviewed Publications</h2>
           <ul className="mt-4">
             {PEER_REVIEWED.map((pub, i) => (
-              <PubEntry key={pub.title} pub={pub} showCredibility index={PEER_REVIEWED.length > 1 ? i + 1 : undefined} />
+              <PubEntry
+                key={pub.title}
+                pub={pub}
+                showCredibility
+                index={PEER_REVIEWED.length > 1 ? i + 1 : undefined}
+                citedBy={citationsFor(scholar, pub.title)}
+              />
             ))}
           </ul>
         </Reveal>
@@ -127,7 +150,7 @@ export default function PublicationsPage() {
             <h2 className="text-h2 text-[var(--ink-900)]">Preprints</h2>
             <ul className="mt-4">
               {PREPRINTS.map((pub) => (
-                <PubEntry key={pub.title} pub={pub} />
+                <PubEntry key={pub.title} pub={pub} citedBy={citationsFor(scholar, pub.title)} />
               ))}
             </ul>
           </Reveal>

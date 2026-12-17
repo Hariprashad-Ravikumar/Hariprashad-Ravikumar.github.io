@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
-"""Fetch citation stats from Hari's public Google Scholar profile into data/scholar.json.
+"""Fetch Hari's Google Scholar numbers through SerpApi into data/scholar.json.
 
-Runs daily from .github/workflows/scholar.yml. Google Scholar has no API and
-sometimes blocks cloud servers. On any problem (blocked, CAPTCHA, changed page,
-numbers that look wrong) this script exits 0 and leaves the last good file
-untouched, so the site keeps showing the last good snapshot.
-Standard library only, one profile request per run.
+Runs once a day from .github/workflows/scholar.yml (SerpApi's free plan allows
+250 searches a month; one run uses one). The key comes only from the
+SERPAPI_KEY environment variable and is never printed.
+
+On any problem (no key, quota used up, network error, odd numbers) the script
+exits 0 and leaves the last good file untouched, so the site keeps showing the
+last good snapshot and never an error. Standard library only.
 """
-import html
 import json
 import os
-import re
 import sys
-import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-USER = "o6cDFRwAAAAJ"
-URLS = [
-    f"https://scholar.google.com/citations?user={USER}&hl=en&cstart=0&pagesize=100",
-    f"https://scholar.google.com/citations?hl=en&user={USER}",
-]
-OUT = os.path.join(os.path.dirname(__file__), "..", "data", "scholar.json")
+AUTHOR_ID = "o6cDFRwAAAAJ"
+PROFILE_URL = f"https://scholar.google.com/citations?user={AUTHOR_ID}&hl=en"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "scholar.json")
 
 
 def skip(reason: str) -> None:
@@ -29,98 +26,81 @@ def skip(reason: str) -> None:
     sys.exit(0)
 
 
-def text(fragment: str) -> str:
-    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
-
-
-def to_int(s: str) -> int:
-    s = s.replace(",", "").strip()
-    return int(s) if s.isdigit() else 0
-
-
-def fetch(url: str) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+def pick(table: list, name: str) -> tuple:
+    """Return (all, since, since_year) for one row of SerpApi's cited_by.table."""
+    for row in table:
+        if name in row:
+            vals = row[name]
+            since_key = next((k for k in vals if k.startswith("since_")), None)
+            year = int(since_key.split("_")[1]) if since_key and since_key.split("_")[1].isdigit() else None
+            return int(vals.get("all", 0) or 0), int(vals.get(since_key, 0) or 0) if since_key else 0, year
+    return 0, 0, None
 
 
 def main() -> None:
-    page, errors = "", []
-    for i, url in enumerate(URLS):
-        if i:
-            time.sleep(20)  # one gentle retry, never a burst
-        try:
-            page = fetch(url)
-            break
-        except Exception as e:  # noqa: BLE001 - any network failure means "keep old data"
-            errors.append(str(e))
-    if not page:
-        skip(f"request failed ({'; '.join(errors)})")
+    key = os.environ.get("SERPAPI_KEY", "").strip()
+    if not key:
+        skip("the SERPAPI_KEY secret isn't set yet")
 
-    if "gsc_rsb_st" not in page or "gsc_a_t" not in page:
-        skip("profile page not returned (likely blocked or a CAPTCHA)")
+    query = urllib.parse.urlencode({
+        "engine": "google_scholar_author",
+        "author_id": AUTHOR_ID,
+        "hl": "en",
+        "num": 100,
+        "api_key": key,
+    })
+    try:
+        with urllib.request.urlopen(f"https://serpapi.com/search.json?{query}", timeout=60) as r:
+            res = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001 - any failure means "keep the old data"
+        skip(f"request failed ({str(e).replace(key, '***')})")
 
-    # Summary table: rows Citations / h-index / i10-index, columns All / Since YYYY.
-    table = re.search(r'<table id="gsc_rsb_st".*?</table>', page, re.S)
-    cells = re.findall(r'<td class="gsc_rsb_std">(.*?)</td>', table.group(0) if table else "", re.S)
-    if len(cells) < 6:
-        skip("summary table not found")
-    nums = [to_int(text(c)) for c in cells[:6]]
-    since = re.search(r"Since (\d{4})", table.group(0))
+    if not isinstance(res, dict) or res.get("error"):
+        skip(f"SerpApi error ({str(res.get('error') if isinstance(res, dict) else 'bad response').replace(key, '***')})")
+
+    table = (res.get("cited_by") or {}).get("table") or []
+    citations, citations_since, since_year = pick(table, "citations")
+    h_index, h_since, _ = pick(table, "h_index")
+    i10, i10_since, _ = pick(table, "i10_index")
 
     papers = []
-    for row in re.findall(r'<tr class="gsc_a_tr">(.*?)</tr>', page, re.S):
-        title = re.search(r'class="gsc_a_at"[^>]*>(.*?)</a>', row, re.S)
-        cites = re.search(r'class="gsc_a_ac[^"]*"[^>]*>(.*?)</a>', row, re.S)
-        year = re.search(r'class="gsc_a_h gsc_a_hc[^"]*"[^>]*>(.*?)</span>', row, re.S)
-        if not title:
+    for a in res.get("articles") or []:
+        if not a.get("title"):
             continue
+        year = str(a.get("year") or "")
         papers.append({
-            "title": text(title.group(1)),
-            "citations": to_int(text(cites.group(1))) if cites else 0,
-            "year": to_int(text(year.group(1))) if year else None,
+            "title": a["title"].strip(),
+            "citations": int(((a.get("cited_by") or {}).get("value")) or 0),
+            "year": int(year) if year.isdigit() else None,
         })
     if not papers:
-        skip("no papers parsed")
+        skip("no papers in the response")
 
-    data = {
-        "profileUrl": f"https://scholar.google.com/citations?user={USER}&hl=en",
-        "citations": nums[0],
-        "citationsSince": nums[1],
-        "hIndex": nums[2],
-        "hIndexSince": nums[3],
-        "i10Index": nums[4],
-        "i10IndexSince": nums[5],
-        "sinceYear": int(since.group(1)) if since else None,
-        "papers": papers,
-    }
-
-    old = None
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
-        # Citation totals only grow; a big drop means a bad parse, not real data.
-        if old.get("citations", 0) > 0 and data["citations"] < old["citations"] * 0.8:
-            skip(f"citations fell from {old['citations']} to {data['citations']}")
-        same = {k: v for k, v in old.items() if k != "updated"} == data
-        if same:
-            print("No change in Scholar numbers.")
-            return
+        # Citation totals only grow; a big drop means a bad response, not real data.
+        if old.get("citations", 0) > 0 and citations < old["citations"] * 0.8:
+            skip(f"citations fell from {old['citations']} to {citations}")
 
-    data["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    data = {
+        "source": "Google Scholar",
+        "profileUrl": PROFILE_URL,
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "citations": citations,
+        "citationsSince": citations_since,
+        "sinceYear": since_year,
+        "hIndex": h_index,
+        "hIndexSince": h_since,
+        "i10Index": i10,
+        "i10IndexSince": i10_since,
+        "papers": papers,
+    }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"Updated: {data['citations']} citations, h-index {data['hIndex']}, {len(papers)} papers.")
+    print(f"Updated: {citations} citations, h-index {h_index}, {len(papers)} papers.")
 
 
 if __name__ == "__main__":

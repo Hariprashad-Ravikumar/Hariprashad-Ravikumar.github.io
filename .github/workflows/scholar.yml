@@ -1,7 +1,7 @@
 name: Update Google Scholar stats
 on:
   schedule:
-    - cron: "17 13 * * *" # daily, about 5 AM Pacific
+    - cron: "17 13 * * *" # daily, about 5 AM Pacific: ~31 of the 250 free SerpApi searches a month
   workflow_dispatch:
 permissions: { contents: write, actions: write }
 concurrency: { group: scholar, cancel-in-progress: false }
@@ -11,9 +11,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      # Never fails the run: if Google blocks the request, the script keeps the
-      # last good data/scholar.json and the site keeps showing it.
+      # Never fails the run: with no key, no quota left or any error, the script
+      # keeps the last good data/scholar.json and the site keeps showing it.
       - run: python3 scripts/update-scholar.py
+        env: { SERPAPI_KEY: "${{ secrets.SERPAPI_KEY }}" }
       - name: Commit and redeploy if the numbers changed
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -22,7 +23,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/scholar.json
-          git commit -m "Update Google Scholar stats"
+          git commit -m "Update Google Scholar stats" -q
           git push
           # A push made with GITHUB_TOKEN doesn't start other workflows, so start the deploy here.
           gh workflow run deploy.yml --ref main

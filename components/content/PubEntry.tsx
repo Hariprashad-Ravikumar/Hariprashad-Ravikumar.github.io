@@ -6,11 +6,14 @@ export default function PubEntry({
   pub,
   showCredibility = false,
   index,
+  citedBy,
 }: {
   pub: Publication;
   showCredibility?: boolean;
   /** 1-based number shown in front of the entry; omit for an unnumbered list. */
   index?: number;
+  /** Google Scholar citation count, shown only when above zero. */
+  citedBy?: number;
 }) {
   return (
     <li className="flex gap-3 border-t border-[var(--glass-border)] py-4">
@@ -46,6 +49,11 @@ export default function PubEntry({
               {link.label}
             </span>
           ),
+        )}
+        {citedBy !== undefined && citedBy > 0 && (
+          <span className="font-normal text-[var(--ink-500)]">
+            Cited by {citedBy.toLocaleString("en-US")}
+          </span>
         )}
       </div>
       </div>
