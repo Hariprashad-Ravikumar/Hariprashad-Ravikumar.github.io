@@ -98,7 +98,7 @@ export default function ResearchPage() {
             calculations in lattice quantum chromodynamics.
           </p>
           <p className="text-body text-[var(--ink-700)]">
-            During my internship at <strong>Western Digital</strong> (Media Test Engineering, HAMR Modeling &amp; Simulation), I
+            During my internship at <strong>Western Digital</strong> (Media Test Engineering Intern, HAMR Modeling &amp; Simulation), I
             applied my computational physics and software engineering expertise to next-generation
             Heat-Assisted Magnetic Recording (HAMR) technology. I developed a closed-form analytical
             model from first principles to evaluate write behavior and predict adjacent track erasure
