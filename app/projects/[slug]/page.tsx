@@ -7,6 +7,7 @@ import ExternalIcon from "@/components/ui/ExternalIcon";
 import { GitHubIcon, GoogleCloudIcon, HuggingFaceIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { PROJECTS, type Project } from "@/content/projects";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/ArrowIcons";
 
 const CASE_STUDIES = {
   "wd-internship-2026": () => import("@/content/projects/wd-internship-2026.mdx"),
@@ -115,8 +116,8 @@ function CaseStudyNav({ slug }: { slug: string }) {
   if (slug === "wd-internship-2026") {
     return (
       <nav aria-label="More" className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6 text-sm font-semibold">
-        <Link href="/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline">← Home</Link>
-        <Link href="/projects/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline">See my projects →</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline"><ArrowLeftIcon className="mr-1.5" />Home</Link>
+        <Link href="/projects/" className="inline-flex min-h-11 items-center text-[var(--brand-500)] underline-offset-4 hover:underline">See my projects<ArrowRightIcon className="ml-1.5" /></Link>
       </nav>
     );
   }
@@ -127,14 +128,14 @@ function CaseStudyNav({ slug }: { slug: string }) {
   return (
     <nav aria-label="More case studies" className="mt-14 grid gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-3 sm:items-center">
       <Link href={`/projects/${prev.slug}/`} className="group flex min-h-11 flex-col">
-        <span className="text-small text-[var(--ink-500)]">← Previous</span>
+        <span className="text-small inline-flex items-center gap-1.5 text-[var(--ink-500)]"><ArrowLeftIcon />Previous</span>
         <span className="font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{prev.title}</span>
       </Link>
       <Link href="/projects/" className="order-last inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand-500)] underline-offset-4 hover:underline sm:order-none sm:justify-center">
         All projects
       </Link>
       <Link href={`/projects/${next.slug}/`} className="group flex min-h-11 flex-col sm:items-end sm:text-right">
-        <span className="text-small text-[var(--ink-500)]">Next →</span>
+        <span className="text-small inline-flex items-center gap-1.5 text-[var(--ink-500)]">Next<ArrowRightIcon /></span>
         <span className="font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{next.title}</span>
       </Link>
     </nav>

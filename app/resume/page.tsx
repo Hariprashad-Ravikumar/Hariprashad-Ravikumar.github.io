@@ -18,6 +18,7 @@ import {
   WORKSHOPS,
 } from "@/content/resume";
 import { buildMetadata } from "@/lib/seo";
+import { ArrowRightIcon } from "@/components/ui/ArrowIcons";
 
 export const metadata = buildMetadata({
   title: "Résumé | Hariprashad Ravikumar",
@@ -127,7 +128,7 @@ export default function ResumePage() {
                   Peer-reviewed work, preprints, manuscripts in preparation and conference proceedings.
                 </span>
               </span>
-              <span aria-hidden="true" className="text-[var(--brand-500)] transition-transform group-hover:translate-x-0.5">→</span>
+              <ArrowRightIcon className="h-5 w-5 text-[var(--brand-500)] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </ResumeSection>
 
