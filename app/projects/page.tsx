@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
   description:
     "Enterprise HAMR simulator, GPU-accelerated lattice QCD ML pipeline, full-stack forecasting apps, and more.",
   path: "/projects/",
-  image: "/og/projects.png",
+  image: "/og/projects.jpg",
 });
 
 const CASE_STUDIES = PROJECTS.filter((p) => p.hasCaseStudy);

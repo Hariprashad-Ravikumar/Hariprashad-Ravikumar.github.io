@@ -21,6 +21,8 @@ export function buildMetadata({
 }): Metadata {
   const url = `${SITE_URL}${path}`;
   const ogImage = image ? `${SITE_URL}${image}` : OG_IMAGE;
+  const imageType = ogImage.endsWith(".png") ? "image/png" : "image/jpeg";
+  const imageAlt = `${title}: preview of the page`;
   return {
     title,
     description,
@@ -30,14 +32,15 @@ export function buildMetadata({
       description,
       url,
       siteName: "Hariprashad Ravikumar",
-      images: [{ url: ogImage, width: 1200, height: 630 }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: imageAlt, type: imageType }],
+      locale: "en_US",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage],
+      images: [{ url: ogImage, alt: imageAlt }],
     },
   };
 }

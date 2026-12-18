@@ -88,7 +88,7 @@ export const metadata = buildMetadata({
   description:
     "Peer-reviewed work including Physical Review D 113, 096018 (2026), plus a PhD dissertation on lattice QCD, manuscripts in preparation, theses, and conference talks.",
   path: "/publications/",
-  image: "/og/publications.png",
+  image: "/og/publications.jpg",
 });
 
 function arxivId(publication: { links: { label: string; href: string }[] }) {

@@ -31,9 +31,9 @@ export const metadata = {
   ...buildMetadata({
     title: "Hariprashad Ravikumar | Computational Physicist, GPU & ML Engineer",
     description:
-      "Physics PhD (NMSU, Dec 2026) building GPU-accelerated ML and simulation tools. Ex-Western Digital R&D. CUDA, HPC, physics-informed ML.",
+      "Physics PhD (NMSU, 2026) building GPU-accelerated ML and simulation software: lattice QCD on HPC, CUDA C++, and a HAMR simulator built at Western Digital R&D.",
     path: "/",
-    image: "/og/home.png",
+    image: "/og/home.jpg",
   }),
 };
 

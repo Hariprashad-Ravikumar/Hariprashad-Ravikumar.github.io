@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
   title: "Contact | Hariprashad Ravikumar",
   description: "Contact Hariprashad Ravikumar: email, LinkedIn, GitHub, Google Scholar, Scopus.",
   path: "/contact/",
-  image: "/og/contact.png",
+  image: "/og/contact.jpg",
 });
 
 const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv" };

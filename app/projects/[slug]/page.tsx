@@ -171,7 +171,7 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
       title: override?.title ?? `${project?.title ?? slug} | Case study`,
       description: override?.description ?? project?.oneLiner ?? "",
       path: `/projects/${slug}/`,
-      image: `/og/projects/${slug}.png`,
+      image: `/og/projects/${slug}.jpg`,
     });
   });
 }

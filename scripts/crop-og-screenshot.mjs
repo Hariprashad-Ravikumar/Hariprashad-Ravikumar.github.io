@@ -27,12 +27,19 @@ const TARGET_HEIGHT = 630;
 // ratio) clips into a row of content instead of landing in whitespace.
 // Verified visually after each run (see scripts/generate-og-screenshots.mjs
 // for the same visual-verification requirement on the automated pipeline).
-const CROP_HEIGHT_OVERRIDES = {
-  // Default 1171px band lands mid-button-row (navy "View Projects" button
-  // spans y=1145-1220 in the 2230-wide source) — extend past it into the
-  // whitespace gap before the stats row instead of clipping it.
-  "home.png": 1235,
-};
+const CROP_HEIGHT_OVERRIDES = {};
+
+// Sources are now 1200x630 captures of the live site (light theme,
+// scrollbar trimmed), so the crop below is a no-op and only the format
+// changes: JPEG keeps each card near 100 KB, which messaging apps such as
+// WhatsApp need before they will show a large preview.
+
+const CASE_STUDY_FILES = new Set([
+  "wd-internship-2026.png",
+  "cost-aware-llm-router.png",
+  "tmd-pipeline.png",
+  "transformer-pretraining-from-scratch.png",
+]);
 
 const FILES = [
   "home.png",
@@ -42,7 +49,7 @@ const FILES = [
   "research.png",
   "contact.png",
   "resume.png",
-  "wd-internship-2026.png",
+  ...CASE_STUDY_FILES,
 ];
 
 async function main() {
@@ -51,9 +58,10 @@ async function main() {
 
   for (const file of FILES) {
     const srcPath = path.join(SRC_DIR, file);
-    const outPath = file === "wd-internship-2026.png"
-      ? path.join(OUT_DIR, "projects", file)
-      : path.join(OUT_DIR, file);
+    const outName = file.replace(/\.png$/, ".jpg");
+    const outPath = CASE_STUDY_FILES.has(file)
+      ? path.join(OUT_DIR, "projects", outName)
+      : path.join(OUT_DIR, outName);
 
     const image = sharp(srcPath);
     const { width, height } = await image.metadata();
@@ -70,7 +78,7 @@ async function main() {
     await sharp(srcPath)
       .extract({ left: 0, top: 0, width, height: cropHeight })
       .resize(TARGET_WIDTH, TARGET_HEIGHT, { fit: "fill" })
-      .png({ compressionLevel: 9 })
+      .jpeg({ quality: 86, progressive: true, mozjpeg: true })
       .toFile(outPath);
 
     console.log(`${file}: cropped top ${cropHeight}px of ${height}px -> ${path.relative(REPO_ROOT, outPath)}`);

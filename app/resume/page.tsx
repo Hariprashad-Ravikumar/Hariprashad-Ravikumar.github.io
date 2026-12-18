@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
   description:
     "Full curriculum vitae: Western Digital R&D, PhD in Physics at NMSU, publications, awards, and technical skills.",
   path: "/resume/",
-  image: "/og/resume.png",
+  image: "/og/resume.jpg",
 });
 
 export default function ResumePage() {

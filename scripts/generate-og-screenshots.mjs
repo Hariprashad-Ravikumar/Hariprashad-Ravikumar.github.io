@@ -32,11 +32,16 @@ const caseStudySlugs = (await readdir(path.join(REPO_ROOT, "content", "projects"
   .filter((f) => f.endsWith(".mdx"))
   .map((f) => f.replace(/\.mdx$/, ""));
 
-const MANUAL_SLUGS = new Set(["wd-internship-2026"]);
+const MANUAL_SLUGS = new Set([
+  "wd-internship-2026",
+  "cost-aware-llm-router",
+  "tmd-pipeline",
+  "transformer-pretraining-from-scratch",
+]);
 
 const ROUTES = caseStudySlugs
   .filter((slug) => !MANUAL_SLUGS.has(slug))
-  .map((slug) => ({ path: `/projects/${slug}/`, out: `projects/${slug}.png` }));
+  .map((slug) => ({ path: `/projects/${slug}/`, out: `projects/${slug}.jpg` }));
 
 function waitForServer(url, timeoutMs = 300_000) {
   const { hostname, port } = new URL(url);
@@ -101,11 +106,11 @@ async function main() {
           clip: { x: 0, y: 0, width: 1200, height: 630 },
         });
 
-        // No `quality` option here: for PNG, sharp's `quality` implies
-        // palette quantization to 256 colours, which visibly bands/blurs
-        // the gradients and photos in these screenshots. Keep it lossless.
+        // JPEG, not palette PNG: PNG `quality` quantizes to 256 colours and
+        // bands the gradients, while lossless PNG runs near 1 MB, too big for
+        // WhatsApp's large preview. JPEG q86 stays sharp at about 100 KB.
         const outPath = path.join(OUT_DIR, route.out);
-        await sharp(buffer).resize(1200, 630).png({ compressionLevel: 9 }).toFile(outPath);
+        await sharp(buffer).resize(1200, 630).jpeg({ quality: 86, progressive: true, mozjpeg: true }).toFile(outPath);
         console.log(`Wrote ${path.relative(REPO_ROOT, outPath)}`);
       }
     } finally {
