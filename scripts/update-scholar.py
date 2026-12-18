@@ -2,7 +2,8 @@
 """Fetch Hari's Google Scholar numbers through SerpApi into data/scholar.json.
 
 Runs once a day from .github/workflows/scholar.yml (SerpApi's free plan allows
-250 searches a month; one run uses one). The key comes only from the
+250 searches a month; a run uses one, plus one per paper whose
+citation count changed, to read the years of its citing works). The key comes only from the
 SERPAPI_KEY environment variable and is never printed.
 
 On any problem (no key, quota used up, network error, odd numbers) the script
@@ -11,6 +12,7 @@ last good snapshot and never an error. Standard library only.
 """
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -37,26 +39,59 @@ def pick(table: list, name: str) -> tuple:
     return 0, 0, None
 
 
+def serpapi(params: dict, key: str) -> dict:
+    """One SerpApi search. Raises on any failure; the key never reaches a message."""
+    query = urllib.parse.urlencode({**params, "api_key": key})
+    try:
+        with urllib.request.urlopen(f"https://serpapi.com/search.json?{query}", timeout=60) as r:
+            res = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(str(e).replace(key, "***")) from None
+    if not isinstance(res, dict) or res.get("error"):
+        raise RuntimeError(str(res.get("error") if isinstance(res, dict) else "bad response").replace(key, "***"))
+    return res
+
+
+YEAR = re.compile(r"\b(19[5-9][0-9]|20[0-9][0-9])\b")
+
+
+def citing_years(cites_id: str, expected: int, key: str) -> dict | None:
+    """Years of the works that cite one paper, as {"2026": 1, ...}.
+
+    Uses Scholar's "Cited by" list for that paper (20 results a search, so a
+    paper with n citations costs ceil(n/20) searches). Returns None on any
+    failure so the caller keeps the last good counts.
+    """
+    years: dict = {}
+    seen = 0
+    for start in range(0, min(expected, 200), 20):
+        try:
+            res = serpapi({"engine": "google_scholar", "cites": cites_id, "hl": "en", "num": 20, "start": start}, key)
+        except RuntimeError as e:
+            print(f"::warning::Couldn't read the citing works, keeping the last good counts: {e}")
+            return None
+        results = res.get("organic_results") or []
+        for item in results:
+            summary = ((item.get("publication_info") or {}).get("summary")) or ""
+            found = YEAR.findall(summary)
+            if found:
+                y = found[-1]
+                years[y] = years.get(y, 0) + 1
+            seen += 1
+        if len(results) < 20:
+            break
+    return years if seen else None
+
+
 def main() -> None:
     key = os.environ.get("SERPAPI_KEY", "").strip()
     if not key:
         skip("the SERPAPI_KEY secret isn't set yet")
 
-    query = urllib.parse.urlencode({
-        "engine": "google_scholar_author",
-        "author_id": AUTHOR_ID,
-        "hl": "en",
-        "num": 100,
-        "api_key": key,
-    })
     try:
-        with urllib.request.urlopen(f"https://serpapi.com/search.json?{query}", timeout=60) as r:
-            res = json.loads(r.read().decode("utf-8"))
-    except Exception as e:  # noqa: BLE001 - any failure means "keep the old data"
-        skip(f"request failed ({str(e).replace(key, '***')})")
-
-    if not isinstance(res, dict) or res.get("error"):
-        skip(f"SerpApi error ({str(res.get('error') if isinstance(res, dict) else 'bad response').replace(key, '***')})")
+        res = serpapi({"engine": "google_scholar_author", "author_id": AUTHOR_ID, "hl": "en", "num": 100}, key)
+    except RuntimeError as e:
+        skip(f"request failed ({e})")
 
     table = (res.get("cited_by") or {}).get("table") or []
     citations, citations_since, since_year = pick(table, "citations")
@@ -88,12 +123,38 @@ def main() -> None:
     if not papers:
         skip("no papers in the response")
 
+    old = {}
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
         # Citation totals only grow; a big drop means a bad response, not real data.
         if old.get("citations", 0) > 0 and citations < old["citations"] * 0.8:
             skip(f"citations fell from {old['citations']} to {citations}")
+
+    # Scholar leaves its "Cited by" year chart out for profiles with very few
+    # citations, so then count the years of the citing works ourselves. Each
+    # paper's list is only fetched again when its citation count changes, so
+    # most days this costs no extra searches.
+    cache = old.get("citingYears") or {}
+    new_cache = {}
+    if not by_year:
+        totals: dict = {}
+        for a in res.get("articles") or []:
+            cited = a.get("cited_by") or {}
+            cid, n = str(cited.get("cites_id") or ""), int(cited.get("value") or 0)
+            if not cid or n <= 0:
+                continue
+            entry = cache.get(cid)
+            if not entry or entry.get("count") != n:
+                years = citing_years(cid, n, key)
+                entry = {"count": n, "years": years} if years is not None else entry
+            if entry:
+                new_cache[cid] = entry
+                for y, c in entry["years"].items():
+                    totals[int(y)] = totals.get(int(y), 0) + int(c)
+        by_year = [{"year": y, "citations": c} for y, c in sorted(totals.items())]
+        if not by_year and old.get("citationsByYear"):
+            by_year = old["citationsByYear"]
 
     data = {
         "source": "Google Scholar",
@@ -109,6 +170,8 @@ def main() -> None:
         "citationsByYear": by_year,
         "papers": papers,
     }
+    if new_cache:
+        data["citingYears"] = new_cache
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
