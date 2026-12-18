@@ -105,7 +105,7 @@ export default function TalkList() {
                 return (
                   <li
                     key={`${talk.date}-${talk.title}-${talk.venue}`}
-                    className="grid gap-x-6 gap-y-1 border-t border-[var(--glass-border)] py-4 sm:grid-cols-[8.5rem_1fr]"
+                    className="grid grid-cols-1 gap-x-6 gap-y-1 border-t border-[var(--glass-border)] py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
                   >
                     <p className="text-small whitespace-nowrap text-[var(--ink-400)] tabular-nums sm:pt-0.5">
                       {formatDate(talk.date)}

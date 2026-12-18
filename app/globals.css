@@ -304,6 +304,9 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  /* A long unbroken word (a repo name, a model id) wraps instead of being
+     clipped at the right edge on a narrow phone. */
+  overflow-wrap: break-word;
 }
 
 /* Type scale (§4) */

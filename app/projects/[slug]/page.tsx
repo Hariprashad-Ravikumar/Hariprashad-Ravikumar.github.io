@@ -143,7 +143,7 @@ function CaseStudyNav({ slug }: { slug: string }) {
   const prev = list[(i - 1 + list.length) % list.length];
   const next = list[(i + 1) % list.length];
   return (
-    <nav aria-label="More case studies" className="mt-14 grid gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-3 sm:items-center">
+    <nav aria-label="More case studies" className="mt-14 grid grid-cols-1 gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-3 sm:items-center">
       <Link href={`/projects/${prev.slug}/`} className="group flex min-h-11 flex-col">
         <span className="text-small text-[var(--ink-500)]">Previous</span>
         <span className="font-semibold text-[var(--ink-900)] group-hover:text-[var(--brand-500)]">{prev.title}</span>

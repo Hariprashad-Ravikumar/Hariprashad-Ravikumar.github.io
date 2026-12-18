@@ -20,7 +20,7 @@ import {
  *  (scripts/update-scholar.py, update-github-contributions.py,
  *  update-github-profile.py). A card with no data is left out. */
 
-const card = "material-trim flex h-full flex-col rounded-[var(--r-md)] p-5 sm:p-6";
+const card = "material-trim flex h-full min-w-0 flex-col rounded-[var(--r-md)] p-5 sm:p-6";
 const brandLink =
   "press inline-flex min-h-11 items-center gap-2 self-start text-[var(--ink-700)] transition-colors hover:text-[var(--ink-900)]";
 
@@ -229,7 +229,7 @@ export default function LiveActivity() {
       <p className="text-eyebrow text-[var(--accent-700)]">Live activity</p>
       <h2 className="text-h2 mt-2 text-[var(--ink-900)]">Research and code, updated daily</h2>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-5">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-5">
         {scholar && (
           <section aria-label="Google Scholar citations" className={card}>
             <a
