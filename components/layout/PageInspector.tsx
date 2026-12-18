@@ -77,16 +77,20 @@ function measure(lcp: number | null, lcpSupported: boolean): Measurement | null 
   let size = 0;
 
   const count = (entry: PerformanceResourceTiming, group: Group | null) => {
-    files += 1;
     const sameOrigin = entry.name.startsWith(origin);
     const g = group ? groups[group] : null;
-    if (g) g.files += 1;
-    // A cross-origin server that doesn't send Timing-Allow-Origin hides sizes.
-    if (!sameOrigin && entry.decodedBodySize === 0 && entry.transferSize === 0) {
-      hidden += 1;
-      if (g) g.hidden += 1;
+    // No bytes reported at all: a cross-origin server that doesn't send
+    // Timing-Allow-Origin hides sizes, and a same-origin request with no body
+    // (cancelled, or a bare HEAD) has nothing to count. Neither goes in the totals.
+    if (entry.decodedBodySize === 0 && entry.transferSize === 0) {
+      if (!sameOrigin) {
+        hidden += 1;
+        if (g) g.hidden += 1;
+      }
       return;
     }
+    files += 1;
+    if (g) g.files += 1;
     const fromCache = entry.transferSize === 0 && entry.decodedBodySize > 0;
     if (fromCache) {
       cached += 1;
