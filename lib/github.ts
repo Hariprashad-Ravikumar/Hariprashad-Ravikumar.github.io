@@ -62,7 +62,13 @@ export type GitHubRepoSummary = {
 export type GitHubLanguage = { name: string; color: string | null; count: number };
 /** One language's share of all code bytes across the public repos (GitHub Linguist). */
 export type GitHubLanguageBytes = { name: string; color: string | null; bytes: number; repos: number; percent: number };
-export type GitHubLanguageShare = { totalBytes: number; repos: number; languages: GitHubLanguageBytes[] };
+export type GitHubLanguageShare = {
+  /** "repo-weighted": each repo's language fractions averaged over all repos. */
+  method?: string;
+  totalBytes: number;
+  repos: number;
+  languages: GitHubLanguageBytes[];
+};
 export type GitHubProfile = {
   login: string;
   profileUrl: string;

@@ -83,27 +83,44 @@ def lang_name(name: str) -> str:
     return "Wolfram Language" if name == "Mathematica" else name
 
 
-def language_share(repos: list[dict]) -> dict:
-    """Bytes per language summed over every repo, from GitHub's Linguist counts.
+# A language under this share of one repo's code is left out for that repo:
+# usually a bundled script, man page or build file, not code written there.
+MIN_REPO_SHARE = 0.02
 
+
+def language_share(repos: list[dict]) -> dict:
+    """Share of code by language, with every repository counting equally.
+
+    Raw byte totals are swamped by notebooks that store their outputs, so each
+    repo's languages are turned into fractions of that repo, and the fractions
+    are averaged over all repos. Bytes are kept for reference. GitHub's
     Linguist already leaves out vendored, generated and documentation files.
     """
     langs: dict[str, dict] = {}
     counted = 0
     for r in repos:
         edges = (r.get("languages") or {}).get("edges") or []
-        if edges:
-            counted += 1
-        for e in edges:
+        total = sum(int(e["size"]) for e in edges)
+        if not total:
+            continue
+        kept = [e for e in edges if int(e["size"]) / total >= MIN_REPO_SHARE]
+        kept_total = sum(int(e["size"]) for e in kept)
+        counted += 1
+        for e in kept:
             name = lang_name(e["node"]["name"])
-            entry = langs.setdefault(name, {"name": name, "color": e["node"].get("color"), "bytes": 0, "repos": 0})
+            entry = langs.setdefault(name, {"name": name, "color": e["node"].get("color"), "bytes": 0, "repos": 0, "weight": 0.0})
             entry["bytes"] += int(e["size"])
             entry["repos"] += 1
-    total = sum(l["bytes"] for l in langs.values())
-    ordered = sorted(langs.values(), key=lambda x: (-x["bytes"], x["name"]))
+            entry["weight"] += int(e["size"]) / kept_total
+    ordered = sorted(langs.values(), key=lambda x: (-x["weight"], x["name"]))
     for l in ordered:
-        l["percent"] = round(100 * l["bytes"] / total, 1) if total else 0
-    return {"totalBytes": total, "repos": counted, "languages": ordered}
+        l["percent"] = round(100 * l.pop("weight") / counted, 1) if counted else 0
+    return {
+        "method": "repo-weighted",
+        "totalBytes": sum(l["bytes"] for l in ordered),
+        "repos": counted,
+        "languages": ordered,
+    }
 
 
 def main() -> None:

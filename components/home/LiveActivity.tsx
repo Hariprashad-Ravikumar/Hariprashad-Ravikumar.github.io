@@ -58,26 +58,26 @@ function pct(p: number): string {
   return `${p.toFixed(1).replace(/\.0$/, "")}%`;
 }
 
-/** Biggest six languages by bytes; anything past that, or under 1%, folds into "Other". */
+/** Biggest six languages; anything past that, or under 1%, folds into "Other". */
 function shareRows(share: GitHubLanguageShare): GitHubLanguageBytes[] {
   const langs = share.languages.filter((l) => l.bytes > 0);
   const main = langs.filter((l, i) => i < 6 && l.percent >= 1);
   const rest = langs.slice(main.length);
   if (rest.length <= 1) return langs;
-  const bytes = rest.reduce((s, l) => s + l.bytes, 0);
   return [
     ...main,
     {
       name: `Other (${rest.length})`,
       color: null,
-      bytes,
+      bytes: rest.reduce((s, l) => s + l.bytes, 0),
       repos: 0,
-      percent: share.totalBytes ? (100 * bytes) / share.totalBytes : 0,
+      percent: rest.reduce((s, l) => s + l.percent, 0),
     },
   ];
 }
 
-/** Every language across all public repositories, sized by code bytes. */
+/** Every language across all public repositories. Each repository counts
+ *  equally, so one large notebook repo doesn't drown out the rest. */
 function LanguageShare({ share }: { share: GitHubLanguageShare }) {
   const rows = shareRows(share);
   const top = rows[0];
@@ -96,11 +96,11 @@ function LanguageShare({ share }: { share: GitHubLanguageShare }) {
           <Dot color={top.color} />
           {top.name}
         </span>
-        <span className="tabular-nums">{pct(top.percent)} of code</span>
+        <span className="tabular-nums">{pct(top.percent)}</span>
       </p>
       <div
         role="img"
-        aria-label={`Share of code by language across ${share.repos} public repositories: ${rows
+        aria-label={`Share of code by language, each of ${share.repos} public repositories counted equally: ${rows
           .map((l) => `${l.name} ${pct(l.percent)}`)
           .join(", ")}`}
         className="mt-3 flex h-2.5 w-full gap-[2px] overflow-hidden rounded-full"
@@ -123,6 +123,10 @@ function LanguageShare({ share }: { share: GitHubLanguageShare }) {
           </li>
         ))}
       </ul>
+      <p className="mt-3 text-xs leading-snug text-[var(--ink-500)]">
+        Share of code, with each of {share.repos} repositories counting equally. Forks and vendored
+        code are left out.
+      </p>
     </div>
   );
 }
