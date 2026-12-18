@@ -67,6 +67,7 @@ const PERSON_JSON_LD = {
     "https://www.scopus.com/authid/detail.uri?authorId=60365450300",
     "https://www.researchgate.net/profile/Hariprashad-Ravikumar",
     "https://app.joinhandshake.com/profiles/hariprashad-ravikumar",
+    "https://claude.ai/u/hari8",
     ...(GOOGLE_SCHOLAR_URL ? [GOOGLE_SCHOLAR_URL] : []),
   ],
   url: SITE_URL,

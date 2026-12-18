@@ -8,6 +8,7 @@ import BrandWordmark, { WORDMARK_HAS_MARK, type WordmarkBrand } from "@/componen
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
 import {
   ArxivIcon,
+  ClaudeIcon,
   GitHubIcon,
   GitHubMarkIcon,
   GoogleScholarIcon,
@@ -20,7 +21,7 @@ import {
   ScopusIcon,
 } from "@/components/ui/brand-icons";
 
-const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv" };
+const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv", Claude: "claude" };
 
 const LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
@@ -30,6 +31,7 @@ const LINKS = [
     href: "https://app.joinhandshake.com/profiles/hariprashad-ravikumar",
     Icon: HandshakeIcon,
   },
+  { label: "Claude", href: "https://claude.ai/u/hari8", Icon: ClaudeIcon },
   { label: "Google Scholar", href: GOOGLE_SCHOLAR_URL, Icon: GoogleScholarIcon },
   { label: "Scopus", href: "https://www.scopus.com/authid/detail.uri?authorId=60365450300", Icon: ScopusIcon },
   { label: "InspireHEP", href: "https://inspirehep.net/authors/2905335", Icon: InspireHEPIcon },
@@ -62,7 +64,7 @@ export default function Footer() {
           <p>© <CopyrightYear /> Hariprashad Ravikumar</p>
           {/* Even columns on phone and tablet so no link is left alone on a
               row; one line from lg up. */}
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 sm:grid-cols-5 lg:flex lg:flex-wrap lg:gap-x-5">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 sm:grid-cols-4 lg:flex lg:flex-wrap lg:gap-x-5">
             <EmailReveal className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 hover:text-[var(--brand-900)] hover:underline">
               <MailIcon className="h-3.5 w-auto" />
               Email

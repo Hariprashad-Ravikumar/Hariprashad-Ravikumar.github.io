@@ -10,6 +10,7 @@ import BrandWordmark, { WORDMARK_HAS_MARK, type WordmarkBrand } from "@/componen
 import { buildMetadata } from "@/lib/seo";
 import {
   ArxivIcon,
+  ClaudeIcon,
   GitHubIcon,
   GoogleScholarIcon,
   HandshakeIcon,
@@ -28,7 +29,7 @@ export const metadata = buildMetadata({
   image: "/og/contact.jpg",
 });
 
-const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv" };
+const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv", Claude: "claude" };
 
 const PROFESSIONAL = [
   { label: "LinkedIn", host: "linkedin.com", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
@@ -39,6 +40,7 @@ const PROFESSIONAL = [
     href: "https://app.joinhandshake.com/profiles/hariprashad-ravikumar",
     Icon: HandshakeIcon,
   },
+  { label: "Claude", host: "claude.ai", href: "https://claude.ai/u/hari8", Icon: ClaudeIcon },
 ];
 
 const RESEARCH = [
