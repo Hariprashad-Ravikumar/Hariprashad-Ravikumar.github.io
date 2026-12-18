@@ -57,71 +57,114 @@
   }
  ],
  "languageShare": {
-  "totalBytes": 1186318759,
+  "method": "repo-weighted",
+  "totalBytes": 1182876442,
   "repos": 32,
   "languages": [
+   {
+    "name": "TeX",
+    "color": "#3D6117",
+    "bytes": 4233619,
+    "repos": 11,
+    "percent": 32.9
+   },
+   {
+    "name": "Jupyter Notebook",
+    "color": "#DA5B0B",
+    "bytes": 222897487,
+    "repos": 13,
+    "percent": 32.1
+   },
    {
     "name": "Wolfram Language",
     "color": "#dd1100",
     "bytes": 916563711,
     "repos": 3,
-    "percent": 77.3
-   },
-   {
-    "name": "Jupyter Notebook",
-    "color": "#DA5B0B",
-    "bytes": 222918681,
-    "repos": 14,
-    "percent": 18.8
-   },
-   {
-    "name": "C++",
-    "color": "#f34b7d",
-    "bytes": 12496943,
-    "repos": 2,
-    "percent": 1.1
-   },
-   {
-    "name": "C",
-    "color": "#555555",
-    "bytes": 8749560,
-    "repos": 3,
-    "percent": 0.7
+    "percent": 9.0
    },
    {
     "name": "HTML",
     "color": "#e34c26",
-    "bytes": 8072094,
-    "repos": 7,
-    "percent": 0.7
-   },
-   {
-    "name": "Roff",
-    "color": "#ecdebe",
-    "bytes": 4468457,
-    "repos": 2,
-    "percent": 0.4
-   },
-   {
-    "name": "TeX",
-    "color": "#3D6117",
-    "bytes": 4313605,
-    "repos": 14,
-    "percent": 0.4
-   },
-   {
-    "name": "Lua",
-    "color": "#000080",
-    "bytes": 2523467,
-    "repos": 4,
-    "percent": 0.2
+    "bytes": 8071729,
+    "repos": 6,
+    "percent": 8.4
    },
    {
     "name": "Python",
     "color": "#3572A5",
-    "bytes": 2072893,
-    "repos": 10,
-    "percent": 0.2
+    "bytes": 506978,
+    "repos": 8,
+    "percent": 7.9
+   },
+   {
+    "name": "TypeScript",
+    "color": "#3178c6",
+    "bytes": 409731,
+    "repos": 1,
+    "percent": 2.3
+   },
+   {
+    "name": "Cuda",
+    "color": "#3A4E3A",
+    "bytes": 101070,
+    "repos": 2,
+    "percent": 1.6
+   },
+   {
+    "name": "BibTeX Style",
+    "color": null,
+    "bytes": 669696,
+    "repos": 2,
+    "percent": 1.5
+   },
+   {
+    "name": "Lua",
+    "color": "#000080",
+    "bytes": 2244819,
+    "repos": 3,
+    "percent": 1.5
+   },
+   {
+    "name": "C++",
+    "color": "#f34b7d",
+    "bytes": 12496426,
+    "repos": 1,
+    "percent": 0.7
+   },
+   {
+    "name": "CSS",
+    "color": "#663399",
+    "bytes": 27060,
+    "repos": 2,
+    "percent": 0.6
+   },
+   {
+    "name": "C",
+    "color": "#555555",
+    "bytes": 8748571,
+    "repos": 1,
+    "percent": 0.5
+   },
+   {
+    "name": "JavaScript",
+    "color": "#f1e05a",
+    "bytes": 65944,
+    "repos": 2,
+    "percent": 0.5
+   },
+   {
+    "name": "Roff",
+    "color": "#ecdebe",
+    "bytes": 4467856,
+    "repos": 1,
+    "percent": 0.3
+   },
+   {
+    "name": "MDX",
+    "color": "#fcb32c",
+    "bytes": 45442,
+    "repos": 1,
+    "percent": 0.3
    },
    {
     "name": "Fortran",
@@ -129,153 +172,6 @@
     "bytes": 1326303,
     "repos": 1,
     "percent": 0.1
-   },
-   {
-    "name": "BibTeX Style",
-    "color": null,
-    "bytes": 669696,
-    "repos": 2,
-    "percent": 0.1
-   },
-   {
-    "name": "CMake",
-    "color": "#DA3434",
-    "bytes": 413657,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "TypeScript",
-    "color": "#3178c6",
-    "bytes": 409731,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "Makefile",
-    "color": "#427819",
-    "bytes": 346441,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "Shell",
-    "color": "#89e051",
-    "bytes": 336466,
-    "repos": 7,
-    "percent": 0.0
-   },
-   {
-    "name": "Cuda",
-    "color": "#3A4E3A",
-    "bytes": 231800,
-    "repos": 3,
-    "percent": 0.0
-   },
-   {
-    "name": "XSLT",
-    "color": "#EB8CEB",
-    "bytes": 167485,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "JavaScript",
-    "color": "#f1e05a",
-    "bytes": 103364,
-    "repos": 3,
-    "percent": 0.0
-   },
-   {
-    "name": "MDX",
-    "color": "#fcb32c",
-    "bytes": 45442,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "CSS",
-    "color": "#663399",
-    "bytes": 33384,
-    "repos": 3,
-    "percent": 0.0
-   },
-   {
-    "name": "PHP",
-    "color": "#4F5D95",
-    "bytes": 20404,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "M4",
-    "color": null,
-    "bytes": 8656,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "DIGITAL Command Language",
-    "color": null,
-    "bytes": 8092,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "Clean",
-    "color": "#3F85AF",
-    "bytes": 6801,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "Perl",
-    "color": "#0298c3",
-    "bytes": 4432,
-    "repos": 2,
-    "percent": 0.0
-   },
-   {
-    "name": "VCL",
-    "color": "#148AA8",
-    "bytes": 4153,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "MATLAB",
-    "color": "#e16737",
-    "bytes": 1399,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "Dockerfile",
-    "color": "#384d54",
-    "bytes": 1089,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "Max",
-    "color": "#c4a79c",
-    "bytes": 296,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "ReScript",
-    "color": "#ed5051",
-    "bytes": 235,
-    "repos": 1,
-    "percent": 0.0
-   },
-   {
-    "name": "Procfile",
-    "color": "#3B2F63",
-    "bytes": 22,
-    "repos": 1,
-    "percent": 0.0
    }
   ]
  },
