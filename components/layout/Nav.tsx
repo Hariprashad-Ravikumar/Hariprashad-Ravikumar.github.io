@@ -116,6 +116,14 @@ export default function Nav({ build }: { build: BuildInfo }) {
             <Link
               href="/"
               aria-label="Home"
+              onClick={(e) => {
+                // Already home: tapping the photo scrolls back to the top,
+                // smoothly unless the visitor asks for reduced motion.
+                if (pathname !== "/") return;
+                e.preventDefault();
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+              }}
               className="group mr-3 block shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
             >
               <span className="relative block h-14 w-14">

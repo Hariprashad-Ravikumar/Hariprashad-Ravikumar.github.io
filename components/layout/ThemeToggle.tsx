@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { MoonIcon, SunIcon } from "@/components/ui/icons";
 
 type Theme = "light" | "dark";
 
@@ -14,18 +15,6 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener("themechange", onChange);
 }
 const getTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-
-const ICON = {
-  width: 18,
-  height: 18,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  "aria-hidden": true,
-} as const;
 
 export default function ThemeToggle() {
   // null on the server / first render: the real theme is only known client-side.
@@ -53,13 +42,8 @@ export default function ThemeToggle() {
       aria-pressed={theme === null ? undefined : isDark}
       className="theme-toggle material-trim grid h-11 w-11 place-items-center rounded-[var(--r-sm)] text-[var(--ink-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
     >
-      <svg {...ICON} className="icon-sun">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-      </svg>
-      <svg {...ICON} className="icon-moon">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
+      <SunIcon className="icon-sun h-5 w-5" />
+      <MoonIcon className="icon-moon h-5 w-5" />
     </button>
   );
 }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from "framer-motion";
 import type { BuildInfo } from "@/lib/build-info";
+import { CloseIcon, GaugeIcon } from "@/components/ui/icons";
 
 /**
  * "How this page loaded": a header button that opens a panel with numbers the
@@ -213,13 +214,6 @@ function fmtBytes(b: number) {
   return `${(b / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function fmtWhen(iso: string | null | undefined) {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-}
-
 function fmtDay(ymd: string | null) {
   if (!ymd) return null;
   const d = new Date(`${ymd}T12:00:00Z`);
@@ -239,12 +233,6 @@ function fmtAgo(iso: string | null | undefined) {
   return `${Math.round(hrs / 24)} days ago`;
 }
 
-function fmtAge(s: number) {
-  if (s < 60) return `${s} s`;
-  if (s < 3600) return `${Math.round(s / 60)} min`;
-  return `${Math.round(s / 3600)} h`;
-}
-
 // ---------- pieces ----------------------------------------------------------
 
 const ICON = {
@@ -257,55 +245,32 @@ const ICON = {
   "aria-hidden": true,
 } as const;
 
-function GaugeIcon({ className }: { className?: string }) {
-  return (
-    <svg {...ICON} className={className}>
-      <path d="M3.34 19a10 10 0 1 1 17.32 0" />
-      <path d="m12 14 4-4" />
-      <circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[var(--r-sm)] bg-[var(--surface-50)] px-3.5 py-3">
-      <dt className="text-[12px] font-medium text-[var(--ink-500)]">{label}</dt>
+      <dt className="text-[12px] text-[var(--ink-500)]">{label}</dt>
       <dd className="mt-0.5 text-[22px] font-semibold tracking-[-0.02em] tabular-nums text-[var(--ink-900)]">{value}</dd>
-      {note && <dd className="text-[11px] leading-snug text-[var(--ink-500)]">{note}</dd>}
     </div>
   );
 }
 
-type Step = { title: string; detail: string; when: string | null; whenNote?: string | null };
+type Step = { title: string; value: string | null; note?: string | null };
 
+/** A short vertical line of dots: each stage, with its real time on the right. */
 function Pipeline({ steps }: { steps: Step[] }) {
   return (
     <ol className="relative">
       {steps.map((s, i) => (
-        <li key={s.title} className="relative flex gap-3 pb-4 last:pb-0">
+        <li key={s.title} className="relative flex items-baseline gap-3 py-2">
           {i < steps.length - 1 && (
-            <span
-              aria-hidden="true"
-              className="absolute left-[9px] top-5 h-[calc(100%-12px)] w-px bg-[var(--line)]"
-            />
+            <span aria-hidden="true" className="absolute left-[3.5px] top-[18px] h-full w-px bg-[var(--line)]" />
           )}
-          <span
-            aria-hidden="true"
-            className="relative mt-1 grid h-[19px] w-[19px] shrink-0 place-items-center rounded-full border border-[var(--brand-500)] bg-[var(--surface-0)]"
-          >
-            <span className="h-[7px] w-[7px] rounded-full bg-[var(--brand-500)]" />
+          <span aria-hidden="true" className="relative top-[-1px] h-2 w-2 shrink-0 rounded-full bg-[var(--brand-500)]" />
+          <span className="flex-1 text-[15px] text-[var(--ink-900)]">{s.title}</span>
+          <span className="text-right text-[15px] tabular-nums text-[var(--ink-500)]">
+            {s.value ?? "–"}
+            {s.note ? <span className="block text-[12px]">{s.note}</span> : null}
           </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-[var(--ink-900)]">{s.title}</p>
-            <p className="text-[13px] leading-snug text-[var(--ink-500)]">{s.detail}</p>
-            {s.when && (
-              <p className="mt-0.5 text-[13px] tabular-nums text-[var(--ink-700)]">
-                {s.when}
-                {s.whenNote ? <span className="text-[var(--ink-500)]"> · {s.whenNote}</span> : null}
-              </p>
-            )}
-          </div>
         </li>
       ))}
     </ol>
@@ -333,9 +298,9 @@ export function PageInspectorButton() {
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-controls="page-inspector"
-      className="nav-pill material-trim text-vibrant inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-500)] transition-colors hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+      className="nav-pill material-trim text-vibrant inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-700)] transition-colors hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
     >
-      <GaugeIcon className="h-[18px] w-[18px]" />
+      <GaugeIcon className="h-5 w-5" />
     </button>
   );
 }
@@ -427,60 +392,30 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
 
   if (!used) return null;
 
-  const runLine = (run: Run | undefined, fallbackDay: string | null): Pick<Step, "when" | "whenNote"> => {
+  const runValue = (run: Run | undefined, fallbackDay: string | null): Pick<Step, "value" | "note"> => {
     if (run && run !== "unavailable") {
-      return { when: `Last ran ${fmtWhen(run.finished)}`, whenNote: run.ok ? fmtAgo(run.finished) : "last run failed, site kept the previous data" };
+      return { value: fmtAgo(run.finished), note: run.ok ? null : "last run failed" };
     }
-    const day = fmtDay(fallbackDay);
-    if (!runs) return { when: day ? `Data from ${day}` : null, whenNote: "checking GitHub…" };
-    return { when: day ? `Data from ${day}` : null, whenNote: null };
+    return { value: fmtDay(fallbackDay), note: null };
   };
 
   const deployRun = runs?.deploy && runs.deploy !== "unavailable" ? runs.deploy : null;
+  // The CDN's own Last-Modified is this page's publish time; the deploy run
+  // is the fallback when the header isn't readable.
+  const publishedAt = edge?.lastModified ?? deployRun?.finished ?? null;
+  const edgeNote =
+    edge?.status === "ok"
+      ? [edge.pop, edge.cache ? `cache ${edge.cache.toLowerCase()}` : null].filter(Boolean).join(" · ") || null
+      : null;
+  const protocol = m?.protocol ? m.protocol.toUpperCase().replace("H2", "HTTP/2").replace("H3", "HTTP/3") : null;
   const steps: Step[] = [
-    {
-      title: "Google Scholar fetch",
-      detail: "A GitHub Action reads citation counts once a day and saves them to data/scholar.json.",
-      ...runLine(runs?.scholar, build.scholarUpdated),
-    },
-    {
-      title: "GitHub stats fetch",
-      detail: "A second daily Action saves contributions, repos and achievements to data/github-*.json.",
-      ...runLine(runs?.github, build.githubUpdated),
-    },
-    {
-      title: "Static build",
-      detail: "Next.js turns the pages and those data files into plain HTML, CSS and JavaScript.",
-      when: `Built ${fmtWhen(build.builtAt)}`,
-      whenNote: fmtAgo(build.builtAt),
-    },
-    {
-      title: "GitHub Pages CDN",
-      detail:
-        edge?.status === "ok"
-          ? `Served from a nearby edge server${edge.pop ? ` (${edge.pop})` : ""}${
-              edge.cache ? `, cache ${edge.cache === "HIT" ? "hit" : edge.cache === "MISS" ? "miss" : edge.cache}` : ""
-            }${typeof edge.age === "number" ? `, copy cached ${fmtAge(edge.age)}` : ""}.`
-          : edge
-            ? "The edge server's details couldn't be read just now."
-            : "Asking the edge server…",
-      // The CDN's own Last-Modified is this page's publish time; the deploy
-      // run is the fallback when the header isn't readable.
-      when: edge?.lastModified ? `Published ${fmtWhen(edge.lastModified)}` : deployRun ? `Published ${fmtWhen(deployRun.finished)}` : null,
-      whenNote: edge?.lastModified ? fmtAgo(edge.lastModified) : deployRun ? fmtAgo(deployRun.finished) : null,
-    },
-    {
-      title: "Your browser",
-      detail: m
-        ? `${m.protocol ? `Fetched over ${m.protocol.toUpperCase().replace("H2", "HTTP/2").replace("H3", "HTTP/3")}. ` : ""}${
-            m.loaded ? `Page fully loaded in ${fmtMs(m.loaded)}.` : "Still loading."
-          }`
-        : "Measuring…",
-      when: null,
-    },
+    { title: "Scholar data", ...runValue(runs?.scholar, build.scholarUpdated) },
+    { title: "GitHub data", ...runValue(runs?.github, build.githubUpdated) },
+    { title: "Built", value: fmtAgo(build.builtAt) },
+    { title: "Published", value: fmtAgo(publishedAt), note: edgeNote },
+    { title: "Delivered", value: protocol },
   ];
 
-  const networkShare = m && m.size > 0 ? Math.min(1, m.transferred / m.size) : 0;
   const onDifferentPage = m && m.navPath !== window.location.pathname;
 
   return createPortal(
@@ -534,16 +469,13 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
             <div aria-hidden="true" className="mx-auto h-5 w-full cursor-grab pt-2 active:cursor-grabbing sm:hidden">
               <div className="mx-auto h-[5px] w-9 rounded-full bg-[color-mix(in_srgb,var(--ink-500)_45%,transparent)]" />
             </div>
-            <header className="flex items-start gap-3 border-b border-[var(--line)] px-5 pb-3 pt-1 sm:pt-5">
-              <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-sm)] bg-[var(--surface-50)] text-[var(--brand-500)]">
-                <GaugeIcon className="h-[18px] w-[18px]" />
-              </span>
+            <header className="flex items-center gap-3 px-5 pb-2 pt-1 sm:pt-5">
               <div className="min-w-0 flex-1">
-                <h2 id={titleId} className="text-base font-semibold tracking-tight">
-                  How this page loaded
+                <h2 id={titleId} className="text-[21px] font-semibold tracking-[-0.02em]">
+                  This page
                 </h2>
-                <p id={descId} className="text-[13px] leading-snug text-[var(--ink-500)]">
-                  Measured live by your browser. Nothing here is estimated, and nothing is sent anywhere.
+                <p id={descId} className="text-[13px] text-[var(--ink-500)]">
+                  Measured by your browser.
                 </p>
               </div>
               <button
@@ -553,135 +485,76 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
                 // A tap on the X closes; it must not start a sheet drag.
                 onPointerDown={(e) => e.stopPropagation()}
                 aria-label="Close"
-                className="material-trim -mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-sm)] text-[var(--ink-500)] hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+                className="-mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-[var(--ink-500)] hover:bg-[color-mix(in_srgb,var(--ink-900)_6%,transparent)] hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
               >
-                <svg {...ICON} className="h-[18px] w-[18px]">
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
+                <CloseIcon className="h-5 w-5" />
               </button>
             </header>
             </div>
 
-            <div className="cmd-scroll flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
-              <section aria-labelledby={`${titleId}-visit`}>
-                <h3 id={`${titleId}-visit`} className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink-900)]">
-                  Your visit
-                </h3>
-                {m ? (
-                  <>
-                    <dl className="mt-2 grid grid-cols-2 gap-2">
-                      <Stat label="First byte" value={fmtMs(m.ttfb)} note="server answered" />
-                      <Stat label="Page ready" value={fmtMs(m.domReady)} note="HTML parsed" />
-                      <Stat label="Fully loaded" value={m.loaded ? fmtMs(m.loaded) : "loading…"} note="all files in" />
-                      <Stat
-                        label="Largest paint"
-                        value={m.lcpSupported ? fmtMs(m.lcp) : "n/a"}
-                        note={m.lcpSupported ? "main content shown" : "your browser doesn't report this"}
-                      />
-                    </dl>
+            <div className="cmd-scroll flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2">
+              {m ? (
+                <>
+                  <dl className="grid grid-cols-2 gap-2">
+                    <Stat label="First byte" value={fmtMs(m.ttfb)} />
+                    <Stat label="Ready" value={fmtMs(m.domReady)} />
+                    <Stat label="Loaded" value={m.loaded ? fmtMs(m.loaded) : "…"} />
+                    <Stat label="Largest paint" value={m.lcpSupported ? fmtMs(m.lcp) : "n/a"} />
+                  </dl>
 
-                    <div className="mt-4">
-                      {m.sizesSupported ? (
-                        <>
-                          <p className="text-sm text-[var(--ink-900)]">
-                            <span className="font-semibold tabular-nums">{fmtBytes(m.transferred)}</span> downloaded for{" "}
-                            <span className="tabular-nums">{fmtBytes(m.size)}</span> of page.{" "}
-                            <span className="tabular-nums">{m.cached}</span> of <span className="tabular-nums">{m.files}</span> files came
-                            from your browser&apos;s cache.
-                          </p>
-                          <div
-                            className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--surface-50)] ring-1 ring-inset ring-[var(--line)]"
-                            role="img"
-                            aria-label={`${Math.round(networkShare * 100)} percent of the page's bytes came over the network`}
-                          >
-                            <div className="h-full rounded-full bg-[var(--brand-500)]" style={{ width: `${networkShare * 100}%` }} />
-                          </div>
-                          <p className="mt-1 text-[11px] text-[var(--ink-500)]">
-                            Filled part: bytes over the network (compressed). The rest was cached or saved by compression.
-                          </p>
-                        </>
-                      ) : (
-                        <p className="text-sm text-[var(--ink-500)]">
-                          Your browser counted {m.files} files but doesn&apos;t share their sizes, so page weight isn&apos;t shown.
-                        </p>
-                      )}
-                    </div>
-
-                    {m.sizesSupported && (
-                      <table className="mt-3 w-full text-left text-[13px]">
-                        <caption className="sr-only">Files by type</caption>
-                        <thead>
-                          <tr className="text-[12px] text-[var(--ink-500)]">
-                            <th scope="col" className="py-1 font-medium">Type</th>
-                            <th scope="col" className="py-1 text-right font-medium">Files</th>
-                            <th scope="col" className="py-1 text-right font-medium">Cached</th>
-                            <th scope="col" className="py-1 text-right font-medium">Downloaded</th>
+                  {m.sizesSupported && (
+                    <table className="mt-5 w-full text-left text-[15px]">
+                      <caption className="sr-only">Files this page loaded</caption>
+                      <thead>
+                        <tr className="text-[12px] text-[var(--ink-500)]">
+                          <th scope="col" className="pb-1 font-normal">
+                            {fmtBytes(m.transferred)} · {m.files} files
+                          </th>
+                          <th scope="col" className="pb-1 text-right font-normal">Cached</th>
+                          <th scope="col" className="pb-1 text-right font-normal">Size</th>
+                        </tr>
+                      </thead>
+                      <tbody className="tabular-nums">
+                        {GROUP_ORDER.filter((g) => m.groups[g].files > 0).map((g) => (
+                          <tr key={g} className="border-t border-[var(--line)]">
+                            <th scope="row" className="py-2 font-normal text-[var(--ink-900)]">
+                              {g} <span className="text-[var(--ink-500)]">{m.groups[g].files}</span>
+                            </th>
+                            <td className="py-2 text-right text-[var(--ink-500)]">{m.groups[g].cached}</td>
+                            <td className="py-2 text-right text-[var(--ink-700)]">{fmtBytes(m.groups[g].transferred)}</td>
                           </tr>
-                        </thead>
-                        <tbody className="tabular-nums">
-                          {GROUP_ORDER.filter((g) => m.groups[g].files > 0).map((g) => (
-                            <tr key={g} className="border-t border-[var(--line)]">
-                              <th scope="row" className="py-1.5 font-medium text-[var(--ink-900)]">{g}</th>
-                              <td className="py-1.5 text-right text-[var(--ink-700)]">{m.groups[g].files}</td>
-                              <td className="py-1.5 text-right text-[var(--ink-700)]">{m.groups[g].cached}</td>
-                              <td className="py-1.5 text-right text-[var(--ink-700)]">
-                                {fmtBytes(m.groups[g].transferred)}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    )}
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
 
-                    {(m.hidden > 0 || onDifferentPage) && (
-                      <ul className="mt-2 space-y-1 text-[11px] leading-snug text-[var(--ink-500)]">
-                        {m.hidden > 0 && (
-                          <li>
-                            {m.hidden} file{m.hidden === 1 ? "" : "s"} from other sites (such as embedded video or analytics) don&apos;t
-                            share sizes with the browser, so they aren&apos;t counted.
-                          </li>
-                        )}
-                        {onDifferentPage && (
-                          <li>
-                            Timings are from the first page you opened ({m.navPath}). Pages after that load inside the app, so
-                            reload to measure this one on its own.
-                          </li>
-                        )}
-                      </ul>
-                    )}
-                  </>
-                ) : (
-                  <p className="mt-2 text-sm text-[var(--ink-500)]">Your browser doesn&apos;t expose loading timings.</p>
-                )}
-              </section>
-
-              <section aria-labelledby={`${titleId}-built`} className="mt-6">
-                <h3 id={`${titleId}-built`} className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink-900)]">
-                  How it&apos;s built
-                </h3>
-                <p className="mb-3 mt-1 text-[13px] leading-snug text-[var(--ink-500)]">
-                  No server or database. Data is fetched on a schedule, baked into static files, and served from a CDN.
-                </p>
-                <Pipeline steps={steps} />
-                {runs &&
-                  [runs.scholar, runs.github, runs.deploy].some((r) => r === "unavailable") && (
-                    <p className="mt-3 text-[11px] leading-snug text-[var(--ink-500)]">
-                      GitHub didn&apos;t return live run times just now (it limits how often a browser can ask), so dates come from
-                      the data files.
+                  {(m.hidden > 0 || onDifferentPage || !m.sizesSupported) && (
+                    <p className="mt-2 text-[12px] text-[var(--ink-500)]">
+                      {!m.sizesSupported ? "Sizes not shared by this browser. " : ""}
+                      {m.hidden > 0 ? `${m.hidden} from other sites not counted. ` : ""}
+                      {onDifferentPage ? `Timed on ${m.navPath}.` : ""}
                     </p>
                   )}
-                <a
-                  href={`https://github.com/${REPO}/actions`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-[var(--r-sm)] text-sm font-medium text-[var(--brand-500)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
-                >
-                  See the build history on GitHub
-                  <svg {...ICON} className="h-4 w-4">
-                    <path d="M7 17 17 7M8 7h9v9" />
-                  </svg>
-                </a>
-              </section>
+                </>
+              ) : (
+                <p className="text-[15px] text-[var(--ink-500)]">Timings not available in this browser.</p>
+              )}
+
+              <h3 className="mt-6 text-[13px] font-semibold text-[var(--ink-500)]">How it&apos;s built</h3>
+              <div className="mt-1">
+                <Pipeline steps={steps} />
+              </div>
+              <a
+                href={`https://github.com/${REPO}/actions`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center gap-1 text-[15px] text-[var(--brand-500)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+              >
+                Build history
+                <svg {...ICON} className="h-3.5 w-3.5">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
             </div>
           </motion.div>
         </motion.div>

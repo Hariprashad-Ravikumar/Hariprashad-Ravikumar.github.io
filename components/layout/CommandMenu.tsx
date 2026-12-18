@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type React from "react";
 import { createPortal } from "react-dom";
+import { SearchIcon } from "@/components/ui/icons";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { springDefault } from "@/lib/springs";
@@ -160,14 +161,6 @@ function openMenu() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
-function SearchIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="M20 20l-3.5-3.5" />
-    </svg>
-  );
-}
 
 /** Header button that opens the search menu, with a ⌘K / Ctrl K hint on wide screens. */
 export function SearchButton() {
@@ -183,9 +176,9 @@ export function SearchButton() {
       aria-label={mac ? "Search the site (⌘K)" : "Search the site (Ctrl K)"}
       title={mac ? "Search (⌘K)" : "Search (Ctrl K)"}
       aria-keyshortcuts="Meta+K Control+K"
-      className="nav-pill material-trim text-vibrant inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] text-sm text-[var(--ink-500)] transition-colors hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
+      className="nav-pill material-trim text-vibrant inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] text-sm text-[var(--ink-700)] transition-colors hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
     >
-      <SearchIcon className="h-[18px] w-[18px]" />
+      <SearchIcon className="h-5 w-5" />
     </button>
   );
 }
