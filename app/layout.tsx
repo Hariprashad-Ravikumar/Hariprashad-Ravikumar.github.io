@@ -1,6 +1,4 @@
-import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-import FluidMeshBackground from "@/components/bg/FluidMeshBackground";
 import Nav from "@/components/layout/Nav";
 import { getBuildInfo } from "@/lib/build-info";
 import Footer from "@/components/layout/Footer";
@@ -8,24 +6,6 @@ import PageTransition from "@/components/layout/PageTransition";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { EDUCATION } from "@/content/resume";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,7 +19,7 @@ export const metadata = {
 };
 
 // Runs before first paint so the page never flashes the wrong theme.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",t==="dark"?"#1b1a17":"#f3f1ec")}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",t==="dark"?"#000000":"#ffffff")}catch(e){}})();`;
 
 // §11: JSON-LD Person schema.
 const PERSON_JSON_LD = {
@@ -99,11 +79,11 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable} h-full`}
+      className="h-full"
       suppressHydrationWarning
     >
       <head>
-        <meta id="theme-color-meta" name="theme-color" content="#f3f1ec" />
+        <meta id="theme-color-meta" name="theme-color" content="#ffffff" />
         <script
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
@@ -121,7 +101,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <FluidMeshBackground />
         <Nav build={getBuildInfo()} />
         <PageTransition>
           <main id="main" tabIndex={-1} data-ai-content className="flex-1 focus:outline-none">{children}</main>

@@ -2,13 +2,12 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import Picture from "@/components/ui/Picture";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { LinkButton } from "@/components/ui/Button";
 import { METRICS } from "@/content/metrics";
 import Section from "@/components/layout/Section";
-import { springDefault } from "@/lib/springs";
 import { sectionRevealTransition, sectionRevealVariants, sectionStaggerContainer } from "@/lib/motion";
 
 const TAGLINE = "Computational physicist. I build ML and simulation software.";
@@ -19,19 +18,12 @@ const TAGLINE = "Computational physicist. I build ML and simulation software.";
 // the scroll-parallax motion value and shouldn't also be driven by a `y`
 // variant.
 const heroImageVariants = {
-  hidden: { opacity: 0, scale: 0.96 },
+  hidden: { opacity: 1, scale: 1 },
   visible: { opacity: 1, scale: 1 },
 };
 
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const rawParallax = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const parallax = useSpring(rawParallax, springDefault);
-  const reduceMotion = useReducedMotion();
 
   return (
     <Section className="grid grid-cols-1 items-center gap-10 !pb-6 md:grid-cols-[3fr_2fr] md:!pb-8">
@@ -41,11 +33,11 @@ export default function Hero() {
           transition={sectionRevealTransition}
           className="text-[var(--ink-900)]"
           style={{
-            fontFamily: "var(--font-serif), Georgia, serif",
-            fontSize: "clamp(22px, 6.4vw, 64px)",
+            fontFamily: "var(--font-sans)",
+            fontSize: "clamp(24px, 6.2vw, 64px)",
             fontWeight: 600,
-            letterSpacing: "-0.02em",
-            lineHeight: 1.05,
+            letterSpacing: "-0.035em",
+            lineHeight: 1.04,
             whiteSpace: "nowrap",
           }}
         >
@@ -54,19 +46,19 @@ export default function Hero() {
         <motion.p
           variants={sectionRevealVariants}
           transition={sectionRevealTransition}
-          className="mt-3 text-[var(--ink-700)]"
+          className="mt-1 text-[var(--ink-500)]"
           style={{
-            fontFamily: "var(--font-serif), Georgia, serif",
-            fontSize: "clamp(20px, 3vw, 32px)",
-            fontWeight: 500,
-            letterSpacing: "-0.015em",
-            lineHeight: 1.15,
+            fontFamily: "var(--font-sans)",
+            fontSize: "clamp(24px, 6.2vw, 64px)",
+            fontWeight: 600,
+            letterSpacing: "-0.035em",
+            lineHeight: 1.04,
           }}
         >
           Physics PhD
         </motion.p>
-        <motion.div variants={sectionRevealVariants} transition={sectionRevealTransition} className="mt-3">
-          <p className="text-h3 font-normal text-[var(--ink-500)]">{TAGLINE}</p>
+        <motion.div variants={sectionRevealVariants} transition={sectionRevealTransition} className="mt-6">
+          <p className="text-h3 font-medium text-[var(--ink-900)]">{TAGLINE}</p>
         </motion.div>
 
         <motion.p
@@ -84,8 +76,8 @@ export default function Hero() {
 
       <div ref={heroRef} className="flex justify-center md:justify-end">
         <motion.div
-          className="hero-portrait w-full max-w-[200px] overflow-hidden rounded-full border border-[var(--glass-surface-border)] sm:max-w-[260px] md:max-w-[340px]"
-          style={{ y: reduceMotion ? 0 : parallax }}
+          className="hero-portrait w-full max-w-[200px] overflow-hidden rounded-full sm:max-w-[260px] md:max-w-[320px]"
+          
           initial="hidden"
           animate="visible"
           variants={heroImageVariants}
@@ -114,11 +106,9 @@ export default function Hero() {
           <LinkButton href="/projects/" variant="primary">
             View projects
           </LinkButton>
-          <span className="gradient-ring-cta">
-            <LinkButton href="/cv/CV_HARI.pdf" variant="secondary" target="_blank" rel="noopener noreferrer">
-              Download résumé
-            </LinkButton>
-          </span>
+          <LinkButton href="/cv/CV_HARI.pdf" variant="secondary" target="_blank" rel="noopener noreferrer">
+            Download résumé
+          </LinkButton>
         </div>
         <SocialLinks className="mt-3" />
       </motion.div>

@@ -6,35 +6,39 @@
 
   /* Warm off-white (Pantone 2026 "Cloud Dancer" family) instead of the old
      cool pearl; the mesh wash colors are deliberately faint. */
-  --background-pearl: #f3f1ec;
-  --background-blue: #e4e6f3;
-  --background-teal: #dcebe5;
+  /* Redesign (Dec 2026): Apple's own neutral palette. White page, #f5f5f7
+     tiles, near-black ink, and one accent: Apple's link blue. No warm
+     tints, no gradients, no teal. */
+  --background-pearl: #ffffff;
+  --background-blue: #ffffff;
+  --background-teal: #ffffff;
 
-  --ink-900: #12142b;
-  --ink-700: #2b3050;
-  --ink-500: #4a5262;
-  --ink-400: #626878;
+  --ink-900: #1d1d1f;
+  --ink-700: #424245;
+  --ink-500: #6e6e73;
+  --ink-400: #6e6e73;
 
-  --brand-900: #00004c;
-  --brand-700: #111a6b;
-  --brand-500: #2e4fd6;
-  --brand-300: #8fa4ff;
+  --brand-900: #1d1d1f;
+  --brand-700: #004f9e;
+  --brand-500: #0066cc;
+  --brand-300: #6aa8ff;
 
-  --accent-500: #1eb3a5;
-  --accent-400: #4dd1c4;
+  --accent-500: #0071e3;
+  --accent-400: #2997ff;
   /* Text-safe variant of accent-500 — 2.19:1 against --surface-50 fails WCAG
      AA (needs 4.5:1 for small text); this hits 5.1:1. Use for any accent
      text on a light background (eyebrows, links); keep accent-500 for
      decorative/UI use (node dots, spotlight glow, dark-background text). */
-  --accent-700: #00756a;
+  --accent-700: #0066cc;
 
-  --aurora-1: #a8e6e2;
-  --aurora-2: #7dd3c9;
-  --aurora-3: #5cb8ae;
+  --aurora-1: #d2d2d7;
+  --aurora-2: #d2d2d7;
+  --aurora-3: #d2d2d7;
 
-  --surface-50: #f3f1ec;
-  --surface-0: #fcfbf8;
-  --line: #e0dcd2;
+  /* Page and tiles: white page, light grey tiles, as on apple.com. */
+  --surface-50: #ffffff;
+  --surface-0: #f5f5f7;
+  --line: #d2d2d7;
   /* GitHub contribution chart (GitHub's own light palette) */
   --gh-0: #ebedf0;
   --gh-1: #9be9a8;
@@ -45,7 +49,7 @@
 
   /* Call-to-action fill (primary buttons, active chips). Navy in light mode,
      light periwinkle in dark — so it never relies on --brand-900 being dark. */
-  --cta-bg: #00004c;
+  --cta-bg: #0071e3;
   --cta-fg: #ffffff;
   /* Always-dark navy panel (project covers) regardless of theme. */
   --navy-solid: #00004c;
@@ -77,19 +81,25 @@
   --glass-edge: rgba(255, 255, 255, 0.75);
   --sheen: rgba(255, 255, 255, 0.55);
 
-  --shadow-sm: 0 1px 2px rgba(30, 25, 15, 0.06), 0 2px 8px rgba(30, 25, 15, 0.04);
-  --shadow-md: 0 4px 12px rgba(30, 25, 15, 0.08), 0 12px 32px rgba(30, 25, 15, 0.06);
-  --shadow-lg: 0 12px 24px rgba(30, 25, 15, 0.12), 0 24px 64px rgba(30, 25, 15, 0.1);
+  /* Flat: content sits on tiles, not on shadows. Only floating layers
+     (menus, dialogs) keep a shadow. */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.12);
 
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 20px;
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 22px;
   /* Radius of an element nested inside a --r-md container with 6px padding. */
   --r-nested: calc(var(--r-md) - 6px);
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-source-serif);
-  --font-mono: var(--font-jetbrains-mono);
+  /* One type family: the platform's own. SF Pro on Apple devices, Segoe UI
+     on Windows, Roboto on Android. Nothing to download, so text paints at
+     once. "serif" is kept as a name only and maps to the same family. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Glass material system — three tiers by surface weight (§Phase 8).
      Chrome = thickest (Nav, mobile menu, sticky sub-nav).
@@ -107,7 +117,7 @@
   /* Content cards are solid surfaces (frosted glass behind text fails
      contrast checks); only the nav keeps real glass. */
   --glass-surface-bg: var(--surface-0);
-  --glass-surface-border: var(--line);
+  --glass-surface-border: transparent;
   --glass-surface-blur: 0px;
   --glass-surface-shadow: var(--shadow-md);
 
@@ -144,49 +154,49 @@
   color-scheme: dark;
   /* Warm charcoal: the light theme with the lights off. Same blue accent,
      softened for a dark page; no teal or neon. */
-  --aurora-1: #a6b2e6;
-  --aurora-2: #8d9ddf;
-  --aurora-3: #7283c9;
+  --aurora-1: #424245;
+  --aurora-2: #424245;
+  --aurora-3: #424245;
 
-  --background-pearl: #1b1a17;
-  --background-blue: #201e1b;
-  --background-teal: #1f1d1a;
+  --background-pearl: #000000;
+  --background-blue: #000000;
+  --background-teal: #000000;
 
-  --ink-900: #ede9e1;
-  --ink-700: #d4cfc6;
-  --ink-500: #aaa398;
-  --ink-400: #938c81;
+  --ink-900: #f5f5f7;
+  --ink-700: #d2d2d7;
+  --ink-500: #a1a1a6;
+  --ink-400: #a1a1a6;
 
-  --brand-900: #c9d0ee;
-  --brand-700: #a6b2e6;
-  --brand-500: #8d9ddf;
-  --brand-300: #7283c9;
+  --brand-900: #f5f5f7;
+  --brand-700: #6cb4ff;
+  --brand-500: #2997ff;
+  --brand-300: #2997ff;
 
-  --accent-500: #8d9ddf;
-  --accent-400: #a6b2e6;
-  --accent-700: #a6b2e6;
+  --accent-500: #2997ff;
+  --accent-400: #6cb4ff;
+  --accent-700: #2997ff;
 
-  --surface-50: #1b1a17;
-  --surface-0: #242220;
-  --line: #37342f;
+  --surface-50: #000000;
+  --surface-0: #1d1d1f;
+  --line: #424245;
   /* GitHub contribution chart (GitHub's own dark palette) */
-  --gh-0: #2c2a26;
+  --gh-0: #2c2c2e;
   --gh-1: #0e4429;
   --gh-2: #006d32;
   --gh-3: #26a641;
   --gh-4: #39d353;
   --gh-cell-outline: rgba(255, 255, 255, 0.05);
 
-  --cta-bg: #c9d0ee;
-  --cta-fg: #1b1a17;
+  --cta-bg: #0071e3;
+  --cta-fg: #ffffff;
   --navy-solid: #1a2160;
-  --chrome-rgb: 27 26 23;
+  --chrome-rgb: 22 22 23;
   --glass-edge: rgba(255, 255, 255, 0.1);
   --sheen: rgba(255, 255, 255, 0.16);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5), 0 24px 64px rgba(0, 0, 0, 0.4);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.6);
 
   --glass-chrome-border: rgba(255, 255, 255, 0.1);
 
@@ -318,59 +328,71 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Type scale (§4) */
+/* Type scale. Apple-style: one family, weight and size carry the
+   hierarchy, display sizes tracked tighter, body at 17px. */
 .text-display {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(40px, 6vw, 68px);
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 6.4vw, 80px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
 .text-h1 {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(32px, 4.2vw, 48px);
+  font-family: var(--font-sans);
+  font-size: clamp(34px, 4.6vw, 56px);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
 }
 .text-h2 {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(24px, 3.2vw, 34px);
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 3.4vw, 40px);
   font-weight: 600;
-  line-height: 1.15;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
 }
 .text-h3 {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 .text-body {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: 0;
-}
-.text-small {
-  font-size: 13.5px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0.005em;
-}
-.text-mono-metric {
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(28px, 3.6vw, 40px);
-  font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.55;
   letter-spacing: -0.01em;
 }
+.text-small {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+.text-mono-metric {
+  font-family: var(--font-sans);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+/* Small label above a heading: sentence case, no tracking, no mono. */
 .text-eyebrow {
-  font-family: var(--font-mono), monospace;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.4;
-  text-transform: uppercase;
+  text-transform: none;
+}
+
+/* Plain-text tag lists ("Python · Dash · Plotly") in place of pills. */
+.tag-word + .tag-word::before,
+li + li > .tag-word::before {
+  content: "\00B7";
+  margin-right: 0.5em;
+  color: var(--ink-400);
 }
 
 /* No cap: fills its column width. Sections beside a floated figure already
@@ -440,7 +462,7 @@ samp,
   transition: opacity 0.25s;
 }
 .spotlight:hover::before {
-  opacity: 1;
+  opacity: 0;
 }
 
 /* Avatar ring — a slowly rotating conic gradient behind the Nav avatar,
@@ -458,7 +480,8 @@ samp,
     var(--brand-300),
     var(--brand-500)
   );
-  animation: avatar-ring-spin 10s linear infinite;
+  animation: none;
+  background: var(--line);
 }
 @keyframes avatar-ring-spin {
   to {
@@ -502,7 +525,8 @@ samp,
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: gradient-angle-flow 6s linear infinite;
+  animation: none;
+  display: none;
 }
 @keyframes gradient-angle-flow {
   to {
@@ -615,6 +639,7 @@ samp,
   transform: translateX(-120%);
   transition: transform 500ms ease;
   pointer-events: none;
+  display: none;
 }
 .glass-sheen:hover::after,
 .glass-sheen:focus-visible::after {
@@ -628,7 +653,13 @@ samp,
   background: color-mix(in srgb, var(--ink-900) 6%, transparent);
 }
 .nav-pill[aria-current="page"] {
-  background: color-mix(in srgb, var(--brand-500) 14%, transparent);
+  background: transparent;
+  color: var(--ink-900);
+}
+/* Header icon buttons: no boxes, like Apple's global nav. */
+.site-header .material-trim {
+  background: transparent;
+  border-color: transparent;
 }
 
 /* Scroll-edge effect: content fades softly into the floating chrome above it

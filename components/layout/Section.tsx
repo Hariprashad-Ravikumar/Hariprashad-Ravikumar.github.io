@@ -18,7 +18,7 @@ export default function Section({
   id?: string;
 }) {
   return (
-    <Reveal as="section" id={id} className={`scroll-mt-20 py-10 md:py-14 ${className}`.trim()}>
+    <Reveal as="section" id={id} className={`scroll-mt-20 py-12 md:py-20 ${className}`.trim()}>
       {children}
     </Reveal>
   );

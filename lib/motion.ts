@@ -7,28 +7,28 @@ export function prefersReducedMotion(): boolean {
 
 const easeOut: Transition["ease"] = [0.2, 0.7, 0.3, 1];
 
-/** Page transition: a glass panel materializing — fade + slight scale +
- * blur settle, matching the Lightbox/Nav-mobile-menu materialize language.
- * Exit is a shallower mirror of entry (spatial consistency). No-op under
- * reduced motion. */
+/** Page transition: a short, plain cross-fade. No scale or blur: the page
+ * should feel like it is already there, not materializing. */
 export const pageTransitionVariants: Variants = {
-  initial: { opacity: 0, scale: 0.985, filter: "blur(6px)" },
-  animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
-  exit: { opacity: 0, scale: 0.99, filter: "blur(4px)" },
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
 };
 export const pageTransitionTransition: Transition = {
-  duration: 0.32,
+  duration: 0.15,
   ease: easeOut,
 };
 
-/** Section reveal on first scroll into view: 12px rise + fade, 60ms stagger between children. */
+/** Section "reveal": intentionally static since the Dec 2026 redesign.
+ * Content is on the page at first paint; nothing fades or rises in on
+ * scroll (fade-up on every element is one of the clearest generated-site
+ * tells). Kept as variants so existing callers need no change. */
 export const sectionRevealVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 1, y: 0 },
   visible: { opacity: 1, y: 0 },
 };
 export const sectionRevealTransition: Transition = {
-  duration: 0.4,
-  ease: easeOut,
+  duration: 0,
 };
 export const sectionStaggerContainer: Variants = {
   hidden: {},

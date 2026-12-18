@@ -34,7 +34,7 @@ export default function ThemeToggle() {
   function toggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    document.getElementById("theme-color-meta")?.setAttribute("content", next === "dark" ? "#1b1a17" : "#f3f1ec");
+    document.getElementById("theme-color-meta")?.setAttribute("content", next === "dark" ? "#000000" : "#ffffff");
     try {
       localStorage.setItem("theme", next);
     } catch {

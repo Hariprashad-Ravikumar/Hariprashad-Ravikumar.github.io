@@ -269,9 +269,9 @@ function GaugeIcon({ className }: { className?: string }) {
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-[var(--r-sm)] border border-[var(--line)] bg-[var(--surface-50)] px-3 py-2.5">
-      <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--ink-500)]">{label}</dt>
-      <dd className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-[var(--ink-900)]">{value}</dd>
+    <div className="rounded-[var(--r-sm)] bg-[var(--surface-50)] px-3.5 py-3">
+      <dt className="text-[12px] font-medium text-[var(--ink-500)]">{label}</dt>
+      <dd className="mt-0.5 text-[22px] font-semibold tracking-[-0.02em] tabular-nums text-[var(--ink-900)]">{value}</dd>
       {note && <dd className="text-[11px] leading-snug text-[var(--ink-500)]">{note}</dd>}
     </div>
   );
@@ -300,7 +300,7 @@ function Pipeline({ steps }: { steps: Step[] }) {
             <p className="text-sm font-semibold text-[var(--ink-900)]">{s.title}</p>
             <p className="text-[13px] leading-snug text-[var(--ink-500)]">{s.detail}</p>
             {s.when && (
-              <p className="mt-0.5 font-mono text-[12px] tabular-nums text-[var(--ink-700)]">
+              <p className="mt-0.5 text-[13px] tabular-nums text-[var(--ink-700)]">
                 {s.when}
                 {s.whenNote ? <span className="text-[var(--ink-500)]"> · {s.whenNote}</span> : null}
               </p>
@@ -538,7 +538,7 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
 
             <div className="cmd-scroll flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
               <section aria-labelledby={`${titleId}-visit`}>
-                <h3 id={`${titleId}-visit`} className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-500)]">
+                <h3 id={`${titleId}-visit`} className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink-900)]">
                   Your visit
                 </h3>
                 {m ? (
@@ -585,7 +585,7 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
                       <table className="mt-3 w-full text-left text-[13px]">
                         <caption className="sr-only">Files by type</caption>
                         <thead>
-                          <tr className="text-[11px] uppercase tracking-[0.06em] text-[var(--ink-500)]">
+                          <tr className="text-[12px] text-[var(--ink-500)]">
                             <th scope="col" className="py-1 font-medium">Type</th>
                             <th scope="col" className="py-1 text-right font-medium">Files</th>
                             <th scope="col" className="py-1 text-right font-medium">Cached</th>
@@ -598,7 +598,7 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
                               <th scope="row" className="py-1.5 font-medium text-[var(--ink-900)]">{g}</th>
                               <td className="py-1.5 text-right text-[var(--ink-700)]">{m.groups[g].files}</td>
                               <td className="py-1.5 text-right text-[var(--ink-700)]">{m.groups[g].cached}</td>
-                              <td className="py-1.5 text-right font-mono text-[var(--ink-700)]">
+                              <td className="py-1.5 text-right text-[var(--ink-700)]">
                                 {fmtBytes(m.groups[g].transferred)}
                               </td>
                             </tr>
@@ -630,7 +630,7 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
               </section>
 
               <section aria-labelledby={`${titleId}-built`} className="mt-6">
-                <h3 id={`${titleId}-built`} className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-500)]">
+                <h3 id={`${titleId}-built`} className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink-900)]">
                   How it&apos;s built
                 </h3>
                 <p className="mb-3 mt-1 text-[13px] leading-snug text-[var(--ink-500)]">
