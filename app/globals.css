@@ -235,6 +235,15 @@
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
+/* Navy stage for a tall phone recording on a 16:9 project card, matching the
+   generated cover art, so the recording sits centred with no black bars. */
+.cover-stage {
+  background:
+    radial-gradient(70% 90% at 78% 12%, rgb(74 104 255 / 0.32), transparent 60%),
+    radial-gradient(60% 80% at 12% 100%, rgb(120 80 220 / 0.22), transparent 65%),
+    linear-gradient(160deg, #0b1150 0%, #070a35 55%, #04061f 100%);
+}
+
 /* Cover art with a white background: frame it on navy in dark mode. */
 :root[data-theme="dark"] .cover-framed {
   background: var(--navy-solid);

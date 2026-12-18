@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import mermaid from "mermaid";
 import { prefersReducedMotion } from "@/lib/motion";
 import { ICONS, type IconKey } from "@/components/ui/brand-icons";
+import ScrollFade from "@/components/ui/ScrollFade";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -225,12 +226,14 @@ export default function Mermaid({ children }: { children: string }) {
   }, [children, dark]);
 
   return (
-    <div
-      className="w-full max-w-full overflow-x-auto overscroll-x-contain [&>svg]:mx-auto [&>svg]:block [&>svg]:min-w-[480px] sm:[&>svg]:min-w-0"
-      ref={ref}
-      data-ai-text={`\n\n\`\`\`mermaid\n${children.trim()}\n\`\`\`\n\n`}
-    >
-      {children}
-    </div>
+    <ScrollFade>
+      <div
+        className="w-full [&>svg]:mx-auto [&>svg]:block [&>svg]:min-w-[480px] sm:[&>svg]:min-w-0"
+        ref={ref}
+        data-ai-text={`\n\n\`\`\`mermaid\n${children.trim()}\n\`\`\`\n\n`}
+      >
+        {children}
+      </div>
+    </ScrollFade>
   );
 }

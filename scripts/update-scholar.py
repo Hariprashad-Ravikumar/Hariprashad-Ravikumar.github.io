@@ -63,6 +63,17 @@ def main() -> None:
     h_index, h_since, _ = pick(table, "h_index")
     i10, i10_since, _ = pick(table, "i10_index")
 
+    # Scholar's "Cited by" bar chart: citations received in each year.
+    by_year = []
+    for point in (res.get("cited_by") or {}).get("graph") or []:
+        try:
+            year, count = int(point.get("year")), int(point.get("citations") or 0)
+        except (TypeError, ValueError):
+            continue
+        if 1990 <= year <= 2100 and count >= 0:
+            by_year.append({"year": year, "citations": count})
+    by_year.sort(key=lambda p: p["year"])
+
     papers = []
     for a in res.get("articles") or []:
         if not a.get("title"):
@@ -95,6 +106,7 @@ def main() -> None:
         "hIndexSince": h_since,
         "i10Index": i10,
         "i10IndexSince": i10_since,
+        "citationsByYear": by_year,
         "papers": papers,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

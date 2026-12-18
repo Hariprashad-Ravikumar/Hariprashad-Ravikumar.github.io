@@ -21,7 +21,16 @@ export type CoverMode =
       sub: string;
       tags: string[];
     }
-  | { mode: "video"; mp4: string; webm: string; poster: string; alt: string }
+  | {
+      mode: "video";
+      mp4: string;
+      webm: string;
+      poster: string;
+      alt: string;
+      /* A tall phone-shaped recording: shown whole, centred on a navy stage,
+         instead of being cropped or padded with black bars. Give its size. */
+      portrait?: { width: number; height: number };
+    }
   | { mode: "gif"; src: string; alt: string; width: number; height: number }
   | { mode: "youtube"; id: string; alt: string };
 
@@ -162,6 +171,7 @@ function VideoCover({
   webm,
   poster,
   alt,
+  portrait,
 }: Extract<CoverMode, { mode: "video" }>) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -228,7 +238,11 @@ function VideoCover({
 
   return (
     <motion.div
-      className="aspect-video w-full overflow-hidden rounded-t-[var(--r-md)] bg-[var(--terminal-bg)]"
+      className={
+        portrait
+          ? "cover-stage flex aspect-video w-full items-center justify-center overflow-hidden rounded-t-[var(--r-md)]"
+          : "aspect-video w-full overflow-hidden rounded-t-[var(--r-md)] bg-[var(--terminal-bg)]"
+      }
       initial="hidden"
       whileInView="visible"
       viewport={sectionRevealViewport}
@@ -243,7 +257,14 @@ function VideoCover({
         preload="metadata"
         poster={poster}
         aria-label={alt}
-        className="h-full w-full object-cover"
+        width={portrait?.width}
+        height={portrait?.height}
+        style={portrait ? { aspectRatio: `${portrait.width} / ${portrait.height}` } : undefined}
+        className={
+          portrait
+            ? "h-[86%] w-auto rounded-[10px] object-cover shadow-[0_14px_36px_rgb(0_0_0/0.45)] ring-1 ring-white/15"
+            : "h-full w-full object-cover"
+        }
       >
         {/* MP4 (H.264) first: iPhone browsers pick the first source they
             think they can play, and some WebM files they then fail to decode. */}

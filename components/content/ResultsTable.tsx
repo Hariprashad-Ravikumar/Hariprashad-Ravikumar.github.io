@@ -1,3 +1,5 @@
+import ScrollFade from "@/components/ui/ScrollFade";
+
 /**
  * Raw <table> tags inside .mdx are parsed as CommonMark HTML blocks (table is
  * on that tag list) rather than JSX, so mdx-components.tsx overrides never
@@ -11,7 +13,10 @@ export default function ResultsTable({
   rows: string[][];
 }) {
   return (
-    <div className="prose-measure mb-4 overflow-x-auto rounded-lg border border-[var(--line)]">
+    <ScrollFade
+      outerClassName="prose-measure mb-4"
+      className="rounded-lg border border-[var(--line)]"
+    >
       <table className="w-full min-w-[480px] border-collapse text-left">
         <thead className="border-b border-[var(--line)] bg-[var(--surface-50)]">
           <tr>
@@ -43,6 +48,6 @@ export default function ResultsTable({
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollFade>
   );
 }

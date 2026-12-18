@@ -143,6 +143,7 @@ export const PROJECTS: Project[] = [
       webm: "/video/haribot.webm",
       poster: "/video/haribot-poster.jpg",
       alt: "Screen recording of the HariBot chat widget answering a question about Hariprashad Ravikumar",
+      portrait: { width: 464, height: 720 },
     },
     hasCaseStudy: false,
   },

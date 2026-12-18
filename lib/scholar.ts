@@ -14,6 +14,9 @@ export type ScholarStats = {
   hIndexSince: number;
   i10Index: number;
   i10IndexSince: number;
+  /** Citations received in each year, from Scholar's "Cited by" chart.
+   *  Missing in snapshots made before the chart was added. */
+  citationsByYear?: { year: number; citations: number }[];
   papers: { title: string; publication?: string; citations: number; year: number | null }[];
 };
 

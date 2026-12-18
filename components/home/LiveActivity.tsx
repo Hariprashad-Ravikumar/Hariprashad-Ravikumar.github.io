@@ -193,6 +193,69 @@ function LanguageShare({ share }: { share: GitHubLanguageShare }) {
   );
 }
 
+/** Scholar's "Cited by" chart: one bar per year, from the first indexed work
+ *  to the snapshot's year, so years with no citations show as an empty slot.
+ *  Grows to fill the card's free height beside the taller GitHub card. Pure
+ *  CSS, drawn at build time; refreshed by the daily Scholar Action. */
+function CitationsByYear({ stats }: { stats: NonNullable<ReturnType<typeof getScholarStats>> }) {
+  const points = stats.citationsByYear ?? [];
+  if (points.length === 0) return null;
+  const counts = new Map(points.map((p) => [p.year, p.citations]));
+  const last = Math.max(Number(stats.updated.slice(0, 4)) || 0, ...points.map((p) => p.year));
+  const firstWork = Math.min(
+    ...points.map((p) => p.year),
+    ...stats.papers.map((p) => p.year ?? Infinity),
+  );
+  // At least five bars so one busy year doesn't look like a lone block; at most ten.
+  const first = Math.max(Math.min(firstWork, last - 4), last - 9);
+  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const max = Math.max(1, ...years.map((y) => counts.get(y) ?? 0));
+  const summary = years
+    .filter((y) => (counts.get(y) ?? 0) > 0)
+    .map((y) => `${y}: ${counts.get(y)}`)
+    .join(", ");
+
+  return (
+    <figure className="mt-5 flex min-h-[168px] flex-1 flex-col border-t border-[var(--line)] pt-4">
+      <figcaption className="text-xs font-medium text-[var(--ink-500)]">Citations per year</figcaption>
+      <p className="sr-only">Citations per year from {first} to {last}. {summary || "None yet."}</p>
+      <div aria-hidden className="mt-3 flex min-h-[104px] flex-1 gap-2 sm:gap-3">
+        {years.map((y) => {
+          const n = counts.get(y) ?? 0;
+          const h = n > 0 ? Math.max(8, (n / max) * 80) : 0;
+          return (
+            <div key={y} className="relative min-w-0 flex-1">
+              {n > 0 && (
+                <span
+                  className="absolute inset-x-0 text-center text-[11px] font-medium tabular-nums text-[var(--ink-700)]"
+                  style={{ bottom: `calc(${h}% + 4px)` }}
+                >
+                  {n}
+                </span>
+              )}
+              <span
+                className={`absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-[5px] ${
+                  n > 0
+                    ? "bg-[linear-gradient(to_top,var(--brand-500),color-mix(in_srgb,var(--brand-500)_72%,var(--surface-0)))]"
+                    : "bg-[color:color-mix(in_srgb,var(--ink-900)_12%,transparent)]"
+                }`}
+                style={{ height: n > 0 ? `${h}%` : "3px" }}
+              />
+            </div>
+          );
+        })}
+      </div>
+      <div aria-hidden className="mt-1.5 flex gap-2 border-t border-[var(--line)] pt-1.5 sm:gap-3">
+        {years.map((y) => (
+          <span key={y} className="min-w-0 flex-1 text-center text-[11px] tabular-nums text-[var(--ink-500)]">
+            {y === first || y === last || years.length <= 6 ? y : `’${String(y).slice(2)}`}
+          </span>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
 /** The site's own titles (Scholar drops math like "(1+1)"), with Scholar's counts. */
 function citedWorks(scholar: ReturnType<typeof getScholarStats>) {
   const thesisTitle = MASTERS_THESIS.citation.replace(/^.*?\(\d{4}\)\.\s+/, "").split(". ")[0];
@@ -247,6 +310,7 @@ export default function LiveActivity() {
               <Stat value={scholar.hIndex} label="h-index" />
               <Stat value={scholar.papers.length} label="Indexed works" />
             </dl>
+            <CitationsByYear stats={scholar} />
             {cited.length > 0 && (
               <div className="mt-5 border-t border-[var(--line)] pt-4">
                 <h3 className="text-xs font-medium text-[var(--ink-500)]">Cited work</h3>
