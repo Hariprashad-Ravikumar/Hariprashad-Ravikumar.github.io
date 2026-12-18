@@ -21,7 +21,7 @@ import {
   ScopusIcon,
 } from "@/components/ui/brand-icons";
 
-const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv", Claude: "claude" };
+const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv" };
 
 const LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hariprashad-ravikumar/", Icon: LinkedInIcon },
@@ -31,7 +31,7 @@ const LINKS = [
     href: "https://app.joinhandshake.com/profiles/hariprashad-ravikumar",
     Icon: HandshakeIcon,
   },
-  { label: "Claude", href: "https://claude.ai/u/hari8", Icon: ClaudeIcon },
+  { label: "Claude Profile", href: "https://claude.ai/u/hari8", Icon: ClaudeIcon },
   { label: "Google Scholar", href: GOOGLE_SCHOLAR_URL, Icon: GoogleScholarIcon },
   { label: "Scopus", href: "https://www.scopus.com/authid/detail.uri?authorId=60365450300", Icon: ScopusIcon },
   { label: "InspireHEP", href: "https://inspirehep.net/authors/2905335", Icon: InspireHEPIcon },
