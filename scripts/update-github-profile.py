@@ -39,6 +39,13 @@ QUERY = """query($login: String!, $prs: String!) {
       }
     }
   }
+  activity: user(login: $login) {
+    contributionsCollection {
+      startedAt endedAt
+      totalCommitContributions totalPullRequestContributions
+      totalIssueContributions totalPullRequestReviewContributions
+    }
+  }
   search(query: $prs, type: ISSUE, first: 10) {
     issueCount
     nodes { ... on PullRequest { title url mergedAt repository { nameWithOwner isPrivate } } }
@@ -176,6 +183,17 @@ def main() -> None:
             if n and not n["repository"].get("isPrivate") and not SKIP_TEXT.search(n["title"] + " " + n["repository"]["nameWithOwner"])
         ]
 
+        cc = data["activity"]["contributionsCollection"]
+        # GitHub's "Activity overview": the past year's public contributions by kind.
+        activity = {
+            "from": cc["startedAt"][:10],
+            "to": cc["endedAt"][:10],
+            "commits": cc["totalCommitContributions"],
+            "pullRequests": cc["totalPullRequestContributions"],
+            "issues": cc["totalIssueContributions"],
+            "reviews": cc["totalPullRequestReviewContributions"],
+        }
+
         out = {
             "login": LOGIN,
             "profileUrl": f"https://github.com/{LOGIN}",
@@ -184,6 +202,7 @@ def main() -> None:
             "recent": recent,
             "languages": languages,
             "languageShare": share,
+            "activity": activity,
             "mergedPRs": merged,
         }
     except Exception as e:  # noqa: BLE001 - any failure keeps the last good file

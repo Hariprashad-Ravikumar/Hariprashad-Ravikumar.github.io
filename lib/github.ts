@@ -69,6 +69,14 @@ export type GitHubLanguageShare = {
   repos: number;
   languages: GitHubLanguageBytes[];
 };
+export type GitHubActivityOverview = {
+  from: string;
+  to: string;
+  commits: number;
+  pullRequests: number;
+  issues: number;
+  reviews: number;
+};
 export type GitHubProfile = {
   login: string;
   profileUrl: string;
@@ -78,6 +86,8 @@ export type GitHubProfile = {
   languages: GitHubLanguage[];
   /** Missing until the daily Action has run once with the size query. */
   languageShare?: GitHubLanguageShare;
+  /** GitHub's "Activity overview": past year's public contributions by kind. */
+  activity?: GitHubActivityOverview;
   mergedPRs: { title: string; repo: string; url: string; merged: string }[];
 };
 

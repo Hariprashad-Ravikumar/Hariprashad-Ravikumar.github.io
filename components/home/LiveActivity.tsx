@@ -10,6 +10,7 @@ import {
   formatShortDate,
   getContributions,
   getGitHubProfile,
+  type GitHubActivityOverview,
   type GitHubLanguage,
   type GitHubLanguageShare,
 } from "@/lib/github";
@@ -56,6 +57,85 @@ function pct(p: number): string {
   if (p < 0.1) return "<0.1%";
   if (p >= 10) return `${Math.round(p)}%`;
   return `${p.toFixed(1).replace(/\.0$/, "")}%`;
+}
+
+/** GitHub's "Activity overview": a plus-shaped chart of the past year's
+ *  contributions by kind, each arm sized by its share. */
+function ActivityOverview({ activity }: { activity: GitHubActivityOverview }) {
+  const total = activity.commits + activity.pullRequests + activity.issues + activity.reviews;
+  if (!total) return null;
+  const share = (n: number) => n / total;
+  const cx = 160;
+  const cy = 96;
+  const arm = 58;
+  const arms = [
+    { key: "reviews", label: "Code review", n: activity.reviews, dx: 0, dy: -1 },
+    { key: "issues", label: "Issues", n: activity.issues, dx: 1, dy: 0 },
+    { key: "prs", label: "Pull requests", n: activity.pullRequests, dx: 0, dy: 1 },
+    { key: "commits", label: "Commits", n: activity.commits, dx: -1, dy: 0 },
+  ];
+  const pts = arms.map((a) => ({ ...a, x: cx + a.dx * arm * share(a.n), y: cy + a.dy * arm * share(a.n) }));
+  const asPct = (n: number) => `${Math.round(100 * share(n))}%`;
+  return (
+    <div className="mt-5 border-t border-[var(--line)] pt-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-xs font-medium text-[var(--ink-500)]">Activity overview</h3>
+        <p className="shrink-0 text-xs text-[var(--ink-500)]">Past year</p>
+      </div>
+      <svg
+        viewBox="0 0 320 198"
+        role="img"
+        aria-label={`Past year on GitHub: ${arms.map((a) => `${asPct(a.n)} ${a.label.toLowerCase()} (${a.n})`).join(", ")}`}
+        className="mx-auto mt-2 block w-full max-w-[340px]"
+      >
+        {arms.map((a) => (
+          <line
+            key={a.key}
+            x1={cx}
+            y1={cy}
+            x2={cx + a.dx * arm}
+            y2={cy + a.dy * arm}
+            stroke="var(--line)"
+            strokeWidth={2}
+            strokeLinecap="round"
+          />
+        ))}
+        <polygon
+          points={pts.map((p) => `${p.x},${p.y}`).join(" ")}
+          fill="var(--gh-2)"
+          fillOpacity={0.22}
+          stroke="var(--gh-3)"
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
+        {pts.map((p) => (
+          <circle key={p.key} cx={p.x} cy={p.y} r={3.5} fill="var(--surface-0, #fff)" stroke="var(--gh-3)" strokeWidth={2} />
+        ))}
+        {arms.map((a) => {
+          const horizontal = a.dx !== 0;
+          const x = cx + a.dx * (arm + 10);
+          const y = cy + a.dy * (arm + 10);
+          const anchor = a.dx > 0 ? "start" : a.dx < 0 ? "end" : "middle";
+          // Vertical arms: label sits above the top arm and below the bottom one.
+          const y1 = horizontal ? y - 3 : a.dy < 0 ? y - 16 : y + 12;
+          return (
+            <text key={a.key} x={x} y={y1} textAnchor={anchor} className="fill-current text-[var(--ink-500)]">
+              <tspan x={x} className="fill-[var(--ink-900)] text-[13px] font-semibold">
+                {asPct(a.n)}
+              </tspan>
+              <tspan x={x} dy={14} className="text-[11px]">
+                {a.label}
+              </tspan>
+            </text>
+          );
+        })}
+      </svg>
+      <p className="mt-1 text-center text-xs tabular-nums text-[var(--ink-500)]">
+        {activity.commits.toLocaleString("en-US")} commits, {activity.pullRequests} pull requests, {activity.issues}{" "}
+        issues, {activity.reviews} reviews
+      </p>
+    </div>
+  );
 }
 
 /** Every language across all public repositories. Each repository counts
@@ -213,6 +293,8 @@ export default function LiveActivity() {
               {firstYear && <Stat value={allTime} label={`Since ${firstYear}`} />}
               <Stat value={profile.publicRepos} label="Public repositories" />
             </dl>
+
+            {profile.activity && <ActivityOverview activity={profile.activity} />}
 
             {profile.languageShare?.totalBytes ? (
               <LanguageShare share={profile.languageShare} />
