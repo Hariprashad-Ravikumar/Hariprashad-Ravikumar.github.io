@@ -1,5 +1,6 @@
 "use client";
 
+import { lockScroll } from "@/lib/scroll-lock";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from "framer-motion";
@@ -18,140 +19,141 @@ const REPO = "Hariprashad-Ravikumar/hariprashad-ravikumar.github.io";
 
 // ---------- measuring -------------------------------------------------------
 
-type Group = "Scripts" | "Styles" | "Fonts" | "Images" | "Data" | "Other";
-const GROUP_ORDER: Group[] = ["Scripts", "Styles", "Fonts", "Images", "Data", "Other"];
-
-type GroupStat = { files: number; cached: number; transferred: number; size: number; hidden: number };
+type InitStat = { n: number; hits: number; transfer: number };
 
 type Measurement = {
   navPath: string;
-  ttfb: number | null;
-  domReady: number | null;
-  loaded: number | null;
-  lcp: number | null;
-  lcpSupported: boolean;
   protocol: string | null;
+  // Navigation Timing (ms)
+  dns: number | null;
+  tcp: number | null;
+  tls: number | null;
+  ttfb: number | null;
+  download: number | null;
+  dcl: number | null;
+  load: number | null;
+  // Paint / Web Vitals
+  fcp: number | null;
+  lcp: number | null;
+  cls: number | null;
+  lcpSupported: boolean;
+  clsSupported: boolean;
+  // Resource Timing
   sizesSupported: boolean;
-  files: number;
-  cached: number;
-  hidden: number; // cross-origin files whose size the other server doesn't share
-  transferred: number; // bytes that came over the network
-  size: number; // bytes the page actually used (decoded)
-  groups: Record<Group, GroupStat>;
+  requests: number;
+  hits: number; // transferSize 0 with a body: served from memory/disk cache
+  opaque: number; // cross-origin entries with no Timing-Allow-Origin (sizes zeroed)
+  transfer: number; // sum transferSize (wire bytes incl. headers)
+  encoded: number; // sum encodedBodySize (compressed body)
+  decoded: number; // sum decodedBodySize
+  byType: [string, InitStat][];
 };
 
-function groupOf(entry: PerformanceResourceTiming): Group {
-  const path = (() => {
-    try {
-      return new URL(entry.name).pathname.toLowerCase();
-    } catch {
-      return entry.name.toLowerCase();
-    }
-  })();
-  if (/\.(woff2?|ttf|otf)$/.test(path)) return "Fonts";
-  if (/\.(png|jpe?g|webp|avif|gif|svg|ico)$/.test(path) || entry.initiatorType === "img") return "Images";
-  if (/\.css$/.test(path) || entry.initiatorType === "css") return "Styles";
-  if (/\.m?js$/.test(path) || entry.initiatorType === "script") return "Scripts";
-  if (entry.initiatorType === "fetch" || entry.initiatorType === "xmlhttprequest" || /\.(json|txt)$/.test(path))
-    return "Data";
-  return "Other";
-}
-
-function emptyGroups(): Record<Group, GroupStat> {
-  return Object.fromEntries(
-    GROUP_ORDER.map((g) => [g, { files: 0, cached: 0, transferred: 0, size: 0, hidden: 0 }]),
-  ) as Record<Group, GroupStat>;
-}
-
-function measure(lcp: number | null, lcpSupported: boolean): Measurement | null {
+function measure(): Measurement | null {
   if (typeof performance === "undefined" || !performance.getEntriesByType) return null;
   const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
   const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
   const origin = window.location.origin;
   const sizesSupported = !!nav && "transferSize" in nav;
 
-  const groups = emptyGroups();
-  let files = 0;
-  let cached = 0;
-  let hidden = 0;
-  let transferred = 0;
-  let size = 0;
+  const byType = new Map<string, InitStat>();
+  let requests = 0;
+  let hits = 0;
+  let opaque = 0;
+  let transfer = 0;
+  let encoded = 0;
+  let decoded = 0;
 
-  const count = (entry: PerformanceResourceTiming, group: Group | null) => {
-    const sameOrigin = entry.name.startsWith(origin);
-    const g = group ? groups[group] : null;
-    // No bytes reported at all: a cross-origin server that doesn't send
-    // Timing-Allow-Origin hides sizes, and a same-origin request with no body
-    // (cancelled, or a bare HEAD) has nothing to count. Neither goes in the totals.
-    if (entry.decodedBodySize === 0 && entry.transferSize === 0) {
-      if (!sameOrigin) {
-        hidden += 1;
-        if (g) g.hidden += 1;
-      }
+  const count = (e: PerformanceResourceTiming) => {
+    // Nothing reported: a cross-origin response without Timing-Allow-Origin
+    // (sizes zeroed by the browser) or a body-less request (HEAD, aborted).
+    if (e.decodedBodySize === 0 && e.transferSize === 0) {
+      if (!e.name.startsWith(origin)) opaque += 1;
       return;
     }
-    files += 1;
-    if (g) g.files += 1;
-    const fromCache = entry.transferSize === 0 && entry.decodedBodySize > 0;
-    if (fromCache) {
-      cached += 1;
-      if (g) g.cached += 1;
+    const type = e.initiatorType || "other";
+    const st = byType.get(type) ?? { n: 0, hits: 0, transfer: 0 };
+    st.n += 1;
+    requests += 1;
+    if (e.transferSize === 0 && e.decodedBodySize > 0) {
+      st.hits += 1;
+      hits += 1;
     }
-    transferred += entry.transferSize;
-    size += entry.decodedBodySize;
-    if (g) {
-      g.transferred += entry.transferSize;
-      g.size += entry.decodedBodySize;
-    }
+    st.transfer += e.transferSize;
+    transfer += e.transferSize;
+    encoded += e.encodedBodySize;
+    decoded += e.decodedBodySize;
+    byType.set(type, st);
   };
+  if (nav) count(nav);
+  resources.forEach(count);
 
-  if (nav) count(nav, null);
-  for (const r of resources) count(r, groupOf(r));
+  const d = (a: number | undefined, b: number | undefined) =>
+    typeof a === "number" && typeof b === "number" && a > 0 && b >= a ? b - a : null;
+  const at = (v: number | undefined) => (typeof v === "number" && v > 0 ? v : null);
 
-  const ms = (v: number | undefined) => (typeof v === "number" && v > 0 ? v : null);
   let navPath = window.location.pathname;
   try {
     if (nav) navPath = new URL(nav.name).pathname;
   } catch {
     /* keep the current path */
   }
+  const fcpEntry = performance.getEntriesByName("first-contentful-paint")[0];
 
   return {
     navPath,
-    ttfb: nav ? ms(nav.responseStart - nav.startTime) : null,
-    domReady: nav ? ms(nav.domContentLoadedEventEnd) : null,
-    loaded: nav ? ms(nav.loadEventEnd) : null,
-    lcp,
-    lcpSupported,
     protocol: nav?.nextHopProtocol || null,
+    dns: nav ? d(nav.domainLookupStart, nav.domainLookupEnd) ?? (nav.domainLookupStart > 0 ? 0 : null) : null,
+    tcp: nav ? d(nav.connectStart, nav.connectEnd) ?? (nav.connectStart > 0 ? 0 : null) : null,
+    tls: nav && nav.secureConnectionStart > 0 ? d(nav.secureConnectionStart, nav.connectEnd) : null,
+    ttfb: nav ? at(nav.responseStart - nav.startTime) : null,
+    download: nav ? d(nav.responseStart, nav.responseEnd) : null,
+    dcl: nav ? at(nav.domContentLoadedEventEnd) : null,
+    load: nav ? at(nav.loadEventEnd) : null,
+    fcp: fcpEntry ? fcpEntry.startTime : null,
+    lcp: lcpValue,
+    cls: clsSupported ? clsValue : null,
+    lcpSupported,
+    clsSupported,
     sizesSupported,
-    files,
-    cached,
-    hidden,
-    transferred,
-    size,
-    groups,
+    requests,
+    hits,
+    opaque,
+    transfer,
+    encoded,
+    decoded,
+    byType: [...byType.entries()].sort((x, y) => y[1].transfer - x[1].transfer),
   };
 }
 
-// The largest paint has to be observed; buffered entries cover what happened
-// before the panel was opened. Browsers without the API (Safari) say so.
+// LCP and layout shifts have to be observed; buffered entries cover what
+// happened before the panel opened. Unsupported browsers (Safari) report n/a.
 let lcpValue: number | null = null;
 let lcpSupported = false;
-let lcpStarted = false;
-function startLcpObserver() {
-  if (lcpStarted || typeof PerformanceObserver === "undefined") return;
-  lcpStarted = true;
-  lcpSupported = (PerformanceObserver.supportedEntryTypes || []).includes("largest-contentful-paint");
-  if (!lcpSupported) return;
+let clsValue = 0;
+let clsSupported = false;
+let observersStarted = false;
+function startObservers() {
+  if (observersStarted || typeof PerformanceObserver === "undefined") return;
+  observersStarted = true;
+  const types = PerformanceObserver.supportedEntryTypes || [];
+  lcpSupported = types.includes("largest-contentful-paint");
+  clsSupported = types.includes("layout-shift");
   try {
-    new PerformanceObserver((list) => {
-      const entries = list.getEntries();
-      const last = entries[entries.length - 1];
-      if (last) lcpValue = last.startTime;
-    }).observe({ type: "largest-contentful-paint", buffered: true });
+    if (lcpSupported)
+      new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        const last = entries[entries.length - 1];
+        if (last) lcpValue = last.startTime;
+      }).observe({ type: "largest-contentful-paint", buffered: true });
+    if (clsSupported)
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
+          if (!e.hadRecentInput) clsValue += e.value;
+        }
+      }).observe({ type: "layout-shift", buffered: true });
   } catch {
-    lcpSupported = false;
+    /* leave whatever was set up */
   }
 }
 
@@ -214,6 +216,13 @@ function fmtBytes(b: number) {
   return `${(b / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function fmtStamp(iso: string | null | undefined) {
+  if (!iso) return null;
+  const t = new Date(iso);
+  if (Number.isNaN(t.getTime())) return null;
+  return t.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+}
+
 function fmtDay(ymd: string | null) {
   if (!ymd) return null;
   const d = new Date(`${ymd}T12:00:00Z`);
@@ -248,34 +257,50 @@ const ICON = {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[var(--r-sm)] bg-[var(--surface-50)] px-3.5 py-3">
-      <dt className="text-[12px] text-[var(--ink-500)]">{label}</dt>
-      <dd className="mt-0.5 text-[22px] font-semibold tracking-[-0.02em] tabular-nums text-[var(--ink-900)]">{value}</dd>
+      <dt className="font-mono text-[12px] text-[var(--ink-500)]">{label}</dt>
+      <dd className="mt-0.5 font-mono text-[20px] font-semibold tabular-nums text-[var(--ink-900)]">{value}</dd>
     </div>
+  );
+}
+
+/** Key/value rows: label left, monospaced value right. */
+function KV({ rows }: { rows: [string, string | null][] }) {
+  return (
+    <dl className="font-mono text-[13px]">
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex items-baseline justify-between gap-4 border-t border-[var(--line)] py-1.5 first:border-t-0">
+          <dt className="text-[var(--ink-500)]">{k}</dt>
+          <dd className="text-right tabular-nums text-[var(--ink-900)]">{v ?? "n/a"}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 type Step = { title: string; value: string | null; note?: string | null };
 
-/** A short vertical line of dots: each stage, with its real time on the right. */
+/** CI/CD stages, top to bottom, each with its real timestamp. */
 function Pipeline({ steps }: { steps: Step[] }) {
   return (
-    <ol className="relative">
+    <ol className="relative font-mono text-[13px]">
       {steps.map((s, i) => (
-        <li key={s.title} className="relative flex items-baseline gap-3 py-2">
+        <li key={s.title} className="relative flex items-baseline gap-3 py-1.5">
           {i < steps.length - 1 && (
-            <span aria-hidden="true" className="absolute left-[3.5px] top-[18px] h-full w-px bg-[var(--line)]" />
+            <span aria-hidden="true" className="absolute left-[3.5px] top-[16px] h-full w-px bg-[var(--line)]" />
           )}
           <span aria-hidden="true" className="relative top-[-1px] h-2 w-2 shrink-0 rounded-full bg-[var(--brand-500)]" />
-          <span className="flex-1 text-[15px] text-[var(--ink-900)]">{s.title}</span>
-          <span className="text-right text-[15px] tabular-nums text-[var(--ink-500)]">
-            {s.value ?? "–"}
-            {s.note ? <span className="block text-[12px]">{s.note}</span> : null}
+          <span className="flex-1 text-[var(--ink-900)]">{s.title}</span>
+          <span className="text-right tabular-nums text-[var(--ink-500)]">
+            {s.value ?? "n/a"}
+            {s.note ? <span className="block text-[11px]">{s.note}</span> : null}
           </span>
         </li>
       ))}
     </ol>
   );
 }
+
+const H3 = "mt-6 mb-1 text-[13px] font-semibold text-[var(--ink-500)]";
 
 // ---------- the panel -------------------------------------------------------
 
@@ -284,7 +309,7 @@ const OPEN_EVENT = "page-inspector:open";
 export function PageInspectorButton() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    startLcpObserver();
+    startObservers();
     const onState = (e: Event) => setOpen((e as CustomEvent<boolean>).detail);
     window.addEventListener("page-inspector:state", onState);
     return () => window.removeEventListener("page-inspector:state", onState);
@@ -329,7 +354,7 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
 
   const close = useCallback(() => {
     setOpen(false);
-    returnFocusRef.current?.focus();
+    returnFocusRef.current?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
@@ -342,7 +367,7 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
     if (!open) return;
 
     // Read the browser's numbers now, and again once the page finishes loading.
-    const read = () => setM(measure(lcpValue, lcpSupported));
+    const read = () => setM(measure());
     read();
     const again = window.setTimeout(read, 1200);
     window.addEventListener("load", read);
@@ -356,14 +381,13 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
     readEdge(ctrl.signal).then(setEdge);
 
     const focus = window.setTimeout(() => closeRef.current?.focus(), 20);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     return () => {
       ctrl.abort();
       window.clearTimeout(again);
       window.clearTimeout(focus);
       window.removeEventListener("load", read);
-      document.body.style.overflow = prevOverflow;
+      unlock();
     };
   }, [open]);
 
@@ -392,31 +416,33 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
 
   if (!used) return null;
 
+  const when = (iso: string | null | undefined) => {
+    const st = fmtStamp(iso);
+    const ago = fmtAgo(iso);
+    return st ? `${st} · ${ago}` : null;
+  };
   const runValue = (run: Run | undefined, fallbackDay: string | null): Pick<Step, "value" | "note"> => {
-    if (run && run !== "unavailable") {
-      return { value: fmtAgo(run.finished), note: run.ok ? null : "last run failed" };
-    }
-    return { value: fmtDay(fallbackDay), note: null };
+    if (run && run !== "unavailable") return { value: when(run.finished), note: run.ok ? null : "conclusion: failure" };
+    return { value: fmtDay(fallbackDay), note: runs ? "API rate-limited; data-file date" : null };
   };
 
   const deployRun = runs?.deploy && runs.deploy !== "unavailable" ? runs.deploy : null;
-  // The CDN's own Last-Modified is this page's publish time; the deploy run
-  // is the fallback when the header isn't readable.
-  const publishedAt = edge?.lastModified ?? deployRun?.finished ?? null;
-  const edgeNote =
-    edge?.status === "ok"
-      ? [edge.pop, edge.cache ? `cache ${edge.cache.toLowerCase()}` : null].filter(Boolean).join(" · ") || null
-      : null;
-  const protocol = m?.protocol ? m.protocol.toUpperCase().replace("H2", "HTTP/2").replace("H3", "HTTP/3") : null;
   const steps: Step[] = [
-    { title: "Scholar data", ...runValue(runs?.scholar, build.scholarUpdated) },
-    { title: "GitHub data", ...runValue(runs?.github, build.githubUpdated) },
-    { title: "Built", value: fmtAgo(build.builtAt) },
-    { title: "Published", value: fmtAgo(publishedAt), note: edgeNote },
-    { title: "Delivered", value: protocol },
+    { title: "scholar.yml", ...runValue(runs?.scholar, build.scholarUpdated) },
+    { title: "github-contributions.yml", ...runValue(runs?.github, build.githubUpdated) },
+    { title: "next build (export)", value: when(build.builtAt) },
+    { title: "deploy.yml → Pages", value: when(deployRun?.finished ?? edge?.lastModified ?? null) },
+    {
+      title: "CDN (Fastly)",
+      value:
+        edge?.status === "ok"
+          ? [edge.pop, edge.cache, typeof edge.age === "number" ? `age ${edge.age}s` : null].filter(Boolean).join(" · ") ||
+            null
+          : null,
+      note: edge?.lastModified ? `last-modified ${fmtStamp(edge.lastModified)}` : null,
+    },
   ];
 
-  const onDifferentPage = m && m.navPath !== window.location.pathname;
 
   return createPortal(
     <AnimatePresence>
@@ -471,11 +497,11 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
             </div>
             <header className="flex items-center gap-3 px-5 pb-2 pt-1 sm:pt-5">
               <div className="min-w-0 flex-1">
-                <h2 id={titleId} className="text-[21px] font-semibold tracking-[-0.02em]">
-                  This page
+                <h2 id={titleId} className="text-[19px] font-semibold tracking-[-0.02em]">
+                  How this page loaded
                 </h2>
-                <p id={descId} className="text-[13px] text-[var(--ink-500)]">
-                  Measured by your browser.
+                <p id={descId} className="font-mono text-[12px] text-[var(--ink-500)]">
+                  Navigation + Resource Timing API · client-side only
                 </p>
               </div>
               <button
@@ -496,61 +522,80 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
               {m ? (
                 <>
                   <dl className="grid grid-cols-2 gap-2">
-                    <Stat label="First byte" value={fmtMs(m.ttfb)} />
-                    <Stat label="Ready" value={fmtMs(m.domReady)} />
-                    <Stat label="Loaded" value={m.loaded ? fmtMs(m.loaded) : "…"} />
-                    <Stat label="Largest paint" value={m.lcpSupported ? fmtMs(m.lcp) : "n/a"} />
+                    <Stat label="TTFB" value={fmtMs(m.ttfb)} />
+                    <Stat label="FCP" value={fmtMs(m.fcp)} />
+                    <Stat label="LCP" value={m.lcpSupported ? fmtMs(m.lcp) : "n/a"} />
+                    <Stat label="CLS" value={m.cls === null ? "n/a" : m.cls.toFixed(3)} />
                   </dl>
 
-                  {m.sizesSupported && (
-                    <table className="mt-5 w-full text-left text-[15px]">
-                      <caption className="sr-only">Files this page loaded</caption>
-                      <thead>
-                        <tr className="text-[12px] text-[var(--ink-500)]">
-                          <th scope="col" className="pb-1 font-normal">
-                            {fmtBytes(m.transferred)} · {m.files} files
-                          </th>
-                          <th scope="col" className="pb-1 text-right font-normal">Cached</th>
-                          <th scope="col" className="pb-1 text-right font-normal">Size</th>
-                        </tr>
-                      </thead>
-                      <tbody className="tabular-nums">
-                        {GROUP_ORDER.filter((g) => m.groups[g].files > 0).map((g) => (
-                          <tr key={g} className="border-t border-[var(--line)]">
-                            <th scope="row" className="py-2 font-normal text-[var(--ink-900)]">
-                              {g} <span className="text-[var(--ink-500)]">{m.groups[g].files}</span>
-                            </th>
-                            <td className="py-2 text-right text-[var(--ink-500)]">{m.groups[g].cached}</td>
-                            <td className="py-2 text-right text-[var(--ink-700)]">{fmtBytes(m.groups[g].transferred)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
+                  <h3 className={H3}>Navigation{m.navPath !== window.location.pathname ? ` (${m.navPath})` : ""}</h3>
+                  <KV
+                    rows={[
+                      ["DNS lookup", m.dns === null ? null : fmtMs(m.dns)],
+                      ["TCP connect", m.tcp === null ? null : fmtMs(m.tcp)],
+                      ["TLS handshake", m.tls === null ? null : fmtMs(m.tls)],
+                      ["Content download", m.download === null ? null : fmtMs(m.download)],
+                      ["DOMContentLoaded", m.dcl === null ? null : fmtMs(m.dcl)],
+                      ["load event", m.load === null ? "pending" : fmtMs(m.load)],
+                      ["nextHopProtocol", m.protocol],
+                    ]}
+                  />
 
-                  {(m.hidden > 0 || onDifferentPage || !m.sizesSupported) && (
-                    <p className="mt-2 text-[12px] text-[var(--ink-500)]">
-                      {!m.sizesSupported ? "Sizes not shared by this browser. " : ""}
-                      {m.hidden > 0 ? `${m.hidden} from other sites not counted. ` : ""}
-                      {onDifferentPage ? `Timed on ${m.navPath}.` : ""}
-                    </p>
+                  <h3 className={H3}>Resources</h3>
+                  {m.sizesSupported ? (
+                    <>
+                      <KV
+                        rows={[
+                          ["requests", `${m.requests} (${m.hits} cache hits)`],
+                          ["transferSize", fmtBytes(m.transfer)],
+                          ["encodedBodySize", fmtBytes(m.encoded)],
+                          ["decodedBodySize", fmtBytes(m.decoded)],
+                        ]}
+                      />
+                      <table className="mt-2 w-full font-mono text-[13px]">
+                        <caption className="sr-only">Requests by initiatorType</caption>
+                        <thead>
+                          <tr className="text-[11px] text-[var(--ink-500)]">
+                            <th scope="col" className="pb-1 text-left font-normal">initiatorType</th>
+                            <th scope="col" className="pb-1 text-right font-normal">n</th>
+                            <th scope="col" className="pb-1 text-right font-normal">hit</th>
+                            <th scope="col" className="pb-1 text-right font-normal">transfer</th>
+                          </tr>
+                        </thead>
+                        <tbody className="tabular-nums">
+                          {m.byType.map(([type, st]) => (
+                            <tr key={type} className="border-t border-[var(--line)]">
+                              <th scope="row" className="py-1.5 text-left font-normal text-[var(--ink-900)]">{type}</th>
+                              <td className="py-1.5 text-right text-[var(--ink-700)]">{st.n}</td>
+                              <td className="py-1.5 text-right text-[var(--ink-700)]">{st.hits}</td>
+                              <td className="py-1.5 text-right text-[var(--ink-900)]">{fmtBytes(st.transfer)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      {m.opaque > 0 && (
+                        <p className="mt-1.5 font-mono text-[11px] text-[var(--ink-500)]">
+                          +{m.opaque} cross-origin without Timing-Allow-Origin (excluded)
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <p className="font-mono text-[12px] text-[var(--ink-500)]">transferSize not exposed by this browser</p>
                   )}
                 </>
               ) : (
-                <p className="text-[15px] text-[var(--ink-500)]">Timings not available in this browser.</p>
+                <p className="font-mono text-[12px] text-[var(--ink-500)]">Performance API unavailable</p>
               )}
 
-              <h3 className="mt-6 text-[13px] font-semibold text-[var(--ink-500)]">How it&apos;s built</h3>
-              <div className="mt-1">
-                <Pipeline steps={steps} />
-              </div>
+              <h3 className={H3}>Pipeline</h3>
+              <Pipeline steps={steps} />
               <a
                 href={`https://github.com/${REPO}/actions`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex min-h-11 items-center gap-1 text-[15px] text-[var(--brand-500)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
               >
-                Build history
+                GitHub Actions runs
                 <svg {...ICON} className="h-3.5 w-3.5">
                   <path d="M7 17 17 7M8 7h9v9" />
                 </svg>

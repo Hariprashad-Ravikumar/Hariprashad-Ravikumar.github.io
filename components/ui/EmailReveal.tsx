@@ -1,5 +1,6 @@
 "use client";
 
+import { lockScroll } from "@/lib/scroll-lock";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -41,7 +42,7 @@ export default function EmailReveal({
 
   const close = useCallback(() => {
     setOpen(false);
-    returnFocusRef.current?.focus();
+    returnFocusRef.current?.focus({ preventScroll: true });
   }, []);
 
   const trigger =
@@ -107,10 +108,10 @@ function EmailSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+      unlock();
     };
   }, [open, onClose]);
 

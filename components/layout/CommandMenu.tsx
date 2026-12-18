@@ -1,5 +1,6 @@
 "use client";
 
+import { lockScroll } from "@/lib/scroll-lock";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type React from "react";
 import { createPortal } from "react-dom";
@@ -207,7 +208,7 @@ export default function CommandMenu() {
 
   const close = useCallback((restoreFocus = true) => {
     setOpen(false);
-    if (restoreFocus) returnFocusRef.current?.focus();
+    if (restoreFocus) returnFocusRef.current?.focus({ preventScroll: true });
   }, []);
 
   // ⌘K / Ctrl K anywhere toggles the menu; the header button sends an event.
@@ -230,10 +231,10 @@ export default function CommandMenu() {
   useEffect(() => {
     if (!open) return;
     const t = window.setTimeout(() => inputRef.current?.focus(), 10);
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     return () => {
       window.clearTimeout(t);
-      document.body.style.overflow = "";
+      unlock();
     };
   }, [open]);
 
