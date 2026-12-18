@@ -2,6 +2,7 @@ import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import FluidMeshBackground from "@/components/bg/FluidMeshBackground";
 import Nav from "@/components/layout/Nav";
+import { getBuildInfo } from "@/lib/build-info";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
@@ -121,7 +122,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <FluidMeshBackground />
-        <Nav />
+        <Nav build={getBuildInfo()} />
         <PageTransition>
           <main id="main" tabIndex={-1} data-ai-content className="flex-1 focus:outline-none">{children}</main>
         </PageTransition>

@@ -9,6 +9,8 @@ import Picture from "@/components/ui/Picture";
 import { springDefault, springPress } from "@/lib/springs";
 import ThemeToggle from "./ThemeToggle";
 import CommandMenu, { SearchButton } from "./CommandMenu";
+import PageInspector, { PageInspectorButton } from "./PageInspector";
+import type { BuildInfo } from "@/lib/build-info";
 
 const LINKS = [
   { href: "/projects/wd-internship-2026", label: "Work experience" },
@@ -59,7 +61,7 @@ function isActive(pathname: string, href: string) {
   return false;
 }
 
-export default function Nav() {
+export default function Nav({ build }: { build: BuildInfo }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -140,12 +142,14 @@ export default function Nav() {
               <li aria-hidden="true" className="mx-2 h-6 w-px bg-[var(--line)]" />
               <li className="flex items-center gap-1.5">
                 <SearchButton />
+                <PageInspectorButton />
                 <ThemeToggle />
               </li>
             </ul>
 
             <div className="flex items-center gap-1.5 lg:hidden">
             <SearchButton />
+            <PageInspectorButton />
             <ThemeToggle />
             <button
               type="button"
@@ -172,6 +176,7 @@ export default function Nav() {
       </motion.header>
 
       <CommandMenu />
+      <PageInspector build={build} />
 
       {/* Rendered as a sibling of motion.header, not a descendant — that
           header carries an inline `backdrop-filter`, which (like `transform`)
