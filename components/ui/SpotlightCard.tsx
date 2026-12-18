@@ -39,7 +39,7 @@ export default function SpotlightCard<T extends ElementType = "div">({
       whileHover={{ y: -3 }}
       whileTap={{ scale: 0.99 }}
       transition={springDefault}
-      className={`material-surface spotlight rounded-[var(--r-md)] shadow-[var(--glass-surface-shadow)] hover:shadow-[var(--shadow-lg)] focus-within:ring-2 focus-within:ring-[var(--brand-500)] ${className}`}
+      className={`material-surface spotlight rounded-[var(--r-md)] shadow-[var(--glass-surface-shadow)] focus-within:ring-2 focus-within:ring-[var(--brand-500)] ${className}`}
       {...rest}
     >
       {children}

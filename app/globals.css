@@ -108,7 +108,8 @@
   --glass-chrome-bg: rgba(255, 255, 255, 0.05);
   --glass-chrome-border: rgba(255, 255, 255, 0.55);
   --glass-chrome-blur: 40px;
-  --glass-chrome-shadow: var(--shadow-lg);
+  /* Apple's nav: blur and a hairline, no drop shadow. */
+  --glass-chrome-shadow: none;
   /* A full-viewport takeover (mobile nav menu) needs to read as a much
      thicker material than the thin sticky header strip — --glass-chrome-bg
      is deliberately near-invisible so scrolled content shows through it. */
@@ -838,11 +839,11 @@ samp,
 /* Theme toggle. Unlayered and after .material-trim so the hover colour wins.
    The colour previews the click: indigo moon in light, amber sun in dark. */
 .theme-toggle {
-  --toggle-hover: var(--brand-500);
+  --toggle-hover: var(--ink-900);
   transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
 }
 [data-theme="dark"] .theme-toggle {
-  --toggle-hover: #fbbf24;
+  --toggle-hover: var(--ink-900);
 }
 /* Keyboard focus gets the brand ring from the global :focus-visible rule;
    a mouse press leaves no colored border behind. */
@@ -852,7 +853,7 @@ samp,
 @media (hover: hover) {
   .theme-toggle:hover {
     color: var(--toggle-hover);
-    background: color-mix(in srgb, var(--toggle-hover) 12%, var(--surface-0));
+    background: color-mix(in srgb, var(--ink-900) 6%, transparent);
   }
 }
 
