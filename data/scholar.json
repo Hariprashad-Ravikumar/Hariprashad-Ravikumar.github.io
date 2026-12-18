@@ -9,7 +9,12 @@
   "hIndexSince": 1,
   "i10Index": 0,
   "i10IndexSince": 0,
-  "citationsByYear": [],
+  "citationsByYear": [
+    {
+      "year": 2026,
+      "citations": 2
+    }
+  ],
   "papers": [
     {
       "title": "Interpolating conformal algebra in () dimensions between the instant form and the light-front form of relativistic dynamics",
@@ -29,5 +34,19 @@
       "citations": 0,
       "year": 2026
     }
-  ]
+  ],
+  "citingYears": {
+    "17974202747515062595": {
+      "count": 1,
+      "years": {
+        "2026": 1
+      }
+    },
+    "5215128446692804525": {
+      "count": 1,
+      "years": {
+        "2026": 1
+      }
+    }
+  }
 }
