@@ -124,8 +124,8 @@ function LanguageShare({ share }: { share: GitHubLanguageShare }) {
         ))}
       </ul>
       <p className="mt-3 text-xs leading-snug text-[var(--ink-500)]">
-        Share of code, with each of {share.repos} repositories counting equally. Forks and vendored
-        code are left out.
+        Share of code, with every public repository counting equally, archived ones included. Forks
+        and vendored code are left out.
       </p>
     </div>
   );
