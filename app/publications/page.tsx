@@ -45,9 +45,9 @@ function Citation({
       </p>
       {children}
       {(href || showCites) && (
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-[var(--brand-500)]">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 text-sm font-medium text-[var(--brand-500)]">
           {href && (
-            <a href={encodeURI(href)} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            <a href={encodeURI(href)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-7 items-center hover:underline">
               {linkLabel ?? "Link"}
             </a>
           )}
