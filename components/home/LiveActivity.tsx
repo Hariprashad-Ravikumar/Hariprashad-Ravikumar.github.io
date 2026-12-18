@@ -210,42 +210,59 @@ function CitationsByYear({ stats }: { stats: NonNullable<ReturnType<typeof getSc
   const first = Math.max(Math.min(firstWork, last - 4), last - 9);
   const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
   const max = Math.max(1, ...years.map((y) => counts.get(y) ?? 0));
+  // A round axis top with some headroom, like Scholar's own chart, so a
+  // small count reads as small and the gridlines fill the space evenly.
+  const steps = [4, 8, 12, 20, 40, 60, 100, 200, 400, 600, 1000, 2000, 4000, 10000];
+  const top = steps.find((v) => v >= max * 1.25) ?? Math.ceil((max * 1.25) / 1000) * 1000;
+  const ticks = [0.25, 0.5, 0.75, 1].map((f) => Math.round(top * f));
   const summary = years
     .filter((y) => (counts.get(y) ?? 0) > 0)
     .map((y) => `${y}: ${counts.get(y)}`)
     .join(", ");
 
   return (
-    <figure className="mt-5 flex min-h-[168px] flex-1 flex-col border-t border-[var(--line)] pt-4">
+    <figure className="mt-5 flex min-h-[176px] flex-1 flex-col border-t border-[var(--line)] pt-4">
       <figcaption className="text-xs font-medium text-[var(--ink-500)]">Citations per year</figcaption>
       <p className="sr-only">Citations per year from {first} to {last}. {summary || "None yet."}</p>
-      <div aria-hidden className="mt-3 flex min-h-[104px] flex-1 gap-2 sm:gap-3">
-        {years.map((y) => {
-          const n = counts.get(y) ?? 0;
-          const h = n > 0 ? Math.max(8, (n / max) * 80) : 0;
-          return (
-            <div key={y} className="relative min-w-0 flex-1">
-              {n > 0 && (
+      <div aria-hidden className="relative mt-4 min-h-[112px] flex-1">
+        {ticks.map((t) => (
+          <div
+            key={t}
+            className="absolute inset-x-0 flex items-center gap-2"
+            style={{ bottom: `${(t / top) * 100}%`, transform: "translateY(50%)" }}
+          >
+            <span className="h-px flex-1 border-t border-dashed border-[var(--line)]" />
+            <span className="w-6 text-right text-[10px] tabular-nums text-[var(--ink-500)]">{t}</span>
+          </div>
+        ))}
+        <div className="absolute inset-y-0 left-0 right-8 flex gap-2 sm:gap-3">
+          {years.map((y) => {
+            const n = counts.get(y) ?? 0;
+            const h = (n / top) * 100;
+            return (
+              <div key={y} className="relative min-w-0 flex-1">
+                {n > 0 && (
+                  <span
+                    className="absolute inset-x-0 text-center text-[11px] font-semibold tabular-nums text-[var(--ink-900)]"
+                    style={{ bottom: `calc(${h}% + 4px)` }}
+                  >
+                    {n}
+                  </span>
+                )}
                 <span
-                  className="absolute inset-x-0 text-center text-[11px] font-medium tabular-nums text-[var(--ink-700)]"
-                  style={{ bottom: `calc(${h}% + 4px)` }}
-                >
-                  {n}
-                </span>
-              )}
-              <span
-                className={`absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-[5px] ${
-                  n > 0
-                    ? "bg-[linear-gradient(to_top,var(--brand-500),color-mix(in_srgb,var(--brand-500)_72%,var(--surface-0)))]"
-                    : "bg-[color:color-mix(in_srgb,var(--ink-900)_12%,transparent)]"
-                }`}
-                style={{ height: n > 0 ? `${h}%` : "3px" }}
-              />
-            </div>
-          );
-        })}
+                  className={`absolute bottom-0 left-1/2 w-full max-w-7 -translate-x-1/2 rounded-t-[5px] ${
+                    n > 0
+                      ? "bg-[linear-gradient(to_top,var(--brand-500),color-mix(in_srgb,var(--brand-500)_72%,var(--surface-0)))]"
+                      : "bg-[color:color-mix(in_srgb,var(--ink-900)_12%,transparent)]"
+                  }`}
+                  style={{ height: n > 0 ? `${h}%` : "3px" }}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <div aria-hidden className="mt-1.5 flex gap-2 border-t border-[var(--line)] pt-1.5 sm:gap-3">
+      <div aria-hidden className="mt-1.5 flex gap-2 border-t border-[var(--line)] pr-8 pt-1.5 sm:gap-3">
         {years.map((y) => (
           <span key={y} className="min-w-0 flex-1 text-center text-[11px] tabular-nums text-[var(--ink-500)]">
             {y === first || y === last || years.length <= 6 ? y : `’${String(y).slice(2)}`}
