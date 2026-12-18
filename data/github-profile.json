@@ -58,7 +58,7 @@
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1182876442,
+  "totalBytes": 1182886533,
   "repos": 32,
   "languages": [
    {
@@ -92,14 +92,14 @@
    {
     "name": "Python",
     "color": "#3572A5",
-    "bytes": 506978,
+    "bytes": 510031,
     "repos": 8,
-    "percent": 7.9
+    "percent": 8.0
    },
    {
     "name": "TypeScript",
     "color": "#3178c6",
-    "bytes": 409731,
+    "bytes": 416769,
     "repos": 1,
     "percent": 2.3
    },
@@ -164,7 +164,7 @@
     "color": "#fcb32c",
     "bytes": 45442,
     "repos": 1,
-    "percent": 0.3
+    "percent": 0.2
    },
    {
     "name": "Fortran",
@@ -178,7 +178,7 @@
  "activity": {
   "from": "2025-12-14",
   "to": "2026-12-18",
-  "commits": 199,
+  "commits": 206,
   "pullRequests": 13,
   "issues": 0,
   "reviews": 0
