@@ -11,7 +11,6 @@ import {
   getContributions,
   getGitHubProfile,
   type GitHubLanguage,
-  type GitHubLanguageBytes,
   type GitHubLanguageShare,
 } from "@/lib/github";
 
@@ -54,32 +53,15 @@ function topLanguages(langs: GitHubLanguage[]): GitHubLanguage[] {
 
 /** "52%", "4.3%", "0.6%": whole numbers once a share reaches 10%. */
 function pct(p: number): string {
+  if (p < 0.1) return "<0.1%";
   if (p >= 10) return `${Math.round(p)}%`;
   return `${p.toFixed(1).replace(/\.0$/, "")}%`;
-}
-
-/** Biggest six languages; anything past that, or under 1%, folds into "Other". */
-function shareRows(share: GitHubLanguageShare): GitHubLanguageBytes[] {
-  const langs = share.languages.filter((l) => l.bytes > 0);
-  const main = langs.filter((l, i) => i < 6 && l.percent >= 1);
-  const rest = langs.slice(main.length);
-  if (rest.length <= 1) return langs;
-  return [
-    ...main,
-    {
-      name: `Other (${rest.length})`,
-      color: null,
-      bytes: rest.reduce((s, l) => s + l.bytes, 0),
-      repos: 0,
-      percent: rest.reduce((s, l) => s + l.percent, 0),
-    },
-  ];
 }
 
 /** Every language across all public repositories. Each repository counts
  *  equally, so one large notebook repo doesn't drown out the rest. */
 function LanguageShare({ share }: { share: GitHubLanguageShare }) {
-  const rows = shareRows(share);
+  const rows = share.languages.filter((l) => l.bytes > 0);
   const top = rows[0];
   if (!top) return null;
   return (
@@ -109,7 +91,7 @@ function LanguageShare({ share }: { share: GitHubLanguageShare }) {
           <span
             key={l.name}
             title={`${l.name} ${pct(l.percent)}`}
-            className="h-full min-w-[3px] first:rounded-l-full last:rounded-r-full"
+            className="h-full min-w-[2px] first:rounded-l-full last:rounded-r-full"
             style={{ width: `${l.percent}%`, background: l.color ?? "var(--ink-500)" }}
           />
         ))}
