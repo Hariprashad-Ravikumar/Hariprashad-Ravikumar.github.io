@@ -35,6 +35,8 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   if (mode === "view") {
+   // Frames are added after a short delay so the page is tiny when first read.
+   setTimeout(() => {
     const page = q.get("page") || "/";
     const h = Number(q.get("h") || 844);
     const y = q.get("y") || "0";
@@ -83,6 +85,7 @@
       cell.appendChild(box);
       row.appendChild(cell);
     });
+   }, Number(q.get("delay") || 2500));
     return;
   }
 
