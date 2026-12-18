@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from "framer-motion";
 import type { BuildInfo } from "@/lib/build-info";
 
 /**
@@ -342,6 +342,7 @@ export function PageInspectorButton() {
 
 export default function PageInspector({ build }: { build: BuildInfo }) {
   const reducedMotion = useReducedMotion();
+  const dragControls = useDragControls();
   const [open, setOpen] = useState(false);
   const [used, setUsed] = useState(false);
   const [wide, setWide] = useState(true);
@@ -504,14 +505,36 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
             aria-labelledby={titleId}
             aria-describedby={descId}
             onKeyDown={onKeyDown}
-            initial={reducedMotion ? { opacity: 0 } : wide ? { x: 32, opacity: 0 } : { y: 48, opacity: 0 }}
+            initial={reducedMotion ? { opacity: 0 } : wide ? { x: 32, opacity: 0 } : { y: "100%" }}
             animate={reducedMotion ? { opacity: 1 } : { x: 0, y: 0, opacity: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : wide ? { x: 32, opacity: 0 } : { y: 48, opacity: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : wide ? { x: 32, opacity: 0 } : { y: "100%" }}
+            // Phones: the sheet follows a finger dragged down from its handle or
+            // title bar, snaps back on a short drag, and closes past ~120px or
+            // on a quick flick. Only the top bar starts a drag, so the list
+            // inside still scrolls normally.
+            drag={wide ? false : "y"}
+            dragListener={false}
+            dragControls={dragControls}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 1 }}
+            dragMomentum={false}
+            dragSnapToOrigin
+            onDragEnd={(_e, info: PanInfo) => {
+              if (info.offset.y > 120 || info.velocity.y > 500) close();
+            }}
             transition={reducedMotion ? { duration: 0.001 } : { type: "spring", stiffness: 420, damping: 38 }}
             className="material-surface fixed inset-x-0 bottom-0 flex max-h-[88dvh] flex-col overflow-hidden rounded-t-[var(--r-lg)] text-[var(--ink-900)] shadow-[var(--shadow-lg)] sm:inset-x-auto sm:bottom-3 sm:right-3 sm:top-3 sm:max-h-none sm:w-[420px] sm:rounded-[var(--r-lg)]"
           >
-            <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-full bg-[var(--line)] sm:hidden" />
-            <header className="flex items-start gap-3 border-b border-[var(--line)] px-5 pb-3 pt-3 sm:pt-5">
+            <div
+              className="touch-none select-none sm:touch-auto sm:select-auto"
+              onPointerDown={(e) => {
+                if (!wide) dragControls.start(e);
+              }}
+            >
+            <div aria-hidden="true" className="mx-auto h-5 w-full cursor-grab pt-2 active:cursor-grabbing sm:hidden">
+              <div className="mx-auto h-[5px] w-9 rounded-full bg-[color-mix(in_srgb,var(--ink-500)_45%,transparent)]" />
+            </div>
+            <header className="flex items-start gap-3 border-b border-[var(--line)] px-5 pb-3 pt-1 sm:pt-5">
               <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-sm)] bg-[var(--surface-50)] text-[var(--brand-500)]">
                 <GaugeIcon className="h-[18px] w-[18px]" />
               </span>
@@ -527,6 +550,8 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
                 ref={closeRef}
                 type="button"
                 onClick={close}
+                // A tap on the X closes; it must not start a sheet drag.
+                onPointerDown={(e) => e.stopPropagation()}
                 aria-label="Close"
                 className="material-trim -mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-sm)] text-[var(--ink-500)] hover:text-[var(--ink-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]"
               >
@@ -535,6 +560,7 @@ export default function PageInspector({ build }: { build: BuildInfo }) {
                 </svg>
               </button>
             </header>
+            </div>
 
             <div className="cmd-scroll flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
               <section aria-labelledby={`${titleId}-visit`}>
