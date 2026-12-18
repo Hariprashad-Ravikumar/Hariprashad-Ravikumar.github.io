@@ -390,6 +390,25 @@ samp,
   p {
     text-align: left;
   }
+  /* Headings and eyebrows split their lines evenly, so a title never ends
+     with one word alone on its own line (common on a narrow phone).
+     Paragraphs avoid a single-word last line. Browsers without support
+     simply wrap as before. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .text-display,
+  .text-h1,
+  .text-h2,
+  .text-h3,
+  .text-eyebrow {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
 }
 
 /* Spotlight hover glow (§7) */

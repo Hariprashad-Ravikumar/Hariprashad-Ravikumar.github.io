@@ -39,7 +39,7 @@ function Dot({ color }: { color: string | null }) {
   return (
     <span
       aria-hidden
-      className="inline-block h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-[var(--line)]"
+      className="inline-block h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-[color:color-mix(in_srgb,var(--ink-900)_22%,transparent)]"
       style={{ background: color ?? "var(--ink-500)" }}
     />
   );
