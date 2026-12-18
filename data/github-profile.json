@@ -175,5 +175,13 @@
    }
   ]
  },
+ "activity": {
+  "from": "2025-12-14",
+  "to": "2026-12-18",
+  "commits": 199,
+  "pullRequests": 13,
+  "issues": 0,
+  "reviews": 0
+ },
  "mergedPRs": []
 }
