@@ -31,7 +31,7 @@ export default function PubEntry({
           <JournalCredibility journal={pub.credibility} />
         </div>
       )}
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-[var(--brand-500)]">
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 text-sm font-medium text-[var(--brand-500)]">
         {pub.links.map((link) =>
           link.href ? (
             <a
@@ -39,7 +39,7 @@ export default function PubEntry({
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:underline"
+              className="inline-flex min-h-7 items-center gap-1.5 hover:underline"
             >
               {link.label === "arXiv" ? <BrandWordmark brand="arxiv" underline /> : link.label}
             </a>

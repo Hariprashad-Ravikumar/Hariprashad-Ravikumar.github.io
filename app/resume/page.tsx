@@ -161,7 +161,7 @@ export default function ResumePage() {
                       href={cert.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-small mt-0.5 inline-block font-medium text-[var(--brand-500)] hover:underline"
+                      className="text-small inline-flex min-h-7 items-center font-medium text-[var(--brand-500)] hover:underline"
                     >
                       View certificate
                     </a>
