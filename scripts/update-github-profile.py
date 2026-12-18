@@ -35,6 +35,7 @@ QUERY = """query($login: String!, $prs: String!) {
       nodes {
         name description url pushedAt isArchived isPrivate
         primaryLanguage { name color }
+        languages(first: 30, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } }
       }
     }
   }
@@ -63,12 +64,46 @@ def gql(token: str, query: str, variables: dict) -> dict:
     return res["data"]
 
 
-def keep(repo: dict) -> bool:
-    if repo.get("isPrivate") or repo.get("isArchived"):
-        return False
-    if repo["name"].lower() in SKIP_NAMES:
+def own_work(repo: dict) -> bool:
+    """Public and not tied to the day job. Archived repos still count."""
+    if repo.get("isPrivate"):
         return False
     return not SKIP_TEXT.search(f"{repo['name'].replace('-', ' ').replace('_', ' ')} {repo.get('description') or ''}")
+
+
+def keep(repo: dict) -> bool:
+    """Repos for the recent list and repo count: own work, not archived, not the profile or site repo."""
+    if repo.get("isArchived") or repo["name"].lower() in SKIP_NAMES:
+        return False
+    return own_work(repo)
+
+
+def lang_name(name: str) -> str:
+    # GitHub still labels older notebooks "Mathematica"; it is the same language.
+    return "Wolfram Language" if name == "Mathematica" else name
+
+
+def language_share(repos: list[dict]) -> dict:
+    """Bytes per language summed over every repo, from GitHub's Linguist counts.
+
+    Linguist already leaves out vendored, generated and documentation files.
+    """
+    langs: dict[str, dict] = {}
+    counted = 0
+    for r in repos:
+        edges = (r.get("languages") or {}).get("edges") or []
+        if edges:
+            counted += 1
+        for e in edges:
+            name = lang_name(e["node"]["name"])
+            entry = langs.setdefault(name, {"name": name, "color": e["node"].get("color"), "bytes": 0, "repos": 0})
+            entry["bytes"] += int(e["size"])
+            entry["repos"] += 1
+    total = sum(l["bytes"] for l in langs.values())
+    ordered = sorted(langs.values(), key=lambda x: (-x["bytes"], x["name"]))
+    for l in ordered:
+        l["percent"] = round(100 * l["bytes"] / total, 1) if total else 0
+    return {"totalBytes": total, "repos": counted, "languages": ordered}
 
 
 def main() -> None:
@@ -78,7 +113,8 @@ def main() -> None:
     try:
         prs_q = f"author:{LOGIN} is:pr is:merged is:public -user:{LOGIN}"
         data = gql(token, QUERY, {"login": LOGIN, "prs": prs_q})
-        repos = [r for r in data["user"]["repositories"]["nodes"] if keep(r)]
+        nodes = data["user"]["repositories"]["nodes"]
+        repos = [r for r in nodes if keep(r)]
         if not repos:
             skip("no public repos returned")
 
@@ -104,11 +140,13 @@ def main() -> None:
             lang = r.get("primaryLanguage")
             if not lang:
                 continue
-            # GitHub still labels older notebooks "Mathematica"; it is the same language.
-            name = "Wolfram Language" if lang["name"] == "Mathematica" else lang["name"]
+            name = lang_name(lang["name"])
             entry = counts.setdefault(name, {"name": name, "color": lang.get("color"), "count": 0})
             entry["count"] += 1
         languages = sorted(counts.values(), key=lambda x: (-x["count"], x["name"]))
+        share = language_share([r for r in nodes if own_work(r)])
+        if not share["totalBytes"]:
+            skip("no language data returned")
 
         merged = [
             {
@@ -128,6 +166,7 @@ def main() -> None:
             "publicRepos": len(repos),
             "recent": recent,
             "languages": languages,
+            "languageShare": share,
             "mergedPRs": merged,
         }
     except Exception as e:  # noqa: BLE001 - any failure keeps the last good file
@@ -144,7 +183,7 @@ def main() -> None:
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
         f.write("\n")
-    print(f"Wrote {len(recent)} recent repos, {len(languages)} languages, {len(merged)} merged PRs.")
+    print(f"Wrote {len(recent)} recent repos, {len(share['languages'])} languages by size, {len(merged)} merged PRs.")
 
 
 if __name__ == "__main__":

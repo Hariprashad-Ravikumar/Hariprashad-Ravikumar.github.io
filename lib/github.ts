@@ -60,6 +60,9 @@ export type GitHubRepoSummary = {
   pushed: string;
 };
 export type GitHubLanguage = { name: string; color: string | null; count: number };
+/** One language's share of all code bytes across the public repos (GitHub Linguist). */
+export type GitHubLanguageBytes = { name: string; color: string | null; bytes: number; repos: number; percent: number };
+export type GitHubLanguageShare = { totalBytes: number; repos: number; languages: GitHubLanguageBytes[] };
 export type GitHubProfile = {
   login: string;
   profileUrl: string;
@@ -67,6 +70,8 @@ export type GitHubProfile = {
   publicRepos: number;
   recent: GitHubRepoSummary[];
   languages: GitHubLanguage[];
+  /** Missing until the daily Action has run once with the size query. */
+  languageShare?: GitHubLanguageShare;
   mergedPRs: { title: string; repo: string; url: string; merged: string }[];
 };
 

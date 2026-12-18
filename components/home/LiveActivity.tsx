@@ -5,7 +5,15 @@ import { GitHubMarkIcon, GoogleScholarIcon } from "@/components/ui/brand-icons";
 import Link from "next/link";
 import { citationsFor, getScholarStats, formatScholarDate } from "@/lib/scholar";
 import { MASTERS_THESIS, PEER_REVIEWED } from "@/content/publications";
-import { formatGitHubDate, formatShortDate, getContributions, getGitHubProfile, type GitHubLanguage } from "@/lib/github";
+import {
+  formatGitHubDate,
+  formatShortDate,
+  getContributions,
+  getGitHubProfile,
+  type GitHubLanguage,
+  type GitHubLanguageBytes,
+  type GitHubLanguageShare,
+} from "@/lib/github";
 
 /** Homepage strip: Google Scholar citations beside recent public GitHub work.
  *  Every number comes from data/*.json, refreshed by the daily GitHub Actions
@@ -42,6 +50,81 @@ function topLanguages(langs: GitHubLanguage[]): GitHubLanguage[] {
   if (langs.length <= 5) return langs;
   const rest = langs.slice(4).reduce((s, l) => s + l.count, 0);
   return [...langs.slice(0, 4), { name: "Other", color: null, count: rest }];
+}
+
+/** "52%", "4.3%", "0.6%": whole numbers once a share reaches 10%. */
+function pct(p: number): string {
+  if (p >= 10) return `${Math.round(p)}%`;
+  return `${p.toFixed(1).replace(/\.0$/, "")}%`;
+}
+
+/** Biggest six languages by bytes; anything past that, or under 1%, folds into "Other". */
+function shareRows(share: GitHubLanguageShare): GitHubLanguageBytes[] {
+  const langs = share.languages.filter((l) => l.bytes > 0);
+  const main = langs.filter((l, i) => i < 6 && l.percent >= 1);
+  const rest = langs.slice(main.length);
+  if (rest.length <= 1) return langs;
+  const bytes = rest.reduce((s, l) => s + l.bytes, 0);
+  return [
+    ...main,
+    {
+      name: `Other (${rest.length})`,
+      color: null,
+      bytes,
+      repos: 0,
+      percent: share.totalBytes ? (100 * bytes) / share.totalBytes : 0,
+    },
+  ];
+}
+
+/** Every language across all public repositories, sized by code bytes. */
+function LanguageShare({ share }: { share: GitHubLanguageShare }) {
+  const rows = shareRows(share);
+  const top = rows[0];
+  if (!top) return null;
+  return (
+    <div className="mt-5 border-t border-[var(--line)] pt-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-xs font-medium text-[var(--ink-500)]">Languages across all repositories</h3>
+        <p className="shrink-0 text-xs tabular-nums text-[var(--ink-500)]">
+          {share.languages.length} languages
+        </p>
+      </div>
+      <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm text-[var(--ink-700)]">
+        <span>Most used</span>
+        <span className="inline-flex items-baseline gap-1.5 font-semibold text-[var(--ink-900)]">
+          <Dot color={top.color} />
+          {top.name}
+        </span>
+        <span className="tabular-nums">{pct(top.percent)} of code</span>
+      </p>
+      <div
+        role="img"
+        aria-label={`Share of code by language across ${share.repos} public repositories: ${rows
+          .map((l) => `${l.name} ${pct(l.percent)}`)
+          .join(", ")}`}
+        className="mt-3 flex h-2.5 w-full gap-[2px] overflow-hidden rounded-full"
+      >
+        {rows.map((l) => (
+          <span
+            key={l.name}
+            title={`${l.name} ${pct(l.percent)}`}
+            className="h-full min-w-[3px] first:rounded-l-full last:rounded-r-full"
+            style={{ width: `${l.percent}%`, background: l.color ?? "var(--ink-500)" }}
+          />
+        ))}
+      </div>
+      <ul aria-hidden className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-3">
+        {rows.map((l) => (
+          <li key={l.name} className="flex min-w-0 items-center gap-1.5">
+            <Dot color={l.color} />
+            <span className="truncate text-[var(--ink-700)]">{l.name}</span>
+            <span className="ml-auto shrink-0 tabular-nums text-[var(--ink-500)]">{pct(l.percent)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 /** The site's own titles (Scholar drops math like "(1+1)"), with Scholar's counts. */
@@ -145,7 +228,9 @@ export default function LiveActivity() {
               <Stat value={profile.publicRepos} label="Public repositories" />
             </dl>
 
-            {langTotal > 0 && (
+            {profile.languageShare?.totalBytes ? (
+              <LanguageShare share={profile.languageShare} />
+            ) : langTotal > 0 && (
               <div className="mt-5">
                 <div
                   role="img"
