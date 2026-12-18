@@ -17,6 +17,7 @@ import {
   MailIcon,
   OrcidIcon,
   ResearchGateIcon,
+  ScopusIcon,
 } from "@/components/ui/brand-icons";
 
 const WORDMARK_FOR: Record<string, WordmarkBrand> = { LinkedIn: "linkedin", GitHub: "github", ORCID: "orcid", arXiv: "arxiv" };
@@ -30,6 +31,7 @@ const LINKS = [
     Icon: HandshakeIcon,
   },
   { label: "Google Scholar", href: GOOGLE_SCHOLAR_URL, Icon: GoogleScholarIcon },
+  { label: "Scopus", href: "https://www.scopus.com/authid/detail.uri?authorId=60365450300", Icon: ScopusIcon },
   { label: "InspireHEP", href: "https://inspirehep.net/authors/2905335", Icon: InspireHEPIcon },
   {
     label: "ResearchGate",

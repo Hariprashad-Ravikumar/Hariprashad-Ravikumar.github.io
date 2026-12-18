@@ -95,7 +95,7 @@ export function llmsBody(): string {
     ...IN_PREPARATION.map((c) => `- In preparation: ${c}`),
     ...CONFERENCE.map((c) => `- Conference: ${c.citation}`),
     `- Education: ${EDUCATION.map((e) => `${e.degree}, ${e.org} (${e.dates})`).join("; ")}`,
-    `- Profiles: [GitHub](https://github.com/Hariprashad-Ravikumar), [LinkedIn](https://www.linkedin.com/in/hariprashad-ravikumar/), [ORCID](https://orcid.org/0000-0002-3276-852X), [INSPIRE-HEP](https://inspirehep.net/authors/2905335)${GOOGLE_SCHOLAR_URL ? `, [Google Scholar](${GOOGLE_SCHOLAR_URL})` : ""}`,
+    `- Profiles: [GitHub](https://github.com/Hariprashad-Ravikumar), [LinkedIn](https://www.linkedin.com/in/hariprashad-ravikumar/), [ORCID](https://orcid.org/0000-0002-3276-852X), [INSPIRE-HEP](https://inspirehep.net/authors/2905335), [Scopus](https://www.scopus.com/authid/detail.uri?authorId=60365450300)${GOOGLE_SCHOLAR_URL ? `, [Google Scholar](${GOOGLE_SCHOLAR_URL})` : ""}`,
     "",
   ];
   return lines.join("\n");

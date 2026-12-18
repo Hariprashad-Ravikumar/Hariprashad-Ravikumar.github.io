@@ -83,6 +83,7 @@ const PERSON_JSON_LD = {
     "https://github.com/Hariprashad-Ravikumar",
     "https://orcid.org/0000-0002-3276-852X",
     "https://inspirehep.net/authors/2905335",
+    "https://www.scopus.com/authid/detail.uri?authorId=60365450300",
     "https://www.researchgate.net/profile/Hariprashad-Ravikumar",
     "https://app.joinhandshake.com/profiles/hariprashad-ravikumar",
     ...(GOOGLE_SCHOLAR_URL ? [GOOGLE_SCHOLAR_URL] : []),

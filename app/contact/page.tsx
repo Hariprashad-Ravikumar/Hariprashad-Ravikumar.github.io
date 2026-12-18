@@ -18,11 +18,12 @@ import {
   MailIcon,
   OrcidIcon,
   ResearchGateIcon,
+  ScopusIcon,
 } from "@/components/ui/brand-icons";
 
 export const metadata = buildMetadata({
   title: "Contact | Hariprashad Ravikumar",
-  description: "Contact Hariprashad Ravikumar: email, LinkedIn, GitHub, Google Scholar.",
+  description: "Contact Hariprashad Ravikumar: email, LinkedIn, GitHub, Google Scholar, Scopus.",
   path: "/contact/",
   image: "/og/contact.png",
 });
@@ -42,6 +43,7 @@ const PROFESSIONAL = [
 
 const RESEARCH = [
   { label: "Google Scholar", host: "scholar.google.com", href: GOOGLE_SCHOLAR_URL!, Icon: GoogleScholarIcon },
+  { label: "Scopus", host: "scopus.com", href: "https://www.scopus.com/authid/detail.uri?authorId=60365450300", Icon: ScopusIcon },
   { label: "InspireHEP", host: "inspirehep.net", href: "https://inspirehep.net/authors/2905335", Icon: InspireHEPIcon },
   {
     label: "ResearchGate",
