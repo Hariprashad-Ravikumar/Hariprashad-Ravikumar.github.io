@@ -15,6 +15,7 @@ const CASE_STUDIES = {
   "cost-aware-llm-router": () => import("@/content/projects/cost-aware-llm-router.mdx"),
   "transformer-pretraining-from-scratch": () =>
     import("@/content/projects/transformer-pretraining-from-scratch.mdx"),
+  "llm-distill-cpu": () => import("@/content/projects/llm-distill-cpu.mdx"),
 } as const;
 
 type CaseStudySlug = keyof typeof CASE_STUDIES;
@@ -48,7 +49,7 @@ const H1_OVERRIDES: Partial<Record<CaseStudySlug, { line1: string; line2: string
 
 // Case studies whose prose has no picture or links of its own get the
 // project's cover and its demo/code links under the title.
-const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-datascience-lab"]);
+const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-datascience-lab", "llm-distill-cpu"]);
 
 // The TMD pipeline has no public code; its talk slides are the next thing to read.
 const EXTRA_LINKS: Record<string, { label: string; href: string }[]> = {

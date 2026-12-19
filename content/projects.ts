@@ -81,6 +81,23 @@ export const PROJECTS: Project[] = [
     hasCaseStudy: true,
   },
   {
+    slug: "llm-distill-cpu",
+    title: "Distilling a 70B LLM into a 23 MB CPU Model",
+    oneLiner:
+      "A 23 MB int8 model that copies Llama-3-70B's page labels on a plain CPU: F1 0.645 vs 0.478 for TF-IDF, about 10 ms a page, about 300x cheaper than a hosted 70B.",
+    tags: ["PyTorch", "ONNX Runtime", "Hugging Face", "GitHub Actions"],
+    links: [
+      { label: "Case study", href: "/projects/llm-distill-cpu/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/llm-distill-cpu", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/llm-distill-cpu-cover",
+      alt: "Cover graphic for distilling a 70B LLM into a 23 MB CPU model: a large grid of cells funnels into a small bright block",
+    },
+    hasCaseStudy: true,
+  },
+  {
     slug: "wd-internship-2026",
     title: "Enterprise HAMR Simulator",
     oneLiner:

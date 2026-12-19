@@ -1,0 +1,85 @@
+import ResultsTable from "@/components/content/ResultsTable";
+import MetricTile from "@/components/ui/MetricTile";
+
+Big LLMs are good at labelling text, but they are slow and expensive to run over millions of documents. So I asked a simple question. Can a small model on a plain CPU do the same labelling job well enough to replace the LLM?
+
+I took 50,000 web pages that Llama-3-70B had already scored for educational value. I trained a 22M-parameter encoder to copy those scores, shrank it to int8 with ONNX Runtime, and measured what it gains and what it gives up. Everything ran on a 4-core cloud VM with no GPU and no paid API.
+
+<section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
+  <MetricTile value="0.645" label="keep/drop F1 against Llama-3-70B (TF-IDF baseline: 0.478)" />
+  <MetricTile value="~10 ms" label="per page on 4 CPU cores, one request at a time" />
+  <MetricTile value="23 MB" label="int8 model on disk, 105 pages per second in batches" />
+  <MetricTile value="~300x" label="cheaper than the cheapest hosted Llama 3.3 70B listed" />
+</section>
+
+## The task
+
+Hugging Face built the FineWeb-Edu dataset by asking Llama-3-70B-Instruct to score web pages from 0 to 5 for educational value. They released about 450,000 of those raw LLM labels. That makes a clean test for distillation. Every label comes from a 70B model with a published prompt, and scoring pages at web scale is exactly where an LLM is too slow and too costly.
+
+FineWeb-Edu keeps a page when its score is 3 or more. Only about 9% of pages pass, so I report F1 on that keep/drop decision. Plain accuracy would reward a model that drops everything.
+
+## How it works
+
+1. **Split.** 36,000 pages to train, 4,000 to tune, and 10,000 held out for the final test. The split is stratified with a fixed seed.
+2. **Baseline.** TF-IDF on words and word pairs, with ridge regression on top.
+3. **Student.** Fine-tune all-MiniLM-L6-v2 (6 layers, 22M parameters) to predict the 0 to 5 score. 256 tokens, 2 epochs, all on CPU. Training took about 42 minutes.
+4. **Shrink.** Export to ONNX, let ONNX Runtime fuse the graph, then quantize the weights to int8.
+5. **Measure.** Score every model on the 10,000 test pages. Then time each one in a fresh process for load time, memory, latency and throughput.
+
+GitHub Actions runs the unit tests and a quick eval of the int8 model on every push. The build fails if keep/drop F1 drops below 0.60.
+
+## Accuracy against the LLM
+
+All four models scored on the same 10,000 pages they never saw in training.
+
+<ResultsTable
+  headers={["Model", "Keep/drop F1", "Precision", "Recall", "Spearman"]}
+  rows={[
+    ["TF-IDF + ridge", "0.478", "0.638", "0.382", "0.619"],
+    ["MiniLM, PyTorch fp32", "0.642", "0.660", "0.624", "0.744"],
+    ["MiniLM, ONNX fp32", "0.642", "0.660", "0.624", "0.744"],
+    ["MiniLM, ONNX int8", "0.645", "0.667", "0.624", "0.744"],
+  ]}
+/>
+
+Going to int8 cost nothing in accuracy. The int8 and fp32 models put 98.2% of pages in the same class.
+
+## Speed and memory on CPU
+
+Measured on a 4-core Intel Xeon at 2.3 GHz with 4 threads. Latency is one page per request, tokenization included. Throughput uses batches.
+
+<ResultsTable
+  headers={["Model", "On disk", "p50 latency", "Throughput", "Peak memory"]}
+  rows={[
+    ["TF-IDF + ridge", "3.2 MB", "0.97 ms", "2,040 pages/s", "250 MB"],
+    ["MiniLM, PyTorch fp32", "90.9 MB", "21.56 ms", "62 pages/s", "1,098 MB"],
+    ["MiniLM, ONNX fp32", "90.9 MB", "15.70 ms", "62 pages/s", "543 MB"],
+    ["MiniLM, ONNX int8", "23.0 MB", "9.95 ms", "105 pages/s", "471 MB"],
+  ]}
+/>
+
+## Cost per 1,000 pages
+
+Each page costs the LLM about 965 input tokens and 150 output tokens. LLM prices are list prices read on Dec 18, 2026. The CPU figure assumes an AWS c7i.xlarge at $0.1785 an hour that stays busy, so treat it as an order of magnitude.
+
+<ResultsTable
+  headers={["Option", "USD per 1,000 pages"]}
+  rows={[
+    ["Llama 3.3 70B via Amazon Bedrock", "$0.803"],
+    ["Llama 3.3 70B via Groq", "$0.688"],
+    ["Llama 3.3 70B via DeepInfra (cheapest listed)", "$0.145"],
+    ["MiniLM int8 on a 4-vCPU AWS instance", "$0.00047"],
+  ]}
+/>
+
+## Three things I learned about training on CPU
+
+- **Attention dropout made training 3x slower.** With padding masks, PyTorch's fast attention path turns off when attention dropout is on. Setting it to 0 took a step from about 2.7 s to 0.9 s.
+- **bfloat16 helps on newer CPUs.** Autocast to bfloat16 roughly halved step time on CPUs with AMX or AVX512-BF16. The weights stay fp32, so the exported model is the same.
+- **Export with eager attention.** Exported with PyTorch's SDPA attention, ONNX Runtime couldn't fuse the graph and int8 ran at about 40 pages a second. Exported with eager attention, it fused and reached 105, with identical scores.
+
+## Limits
+
+- **Matching the LLM is not the same as being right.** The teacher's scores are noisy, and the student is only checked against the teacher.
+- **There is still a gap to close.** Hugging Face's own classifier reaches a keep/drop F1 of about 0.82. It trained on about 11 times more labels, with a larger encoder and longer inputs, on a different split. So it is a target to aim at, not a fair head-to-head comparison.
+- **No LLM latency numbers.** I never called an API, so the comparison with the LLM covers accuracy and cost only.
