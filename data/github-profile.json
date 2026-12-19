@@ -1,8 +1,8 @@
 {
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
- "updated": "2026-12-18",
- "publicRepos": 33,
+ "updated": "2026-12-19",
+ "publicRepos": 34,
  "recent": [
   {
    "name": "Sivers_TMD_Lattice_Analysis_Mathematica_PySR",
@@ -46,69 +46,69 @@
    "count": 3
   },
   {
-   "name": "Wolfram Language",
-   "color": "#dd1100",
+   "name": "Python",
+   "color": "#3572A5",
    "count": 3
   },
   {
-   "name": "Python",
-   "color": "#3572A5",
-   "count": 2
+   "name": "Wolfram Language",
+   "color": "#dd1100",
+   "count": 3
   }
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1182886533,
-  "repos": 32,
+  "totalBytes": 1182979914,
+  "repos": 33,
   "languages": [
    {
     "name": "TeX",
     "color": "#3D6117",
     "bytes": 4233619,
     "repos": 11,
-    "percent": 32.9
+    "percent": 31.9
    },
    {
     "name": "Jupyter Notebook",
     "color": "#DA5B0B",
     "bytes": 222897487,
     "repos": 13,
-    "percent": 32.1
+    "percent": 31.1
+   },
+   {
+    "name": "Python",
+    "color": "#3572A5",
+    "bytes": 560432,
+    "repos": 9,
+    "percent": 10.8
    },
    {
     "name": "Wolfram Language",
     "color": "#dd1100",
     "bytes": 916563711,
     "repos": 3,
-    "percent": 9.0
+    "percent": 8.7
    },
    {
     "name": "HTML",
     "color": "#e34c26",
     "bytes": 8071729,
     "repos": 6,
-    "percent": 8.4
-   },
-   {
-    "name": "Python",
-    "color": "#3572A5",
-    "bytes": 510031,
-    "repos": 8,
-    "percent": 8.0
+    "percent": 8.1
    },
    {
     "name": "TypeScript",
     "color": "#3178c6",
-    "bytes": 416769,
+    "bytes": 457430,
     "repos": 1,
-    "percent": 2.3
+    "percent": 2.2
    },
    {
     "name": "Cuda",
     "color": "#3A4E3A",
     "bytes": 101070,
     "repos": 2,
-    "percent": 1.6
+    "percent": 1.5
    },
    {
     "name": "BibTeX Style",
@@ -122,7 +122,7 @@
     "color": "#000080",
     "bytes": 2244819,
     "repos": 3,
-    "percent": 1.5
+    "percent": 1.4
    },
    {
     "name": "C++",
@@ -134,7 +134,7 @@
    {
     "name": "CSS",
     "color": "#663399",
-    "bytes": 27060,
+    "bytes": 29032,
     "repos": 2,
     "percent": 0.6
    },
@@ -148,7 +148,7 @@
    {
     "name": "JavaScript",
     "color": "#f1e05a",
-    "bytes": 65944,
+    "bytes": 66347,
     "repos": 2,
     "percent": 0.5
    },
@@ -162,7 +162,7 @@
    {
     "name": "MDX",
     "color": "#fcb32c",
-    "bytes": 45442,
+    "bytes": 45386,
     "repos": 1,
     "percent": 0.2
    },
@@ -177,8 +177,8 @@
  },
  "activity": {
   "from": "2025-12-14",
-  "to": "2026-12-18",
-  "commits": 206,
+  "to": "2026-12-19",
+  "commits": 224,
   "pullRequests": 13,
   "issues": 0,
   "reviews": 0
