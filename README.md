@@ -1,4 +1,4 @@
-# Hariprashad Ravikumar — personal website
+# Hariprashad Ravikumar: personal website
 
 Source for [hariprashad-ravikumar.github.io](https://hariprashad-ravikumar.github.io/), a Next.js site statically exported to GitHub Pages.
 
