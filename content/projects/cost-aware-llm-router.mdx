@@ -8,7 +8,7 @@ import MetricTile from "@/components/ui/MetricTile";
 import { LinkButton } from "@/components/ui/Button";
 import { GitHubIcon, GoogleCloudIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 
-A router that sits in front of multiple LLMs of different price and quality tiers and decides, per prompt, which tier should answer it. Most traffic goes to a cheap model; only genuinely hard prompts pay for an expensive one. The pattern is well established (LMSYS RouteLLM<a href="#ref-1" className="align-super text-[0.7em] text-[var(--brand-500)]">[1]</a>, RouterBench<a href="#ref-2" className="align-super text-[0.7em] text-[var(--brand-500)]">[2]</a>, cascade-routing approaches like FrugalGPT<a href="#ref-3" className="align-super text-[0.7em] text-[var(--brand-500)]">[3]</a>, and the "adaptive model" approach used in products like Devin/Windsurf). The value here is engineering rigor and honest evaluation of a known pattern, not a new idea, including publishing an earlier version that didn't save money and explaining why.
+A router that sits in front of multiple LLMs of different price and quality tiers and decides, per prompt, which tier should answer it. Most traffic goes to a cheap model, and only the hard prompts pay for an expensive one. The pattern is well established (LMSYS RouteLLM<a href="#ref-1" className="align-super text-[0.7em] text-[var(--brand-500)]">[1]</a>, RouterBench<a href="#ref-2" className="align-super text-[0.7em] text-[var(--brand-500)]">[2]</a>, cascade-routing approaches like FrugalGPT<a href="#ref-3" className="align-super text-[0.7em] text-[var(--brand-500)]">[3]</a>, and the "adaptive model" approach used in products like Devin/Windsurf). The pattern is known, so the work here is in the engineering and the evaluation. That includes an earlier version that didn't save money, and why it didn't.
 
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
@@ -56,7 +56,7 @@ A router that sits in front of multiple LLMs of different price and quality tier
   <p className="text-small mt-1 text-center text-[var(--ink-500)]">v2's pipeline, looping continuously here (not tied to a live request).</p>
 </div>
 <div className="lg:w-[40%]">
-<p className="text-body prose-measure text-[var(--ink-700)]">A small, calibrated statistics model handles the routing. It applies the same discipline as propagating measurement uncertainty in experimental physics to deciding whether a language model's answer can be trusted. This is a rebuild after an earlier prompted-classifier approach failed to save money (see "The obvious approach first," below). It is a real FastAPI service, not a no-code orchestrator, with Postgres logging every routing decision, Redis caching repeated prompts, and a hand-rolled async circuit breaker on every provider call.</p>
+<p className="text-body prose-measure text-[var(--ink-700)]">A small, calibrated statistics model handles the routing. It applies the same discipline as propagating measurement uncertainty in experimental physics to deciding whether a language model's answer can be trusted. This is a rebuild after an earlier prompted-classifier approach failed to save money (see "The obvious approach first," below). It runs as a FastAPI service (v1 was a no-code n8n workflow), with Postgres logging every routing decision, Redis caching repeated prompts, and a hand-rolled async circuit breaker on every provider call.</p>
 <p className="text-body prose-measure mt-4 text-[var(--ink-700)]">For every prompt, a single draft call to the cheap tier produces four measurable features:</p>
 <ul className="prose-measure mt-3 list-disc space-y-2 pl-5">
 <li className="text-body text-[var(--ink-700)]"><strong className="font-semibold text-[var(--ink-900)]">Logprob uncertainty</strong>: A sigmoid on the negative mean token log-probability of the draft answer (neutral 0.5 if the provider doesn't expose logprobs).</li>
@@ -79,13 +79,13 @@ The router accepts the cheap tier's answer only if its predicted error stays und
 
 If escalating past mid also exceeds budget (when a mid-tier score is available), it escalates once more to the capable tier, treating the top of the ladder as a trusted fallback rather than separately calibrated.
 
-## Calibration, not just accuracy
+## Calibration
 
-A router that is simply "accurate" isn't enough. A model that says "90% confident" should be right about 90% of the time it says that. The calibrator's confidence is checked for honesty, not just raw accuracy, using **Expected Calibration Error**<a href="#ref-5" className="align-super text-[0.7em] text-[var(--brand-500)]">[5]</a> over <MathText text="\(M\)" /> confidence bins:
+Accuracy alone isn't enough. A model that says "90% confident" should be right about 90% of the time it says that. I check the calibrator's confidence with **Expected Calibration Error**<a href="#ref-5" className="align-super text-[0.7em] text-[var(--brand-500)]">[5]</a> over <MathText text="\(M\)" /> confidence bins:
 
 <div className="my-4"><MathText text="\(\text{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n} \left| \text{acc}(B_m) - \text{conf}(B_m) \right|\)" /></div>
 
-This is the actual differentiator versus a naive difficulty classifier: routing on a number that's been checked for honesty, not just a plausible-sounding LLM output. Training on 80 rows and validating on 20 held-out rows (from the same distribution, fit at training time) produced:
+This is what separates it from a naive difficulty classifier, which routes on a plausible-sounding LLM output that nobody has checked. Training on 80 rows and validating on 20 held-out rows (from the same distribution, fit at training time) produced:
 
 <ResultsTable
   headers={["Metric", "Value"]}
@@ -102,7 +102,7 @@ That validation split is a sanity check, not the real generalization test. It's 
 
 After the first full held-out evaluation, the calibrated router cost *more* than always calling the top-tier model directly across every error budget from 0.05 to 0.50. Sweeping the threshold didn't fix it, because the threshold wasn't the bug.
 
-Checking `config/pricing.json` directly, rather than assuming the tier ladder was correctly ordered, showed why: the "mid" tier was Claude Haiku 4.5 at $1.00/$5.00 per 1M tokens, and the "capable" tier was Gemini 3.1 Flash-Lite at $0.25/$1.50. Mid was priced *above* capable. Every escalation to mid was strictly cost-dominated by just going straight to capable. No error-budget value could route around a ladder that was upside down. Swapping the assignments (Gemini to mid, Claude Sonnet 5 to capable, genuinely priced above Gemini) flipped the result completely.
+Checking `config/pricing.json` directly, rather than assuming the tier ladder was correctly ordered, showed why: the "mid" tier was Claude Haiku 4.5 at $1.00/$5.00 per 1M tokens, and the "capable" tier was Gemini 3.1 Flash-Lite at $0.25/$1.50. Mid was priced *above* capable. Every escalation to mid was strictly cost-dominated by just going straight to capable. No error-budget value could route around a ladder that was upside down. Swapping the assignments (Gemini to mid, Claude Sonnet 5 to capable, which really is priced above Gemini) flipped the result completely.
 
 ## Results
 
@@ -127,14 +127,14 @@ Full 4-policy comparison on the same held-out set. This run used a stricter erro
 
 Sweeping the error budget from 0.05 to 0.50 shows accuracy peaking at ε = 0.10-0.20 (96.0%, 50-52% escalation rate) before falling off as the budget loosens past 0.30 (86.0%, 8-10% escalation rate). This was recomputed entirely from logged `(calibrated P(correct), actual outcome)` pairs, with zero additional API calls. The threshold itself is treated as a hyperparameter tuned on held-out data, following the cascade-routing deferral literature<a href="#ref-8" className="align-super text-[0.7em] text-[var(--brand-500)]">[8]</a><a href="#ref-9" className="align-super text-[0.7em] text-[var(--brand-500)]">[9]</a>, rather than hand-picked.
 
-**Honest caveat**: n = 50, and the confidence intervals are real and non-trivial. This is a genuine, reproducible result, not a fully settled one. A larger held-out set would tighten the claim.
+**Caveat**: n = 50, and the confidence intervals are not small. The result is reproducible but not settled. A larger held-out set would tighten the claim.
 
 ## The obvious approach first
 
 <div className="my-6 flex flex-col gap-6 lg:flex-row lg:items-start">
 <div className="lg:w-[42%]">
 <p className="text-body prose-measure text-[var(--ink-700)]">Before landing on the calibrated router above, the obvious first attempt was simpler: just ask another LLM to rate the prompt's difficulty. That's what v1 did: an <a href="https://n8n.io">n8n</a> workflow sent every prompt to a Groq-hosted classifier (<code>openai/gpt-oss-20b</code>, reasoning effort low), which rated it 1-5. A score of 3 or below routed to a cheap model (Groq <code>openai/gpt-oss-120b</code>), and 4 or above routed to a more capable one (Gemini 3.1 Flash-Lite).</p>
-<p className="text-body prose-measure mt-4 text-[var(--ink-700)]">Run against a 150-prompt evaluation set (75 GSM8K<a href="#ref-6" className="align-super text-[0.7em] text-[var(--brand-500)]">[6]</a> + 75 MMLU<a href="#ref-7" className="align-super text-[0.7em] text-[var(--brand-500)]">[7]</a>), the honest result was:</p>
+<p className="text-body prose-measure mt-4 text-[var(--ink-700)]">Run against a 150-prompt evaluation set (75 GSM8K<a href="#ref-6" className="align-super text-[0.7em] text-[var(--brand-500)]">[6]</a> + 75 MMLU<a href="#ref-7" className="align-super text-[0.7em] text-[var(--brand-500)]">[7]</a>), the result was:</p>
 </div>
 <div className="lg:w-[58%]">
   <RouterV1ArchitectureDiagram />
@@ -153,13 +153,13 @@ Sweeping the error budget from 0.05 to 0.50 shows accuracy peaking at ε = 0.10-
   ]}
 />
 
-**Cost went up, not down.** The cheap model answered roughly 2.5x more verbosely than the capable one, and cost is tokens × price, not just the per-token rate. That single finding is why the router above exists: a routing system that only looks at per-token pricing can miss the actual cost driver completely, and no amount of tuning the same prompted-classifier approach would have fixed it. There was also a deeper problem with the difficulty score itself. A "3 out of 5" from an LLM is a plausible-sounding number with no calibration, no confidence interval, and no way to know if it is actually well-founded. The calibrated router's ECE/Brier checks (above) are built to catch exactly this.
+**Cost went up, not down.** The cheap model answered roughly 2.5x more verbosely than the capable one, and cost is tokens × price, not just the per-token rate. That single finding is why the router above exists: a routing system that only looks at per-token pricing can miss the actual cost driver completely, and no amount of tuning the same prompted-classifier approach would have fixed it. There was also a problem with the difficulty score itself. A "3 out of 5" from an LLM is a plausible-sounding number with no calibration, no confidence interval, and no way to know if it is actually well-founded. The calibrated router's ECE/Brier checks (above) are built to catch exactly this.
 
 ## Production hardening
 
 Two bugs only showed up once this actually ran on Cloud Run, not in local testing: a 1Gi memory allocation that crashed under `sentence-transformers`' real footprint (fixed by bumping to 2Gi), and an embedding model that re-downloaded from HuggingFace on every cold start under Cloud Run's scale-to-zero behavior, hitting HuggingFace's rate limit and crashing the container before it finished starting (fixed by baking the model into the Docker image at build time).
 
-A concurrency test (Locust, 8 concurrent users, 45 seconds, against the live `/route` endpoint) produced 86 requests with **zero client-visible failures**, and unplanned, triggered a real, organic circuit-breaker trip. Gemini's breaker was closed before the burst, tripped open immediately after (real transient provider failures under concurrency hit the 5-consecutive-failure threshold), and every one of the 86 requests still returned 200 OK via fallback to the capable tier. The breaker recovered to closed after the 30-second reset window, confirmed live against the running `/metrics` endpoint.
+A concurrency test (Locust, 8 concurrent users, 45 seconds, against the live `/route` endpoint) produced 86 requests with **zero client-visible failures**. It also tripped a real circuit breaker, which I hadn't planned. Gemini's breaker was closed before the burst, tripped open immediately after (real transient provider failures under concurrency hit the 5-consecutive-failure threshold), and every one of the 86 requests still returned 200 OK via fallback to the capable tier. The breaker recovered to closed after the 30-second reset window, confirmed live against the running `/metrics` endpoint.
 
 <ResultsTable
   headers={["Metric", "Value"]}

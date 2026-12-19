@@ -56,9 +56,8 @@ export default function ResearchPage() {
       <div className="py-10 md:py-14">
         <h1 className="text-h1 text-[var(--ink-900)]">Research</h1>
         <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
-          I work at the intersection of quantum field theory and large-scale computation, using
-          GPU-accelerated HPC and machine learning to extract physics from simulations that produce
-          terabytes of noisy data.
+          I use GPU-accelerated HPC and machine learning to get physics out of quantum field
+          theory simulations that produce terabytes of noisy data.
         </p>
 
 
@@ -81,13 +80,13 @@ export default function ResearchPage() {
               Dr. Michael Engelhardt
             </a>{" "}
             focused on lattice quantum chromodynamics (QCD) calculations of Transverse Momentum
-            Dependent Parton Distribution Functions (TMDs). To achieve this, I built an end-to-end
+            Dependent Parton Distribution Functions (TMDs). I built an end-to-end
             machine learning pipeline to process {METRICS.observables.value} multidimensional
             observables from Monte Carlo simulations, achieving {METRICS.accuracy.value} predictive
             accuracy using symbolic regression (PySR). To handle the multi-terabyte datasets, I
             developed GPU-accelerated CUDA C++ pipelines that reduced data processing time by{" "}
-            {METRICS.speedup.value} on HPC clusters, alongside production-grade packages to manage
-            resampling and ensure numerical stability. I&apos;m also a member of{" "}
+            {METRICS.speedup.value} on HPC clusters, and wrote production-grade packages for
+            resampling and numerical stability. I&apos;m also a member of{" "}
             <a
               href="https://usqcd.github.io/"
               target="_blank"
@@ -101,29 +100,26 @@ export default function ResearchPage() {
           </p>
           <p className="text-body text-[var(--ink-700)]">
             During my internship at <strong>Western Digital</strong> (Media Test Engineering Intern, HAMR Modeling &amp; Simulation), I
-            applied my computational physics and software engineering expertise to next-generation
-            Heat-Assisted Magnetic Recording (HAMR) technology. I developed a closed-form analytical
-            model from first principles to evaluate write behavior and predict adjacent track erasure
-            (ATI & xTI), with a peer-reviewed publication currently in progress. Simultaneously, I
-            built and deployed a full-stack enterprise interactive simulation web
-            application using Python, Dash, and Kubernetes. Packaged as a modular Python library, this
-            simulator is now actively used by cross-functional engineering teams to evaluate recording
-            performance and accelerate hardware development cycles.
+            applied computational physics and software engineering to Heat-Assisted Magnetic
+            Recording (HAMR), a next-generation storage technology. I developed a closed-form
+            analytical model from first principles to evaluate write behavior and predict adjacent
+            track erasure (ATI & xTI), and a peer-reviewed paper on it is in progress. I also built
+            and deployed a full-stack enterprise simulation web app using Python, Dash, and
+            Kubernetes, packaged as a modular Python library. Engineering teams across functions now
+            use it to evaluate recording performance and shorten hardware development cycles.
           </p>
           <p className="text-body text-[var(--ink-700)]">
-            In addition to my core research and industry work, I maintain active independent
-            collaborations. With <strong>Los Alamos National Laboratory</strong>, I develop and
-            optimize parallelized C++ CUDA kernels on HPC clusters (NERSC Perlmutter) to accelerate
-            multi-terabyte calculations for nucleon electric dipole moments (EDMs). Concurrently, I
-            collaborate with <strong>North Carolina State University</strong>, utilizing Mathematica
-            symbolic computation workflows on HPC clusters to analyze complex algebraic structures and
-            relativistic symmetry constraints.
+            I also collaborate outside my PhD group. With <strong>Los Alamos National
+            Laboratory</strong>, I develop and optimize parallelized C++ CUDA kernels on HPC clusters
+            (NERSC Perlmutter) to speed up multi-terabyte calculations of nucleon electric dipole
+            moments (EDMs). With <strong>North Carolina State University</strong>, I use Mathematica
+            symbolic computation on HPC clusters to analyze algebraic structures and relativistic
+            symmetry constraints.
           </p>
           <p className="text-body text-[var(--ink-700)]">
-            Across these projects, the common thread is the same: turning large, noisy simulation
-            data into results that can be trusted, with C++/CUDA, parallel computing, and machine
-            learning doing the heavy lifting and careful statistics deciding what the numbers
-            mean.
+            In all of these projects I turn large, noisy simulation data into results I can trust.
+            C++/CUDA, parallel computing, and machine learning do the heavy lifting, and careful
+            statistics decide what the numbers mean.
           </p>
         </Reveal>
 

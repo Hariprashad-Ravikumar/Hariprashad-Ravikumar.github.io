@@ -32,7 +32,7 @@ const SEO_OVERRIDES: Partial<Record<CaseStudySlug, { title: string; description:
   "cost-aware-llm-router": {
     title: "Cost-Aware Multi-Agent LLM Router",
     description:
-      "A calibrated logistic-regression router that cuts LLM API cost 93.9% at accuracy parity (96.0% vs 92.0%, overlapping CIs) versus always calling the most capable model — plus the v1 attempt that didn't actually save money, and why.",
+      "A calibrated logistic-regression router that cuts LLM API cost 93.9% at accuracy parity (96.0% vs 92.0%, overlapping CIs) versus always calling the most capable model. It also covers the v1 attempt that didn't save money, and why.",
   },
 };
 

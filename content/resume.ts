@@ -9,10 +9,10 @@ export const INDUSTRY_EXPERIENCE = [
   {
     role: "Media Test Engineering Intern (HAMR Modeling & Simulation)",
     org: "Western Digital, San Jose, CA",
-    dates: "May – August 2026",
+    dates: "May to August 2026",
     bullets: [
       "Derived closed-form analytical models for HAMR grain magnetization dynamics from first principles (Néel–Arrhenius, Stoner–Wohlfarth), obtaining switching time, noise power, and probability-of-switching expressions across multi-write cycles to predict adjacent track erasure (ATI & xTI).",
-      "Validated against Monte Carlo stochastic simulation and experimental spin-stand data on highly complex magnetic grain ensembles.",
+      "Validated against Monte Carlo stochastic simulation and experimental spin-stand data on complex magnetic grain ensembles.",
       "Built and deployed a full-stack enterprise Dash/Plotly simulation platform packaged as a modular Python library, adopted by senior R&D engineers and subject-matter experts in WD's sputtering and media engineering teams across the US and Japan (40+ users).",
       "Architected CI/CD with Jenkins; deployed on Kubernetes.",
     ],
@@ -20,14 +20,14 @@ export const INDUSTRY_EXPERIENCE = [
 ];
 
 export const EDUCATION = [
-  { dates: "2021 – 2026", degree: "PhD Physics", org: "New Mexico State University, USA" },
-  { dates: "2021 – 2024", degree: "MS Physics", org: "New Mexico State University, USA" },
+  { dates: "2021 to 2026", degree: "PhD Physics", org: "New Mexico State University, USA" },
+  { dates: "2021 to 2024", degree: "MS Physics", org: "New Mexico State University, USA" },
   {
-    dates: "2019 – 2021",
+    dates: "2019 to 2021",
     degree: "MSc Physics",
     org: "National Institute of Technology Jalandhar, Punjab, India",
   },
-  { dates: "2015 – 2018", degree: "BSc Physics", org: "Dr. N.G.P. Arts and Science College, Coimbatore, India" },
+  { dates: "2015 to 2018", degree: "BSc Physics", org: "Dr. N.G.P. Arts and Science College, Coimbatore, India" },
 ];
 
 /** §10.2 Tech Stack groupings — the only place these lists are defined. */
@@ -44,7 +44,7 @@ export const TECHNICAL_SKILLS = [
 
 export const RESEARCH_EXPERIENCE = [
   {
-    role: "Research Assistant, New Mexico State University (2021–2026)",
+    role: "Research Assistant, New Mexico State University (2021 to 2026)",
     desc: "Lattice QCD under Dr. Michael Engelhardt, including symbolic regression (PySR), high-performance computing (HPC), and theoretical modeling as part of PhD dissertation work.",
   },
   {
@@ -137,34 +137,34 @@ export const SCHOOLS = [
   {
     title: "2024 CFNS Summer School on the Physics of the Electron-Ion Collider",
     org: "Center for Frontiers in Nuclear Science, Stony Brook University, New York, USA",
-    dates: "June 3 – 14, 2024",
+    dates: "June 3 to 14, 2024",
   },
   {
     title: "2023 Hampton University Graduate Studies (HUGS) Summer Program",
     org: "Thomas Jefferson National Accelerator Facility, Newport News, USA",
-    dates: "May 30 – June 16, 2023",
+    dates: "May 30 to June 16, 2023",
     note: "HUGS Scholarship recipient",
   },
   {
     title: "2022 TMD Winter School",
     org: "Organized by the DOE Topical Collaboration for the Coordinated Theoretical Approach to TMD Hadron Structure in QCD, Santa Fe, USA",
-    dates: "January 20 – 26, 2022",
+    dates: "January 20 to 26, 2022",
   },
   {
     title: "2021 National Nuclear Physics Summer School (NNPSS)",
     org: "Organized jointly by Universidad Nacional Autónoma de México (Mexico) and Indiana University (USA)",
-    dates: "June 21 – 25, 2021",
+    dates: "June 21 to 25, 2021",
   },
   {
     title: "2018 Astrophysics Summer School: An Observational View of the Universe",
     org: "Indian Institute of Astrophysics, Bengaluru, India",
-    dates: "June 4 – August 3, 2018",
+    dates: "June 4 to August 3, 2018",
     note: "Indian Academy of Sciences IASC-INSA-NASI Summer Research Fellowship recipient. Research under the guidance of Prof. B. Ravindra (Indian Institute of Astrophysics, Bengaluru)",
   },
   {
     title: "2018 Radio Astronomy Summer School",
     org: "National Centre for Radio Astrophysics - Tata Institute of Fundamental Research, Pune, India",
-    dates: "July 2 – 6, 2018",
+    dates: "July 2 to 6, 2018",
   },
 ];
 
@@ -172,35 +172,35 @@ export const WORKSHOPS = [
   {
     title: "XXIV DAE-BRNS Symposium in High Energy Physics",
     org: "National Institute of Science Education and Research, India",
-    dates: "December 14 – 18, 2020",
+    dates: "December 14 to 18, 2020",
   },
   {
     title: "International Workshop on Applications of Group Theory in Physics",
     org: "Department of Physics, Assam University, Silchar, India",
-    dates: "November 2 – 11, 2020",
+    dates: "November 2 to 11, 2020",
   },
   {
     title: "Short-Term Course on Advances in High Energy Physics",
     org: "National Institute of Technology Jalandhar, India",
-    dates: "September 18 – 22, 2020",
+    dates: "September 18 to 22, 2020",
   },
   {
     title: "National Workshop on Theoretical Physics",
     org: "Ramakrishna Mission Vivekananda Educational and Research Institute, Kolkata, India",
-    dates: "December 18 – 21, 2017",
+    dates: "December 18 to 21, 2017",
   },
   {
     title:
       "Global Initiative of Academic Network's Course on Introduction To Light Front Hadron Physics",
     org: "Mumbai University, India",
-    dates: "September 11 – 16, 2017",
+    dates: "September 11 to 16, 2017",
     note: "Instructors: Prof. Stanley J Brodsky (Stanford University / SLAC) and Prof. Chueng-Ryong Ji (North Carolina State University)",
   },
   {
     title:
       "Global Initiative of Academic Network's Course on The Field Theory Of Classical And Quantum Phase Transition",
     org: "National Institute of Technology Goa, India",
-    dates: "July 3 – 13, 2017",
+    dates: "July 3 to 13, 2017",
     note: "Instructor: Prof. Flávio S Nogueira (Institute for Theoretical Solid State Physics, Germany)",
   },
 ];
@@ -218,7 +218,7 @@ export const COURSEWORK = [
 
 export const TEACHING = [
   {
-    role: "Teaching Assistant, NMSU (2021–2023)",
+    role: "Teaching Assistant, NMSU (2021 to 2023)",
     desc: "Led undergraduate physics labs, discussion sections, and tutoring for physics courses (Electromagnetism and Mechanics).",
   },
 ];

@@ -15,7 +15,7 @@ As part of this PhD internship in Heat-Assisted Magnetic Recording (HAMR) modeli
 * I designed statistical models to identify causal relationships in storage media performance metrics.
 * I shipped a full-stack enterprise physics engine using Dash and Plotly. We packaged it as a modular Python library and deployed it on Kubernetes via Jenkins CI/CD. Over 40 senior R&D engineers and subject-matter experts across the US and Japan use it today.
 
-This role sat at the intersection of data engineering, materials science, and physics.
+The role combined data engineering, materials science, and physics.
 
 </div>
 <div className="flex flex-col gap-2 lg:order-2">
@@ -64,7 +64,7 @@ During my internship at Western Digital, I delivered two HAMR projects of equal 
 
 The team needed to understand write behavior across multiple write cycles to reduce adjacent track erasure (ATI and xTI) in high-density storage, avoiding the cost and latency of purely hardware-based experiments.
 
-I derived a closed-form analytical model of grain magnetization dynamics from first principles to connect recording media properties to write behavior. Building on Néel-Arrhenius thermal switching and the Stoner-Wohlfarth model, I formulated expressions for switching time, noise power, and the probability of switching across multiple write cycles. I validated the model against Monte Carlo stochastic simulations and experimental spin-stand data on highly complex magnetic grain ensembles.
+I derived a closed-form analytical model of grain magnetization dynamics from first principles to connect recording media properties to write behavior. Building on Néel-Arrhenius thermal switching and the Stoner-Wohlfarth model, I formulated expressions for switching time, noise power, and the probability of switching across multiple write cycles. I validated the model against Monte Carlo stochastic simulations and experimental spin-stand data on complex magnetic grain ensembles.
 
 **Result:**
 * Engineers can now predict and reduce erasure computationally.
@@ -78,7 +78,7 @@ I built and deployed a full-stack enterprise physics simulator using Dash. A mod
 
 Engineers use the tool to run real-time parameter sweeps, compare simulation runs side by side, and export results automatically as PowerPoint or Excel reports. We packaged the app as a PyPI-installable Python library with a clean API, integrating it into a broader internal platform alongside other Dash and Plotly tools.
 
-The application accelerates development cycles by removing a hardware-experiment step from the loop, reducing overall testing costs.
+The app takes a hardware experiment out of the development loop, which speeds up development and lowers testing costs.
 
 <div className="my-6 flex flex-col gap-6 lg:flex-row lg:items-start">
 <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-0)] p-4 shadow-sm lg:w-[58%]">
@@ -149,7 +149,7 @@ The application accelerates development cycles by removing a hardware-experiment
     <li className="text-body text-[var(--ink-700)]"><strong className="text-[var(--ink-900)]">Results.</strong> Plotly renders DC-SNR and other recording metrics interactively.</li>
     <li className="text-body text-[var(--ink-700)]"><strong className="text-[var(--ink-900)]">Export.</strong> Results package into multi-format reports for planning the next test experiment.</li>
   </ol>
-  <p className="text-small prose-measure mt-4 text-[var(--ink-500)]">Deployed on Kubernetes with Jenkins CI/CD for reliable, reproducible builds.</p>
+  <p className="text-small prose-measure mt-4 text-[var(--ink-500)]">Deployed on Kubernetes with Jenkins CI/CD.</p>
   <div className="mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface-50)] shadow-sm">
   <Picture
     src="/images/wd/simulator-demo"
@@ -181,7 +181,7 @@ The application accelerates development cycles by removing a hardware-experiment
   />
 </div>
 
-I shared key results with the broader team and presented my simulation research at the PhD Expo. 
+I presented my results to the wider team and my simulation research at the PhD Expo. 
 
 * **PhD Expo 2026** (Aug 2026): "HAMR Modeling & Simulation: The DC-SNR Simulator," to 50+ senior technologists, subject matter experts, and PhD interns
 * **Internal Engineering Review** (Aug 2026): "DC-SNR Physics Simulator App and Multiple-Write HAMR Analysis," to 30+ sputtering engineers, material scientists, test engineers, and R&D engineers
@@ -198,7 +198,7 @@ Over 40 senior R&D engineers and subject-matter experts from the sputtering team
 
 ## Hackathon
 
-At the WD Intern Summit 2026 Hackathon in San Jose, our team won the "Wildest Ideas" award. We built a fully working, scalable 3D browser-based game from scratch in just a few hours.
+At the WD Intern Summit 2026 Hackathon in San Jose, our team won the "Wildest Ideas" award. In a few hours we built a working, scalable 3D game from scratch that runs in the browser.
 
 <div className="float-none sm:float-right sm:ml-6 mb-4 mt-2 sm:max-w-[256px]">
   <Picture
@@ -214,11 +214,11 @@ At the WD Intern Summit 2026 Hackathon in San Jose, our team won the "Wildest Id
 - **Three.js / WebGL** for real-time 3D rendering
 - **Simplex Noise** for procedural terrain and ocean generation
 - **Pointer Lock API** for physics-based first-person swim controls with velocity and drag simulation
-- **Web Audio API** for an immersive underwater soundscape
+- **Web Audio API** for underwater sound
 - **HTML / CSS / JavaScript / TypeScript** for a custom sci-fi HUD featuring live telemetry, sonar, and depth tracking
 - **Vite** for bundling and the local development server
 
-We chose not to use engines like Unity or Unreal, proving that the ambitious scope was possible with native web technologies.
+We used no game engine such as Unity or Unreal. Everything runs on native web technologies.
 
 <div className="clear-both"></div>
 

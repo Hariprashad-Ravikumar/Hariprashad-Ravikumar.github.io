@@ -1,7 +1,7 @@
 import ResultsTable from "@/components/content/ResultsTable";
 import MetricTile from "@/components/ui/MetricTile";
 
-Big LLMs are good at labelling text, but they are slow and expensive to run over millions of documents. So I asked a simple question. Can a small model on a plain CPU do the same labelling job well enough to replace the LLM?
+Big LLMs label text well, but they are slow and expensive to run over millions of documents. I wanted to know whether a small model on a plain CPU could do the same labelling job well enough to replace one.
 
 I took 50,000 web pages that Llama-3-70B had already scored for educational value. I trained a 22M-parameter encoder to copy those scores, shrank it to int8 with ONNX Runtime, and measured what it gains and what it gives up. Everything ran on a 4-core cloud VM with no GPU and no paid API.
 
