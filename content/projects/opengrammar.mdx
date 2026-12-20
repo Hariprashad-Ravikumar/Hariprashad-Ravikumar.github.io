@@ -1,0 +1,62 @@
+import MetricTile from "@/components/ui/MetricTile";
+import Picture from "@/components/ui/Picture";
+
+OpenGrammar is a free, open-source writing assistant for Chrome that runs on your own computer. It underlines spelling, grammar and punctuation mistakes as you type, and you fix each one with a click. It can also rewrite a sentence, change the tone, tell you how a message will come across, draft text for you and format citations.
+
+Grammar and spelling come from LanguageTool. Rewrites and tone come from a small language model through Ollama. Both run on your machine, so with the default settings your text goes to `localhost` and nowhere else. There's no account, no subscription and no tracking.
+
+<section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
+  <MetricTile value="72" label="unit tests passing, plus a CI run against a real LanguageTool server" />
+  <MetricTile value="0" label="runtime dependencies and no build step: plain JavaScript on Manifest V3" />
+  <MetricTile value="3" label="citation styles: APA 7, MLA 9 and Chicago 17" />
+  <MetricTile value="MIT" label="license, free to use and change" />
+</section>
+
+<figure className="my-8">
+<Picture
+  src="/images/projects/opengrammar/review"
+  alt="OpenGrammar's review panel next to a text box: a writing score of 56, five suggestions grouped as correctness, clarity and style, and cards that fix a repeated word, a misspelling and a wordy phrase"
+  width={1404}
+  height={742}
+  widths={[640, 960, 1404]}
+  sizes="(min-width: 1120px) 1072px, 100vw"
+  className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
+/>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The review panel on the demo page, talking to a real LanguageTool 6.6 server. Ollama wasn't running for this shot, so the footer says the AI isn't reachable.</figcaption>
+</figure>
+
+## What it does
+
+- **As you type.** Red underlines mark spelling, grammar, punctuation and commonly confused words. Blue marks clarity issues: passive voice, wordy phrases and long sentences. Purple marks style, such as hedging words and your serial comma preference. A badge on the field shows how many suggestions are open.
+- **Review.** A writing score, counts by type, every suggestion in one list, and one button that fixes all the spelling and grammar at once.
+- **Rewrite.** Improve, shorten, clarify, simplify or expand a selection or the whole field, or move it to another tone, from formal to casual to academic. Select one word to get its meaning and synonyms that fit the sentence.
+- **Tone.** A formality and reading-ease reading computed in the page. With Ollama running, you also get a description of how the text will come across to a general, academic, technical or professional reader.
+- **Write.** Describe what you need, such as "a polite reply declining the meeting", and it puts the draft at the cursor.
+- **Cite this page.** APA 7, MLA 9 or Chicago 17, filled in from the page's citation tags, Open Graph tags and JSON-LD. You can correct any field before you copy.
+
+Settings cover the server addresses and model, a switch for every check, sites to skip, and a personal dictionary with import and export.
+
+## How it's built
+
+It's plain JavaScript modules on Manifest V3, with no build step and no runtime dependencies. Content scripts can't call `http://localhost` from an `https` page, so they message the service worker, which makes the request to LanguageTool or Ollama. The in-page underlines, cards, badge and panel sit in a shadow root.
+
+Suggestions move with your edits while you type and refresh after a short pause. Before any replacement, OpenGrammar checks that the text it's about to change is still there. The change then goes through the browser's own editing command, so undo works and page frameworks see the edit.
+
+It works in ordinary text areas and in rich editors built on `contenteditable`, which covers most email, chat, social and CMS editors. It skips password boxes, code editors such as CodeMirror and Monaco, and fields that ask not to be checked.
+
+## Testing
+
+72 unit tests cover the LanguageTool client, the style rules, citations, tone, the dictionary, settings and a jsdom run of the content script. CI runs lint, a manifest check and the tests on Node 22 and 24. It then runs an integration test against a real LanguageTool container and uploads the packaged extension.
+
+## Limits
+
+- **Testing so far.** The AI features have only been tested with stubbed model replies, not a live Ollama model, and I haven't yet tried the installed extension in my everyday Chrome.
+- **Google Docs.** Docs draws its text on a canvas, so OpenGrammar can't read it there.
+- **Grammar coverage.** It uses the open-source LanguageTool, which catches less than the hosted premium service. Some confused words, like "their" and "there", need LanguageTool's n-gram data.
+- **No plagiarism or AI-text detector.** Both need a large online database, and that would mean sending your text away.
+
+## Try it
+
+Clone the repo, open `chrome://extensions`, turn on Developer mode and load the folder unpacked. Then start LanguageTool with `docker compose up -d`. Ollama is optional. Without it, everything works except the AI features. The README has the full steps, including how to let Ollama accept requests from the extension.
+
+OpenGrammar is an independent project and isn't affiliated with any commercial writing-assistant company.

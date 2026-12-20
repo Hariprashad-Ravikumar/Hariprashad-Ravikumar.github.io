@@ -98,6 +98,23 @@ export const PROJECTS: Project[] = [
     hasCaseStudy: true,
   },
   {
+    slug: "opengrammar",
+    title: "OpenGrammar",
+    oneLiner:
+      "Free, open-source writing assistant for Chrome. Grammar and spelling from LanguageTool, rewrites and tone from a local Ollama model, and your text stays on localhost.",
+    tags: ["JavaScript", "Chrome MV3", "LanguageTool", "Ollama"],
+    links: [
+      { label: "Case study", href: "/projects/opengrammar/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/OpenGrammar", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/opengrammar-cover",
+      alt: "OpenGrammar cover graphic: lines of text with red and blue squiggly underlines and a small suggestion badge",
+    },
+    hasCaseStudy: true,
+  },
+  {
     slug: "wd-internship-2026",
     title: "Enterprise HAMR Simulator",
     oneLiner:
