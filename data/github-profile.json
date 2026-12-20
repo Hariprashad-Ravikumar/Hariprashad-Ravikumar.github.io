@@ -1,32 +1,32 @@
 {
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
- "updated": "2026-12-19",
- "publicRepos": 34,
+ "updated": "2026-12-20",
+ "publicRepos": 36,
  "recent": [
   {
-   "name": "Sivers_TMD_Lattice_Analysis_Mathematica_PySR",
-   "description": "Data Analysis for Lattice Siverse TMD Projects",
-   "url": "https://github.com/Hariprashad-Ravikumar/Sivers_TMD_Lattice_Analysis_Mathematica_PySR",
-   "language": "Wolfram Language",
-   "color": "#dd1100",
-   "pushed": "2026-12-07"
+   "name": "Skyglass",
+   "description": "Free, open-source night sky planetarium for Android",
+   "url": "https://github.com/Hariprashad-Ravikumar/Skyglass",
+   "language": "Kotlin",
+   "color": "#A97BFF",
+   "pushed": "2026-12-20"
   },
   {
-   "name": "QLUA_codes_for_TMD",
-   "description": "This repo contains additional QLUA code developed for TMD lattice QCD calaculations",
-   "url": "https://github.com/Hariprashad-Ravikumar/QLUA_codes_for_TMD",
+   "name": "OpenGrammar",
+   "description": "Open-source writing assistant for Chrome that runs fully on your machine.",
+   "url": "https://github.com/Hariprashad-Ravikumar/OpenGrammar",
+   "language": "JavaScript",
+   "color": "#f1e05a",
+   "pushed": "2026-12-20"
+  },
+  {
+   "name": "PySR_Machine_learning_TMD_Lattice",
+   "description": "This repository contains PySR codes for Lattice TMD project",
+   "url": "https://github.com/Hariprashad-Ravikumar/PySR_Machine_learning_TMD_Lattice",
    "language": "Jupyter Notebook",
    "color": "#DA5B0B",
-   "pushed": "2026-11-10"
-  },
-  {
-   "name": "CV-GitHub-Actions-LaTeX-ci-cd",
-   "description": "Fully automated GitHub Actions workflow to compile LaTeX CV and deploy PDF directly to my GitHub Pages.",
-   "url": "https://github.com/Hariprashad-Ravikumar/CV-GitHub-Actions-LaTeX-ci-cd",
-   "language": "TeX",
-   "color": "#3D6117",
-   "pushed": "2026-11-02"
+   "pushed": "2026-12-19"
   }
  ],
  "languages": [
@@ -38,7 +38,7 @@
   {
    "name": "TeX",
    "color": "#3D6117",
-   "count": 11
+   "count": 12
   },
   {
    "name": "HTML",
@@ -54,75 +54,99 @@
    "name": "Wolfram Language",
    "color": "#dd1100",
    "count": 3
+  },
+  {
+   "name": "JavaScript",
+   "color": "#f1e05a",
+   "count": 1
+  },
+  {
+   "name": "Kotlin",
+   "color": "#A97BFF",
+   "count": 1
   }
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1182979914,
-  "repos": 33,
+  "totalBytes": 1180248162,
+  "repos": 36,
   "languages": [
    {
     "name": "TeX",
     "color": "#3D6117",
-    "bytes": 4233619,
-    "repos": 11,
-    "percent": 31.9
+    "bytes": 4736670,
+    "repos": 12,
+    "percent": 32.0
    },
    {
     "name": "Jupyter Notebook",
     "color": "#DA5B0B",
     "bytes": 222897487,
     "repos": 13,
-    "percent": 31.1
+    "percent": 28.6
    },
    {
     "name": "Python",
     "color": "#3572A5",
     "bytes": 560432,
     "repos": 9,
-    "percent": 10.8
+    "percent": 9.9
    },
    {
     "name": "Wolfram Language",
     "color": "#dd1100",
     "bytes": 916563711,
     "repos": 3,
-    "percent": 8.7
+    "percent": 8.0
    },
    {
     "name": "HTML",
     "color": "#e34c26",
-    "bytes": 8071729,
-    "repos": 6,
-    "percent": 8.1
+    "bytes": 8079826,
+    "repos": 7,
+    "percent": 7.6
+   },
+   {
+    "name": "JavaScript",
+    "color": "#f1e05a",
+    "bytes": 225508,
+    "repos": 3,
+    "percent": 3.0
+   },
+   {
+    "name": "Kotlin",
+    "color": "#A97BFF",
+    "bytes": 1043521,
+    "repos": 1,
+    "percent": 2.8
    },
    {
     "name": "TypeScript",
     "color": "#3178c6",
-    "bytes": 457430,
+    "bytes": 459623,
     "repos": 1,
-    "percent": 2.2
+    "percent": 2.0
    },
    {
     "name": "Cuda",
     "color": "#3A4E3A",
     "bytes": 101070,
     "repos": 2,
-    "percent": 1.5
+    "percent": 1.4
    },
    {
     "name": "BibTeX Style",
     "color": null,
     "bytes": 669696,
     "repos": 2,
-    "percent": 1.5
+    "percent": 1.3
    },
    {
     "name": "Lua",
     "color": "#000080",
     "bytes": 2244819,
     "repos": 3,
-    "percent": 1.4
+    "percent": 1.3
    },
    {
     "name": "C++",
@@ -134,8 +158,8 @@
    {
     "name": "CSS",
     "color": "#663399",
-    "bytes": 29032,
-    "repos": 2,
+    "bytes": 32463,
+    "repos": 3,
     "percent": 0.6
    },
    {
@@ -146,25 +170,11 @@
     "percent": 0.5
    },
    {
-    "name": "JavaScript",
-    "color": "#f1e05a",
-    "bytes": 66347,
-    "repos": 2,
-    "percent": 0.5
-   },
-   {
-    "name": "Roff",
-    "color": "#ecdebe",
-    "bytes": 4467856,
-    "repos": 1,
-    "percent": 0.3
-   },
-   {
     "name": "MDX",
     "color": "#fcb32c",
-    "bytes": 45386,
+    "bytes": 62036,
     "repos": 1,
-    "percent": 0.2
+    "percent": 0.3
    },
    {
     "name": "Fortran",
@@ -177,8 +187,8 @@
  },
  "activity": {
   "from": "2025-12-14",
-  "to": "2026-12-19",
-  "commits": 224,
+  "to": "2026-12-20",
+  "commits": 293,
   "pullRequests": 13,
   "issues": 0,
   "reviews": 0
