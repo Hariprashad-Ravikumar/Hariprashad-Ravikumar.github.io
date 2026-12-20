@@ -1,0 +1,54 @@
+import MetricTile from "@/components/ui/MetricTile";
+
+Skyglass is a free, open-source planetarium for Android. Hold your phone up and it shows the stars, planets and constellations in that part of the sky, for where you are and the current time, or any other time you pick. It runs offline, has no ads or accounts, and doesn't ask for internet access.
+
+Positions come from a full astronomy engine, and the tests check it against times that observatories publish.
+
+<section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
+  <MetricTile value="41,487" label="stars down to magnitude 8, from the HYG catalogue" />
+  <MetricTile value="88" label="constellations, with figures and optional IAU boundaries" />
+  <MetricTile value="541" label="galaxies, clusters and nebulae, including all 110 Messier objects" />
+  <MetricTile value="72" label="engine tests, many against USNO, NASA and IMO published times" />
+</section>
+
+## What it does
+
+- **Stars.** Coloured by temperature, with IAU names and Bayer letters as you zoom in. Each star's proper motion is applied for the date you're viewing.
+- **Solar System.** The Sun, the Moon with its real phase and lit side, the eight planets and Pluto. Saturn's rings tilt the way they really do, and Jupiter's four large moons appear when you zoom in.
+- **The sky itself.** The Milky Way band, twilight and daytime colours that follow the Sun, moonlight, a light pollution setting from Bortle 1 to 9, dimming near the horizon and atmospheric refraction.
+- **Tonight.** When each planet rises, peaks and sets, and the best time to see it. A list of coming events: Moon phases, solar and lunar eclipses, equinoxes and solstices, oppositions, conjunctions, the Moon passing planets and meteor shower peaks.
+- **Point at the sky.** The view follows your phone through its rotation sensor, corrected from magnetic to true north.
+- **Search.** Type a name ("Vega"), a Bayer letter ("alpha cen") or a catalogue number ("M31", "NGC 7000") and the view swings to it. You can also set your location by searching 7,342 cities and towns.
+- **Time travel.** Jump to any date, step by minutes, hours or days, or run time at up to a day per second in either direction.
+- **Night mode.** Turns the whole screen red so your eyes stay adapted to the dark.
+
+Tap anything for its magnitude, distance, spectral type, coordinates and its next rise, transit and set.
+
+## Accuracy
+
+The Sun, Moon and planets come from Astronomy Engine, which uses VSOP87 for the planets and a full lunar theory for the Moon. It agrees with NASA JPL Horizons to about an arcminute. Positions include light travel time, aberration, precession, nutation and parallax from your own spot on Earth, which moves the Moon by up to a degree.
+
+The engine's 72 tests check it against published events. A few of them:
+
+- The Sun's declination at the June 2026 solstice equals the obliquity (23.44°), at the USNO solstice time.
+- The Moon sits centred on the Sun at the 12 August 2026 total eclipse, from NASA's eclipse catalogue.
+- Sunrise in San Jose on 21 December 2026 comes at 07:19 PST, within 3 minutes of the USNO tables.
+- The Perseid, Geminid and Quadrantid peaks for 2026 land on the dates in the IMO meteor shower calendar.
+- Arcturus moves −0.0555° in declination per century, from its Hipparcos proper motion.
+
+## How it's built
+
+The project has three modules. `core` is plain Kotlin with no Android code: catalogues, astronomy, the stereographic projection, the renderer, search and object details. The renderer draws through a small `Painter` interface, so the same code runs on the phone and on a desktop JVM.
+
+`app` is the Android app. A custom `View` implements `Painter` with Canvas, Jetpack Compose draws the controls, and the rotation sensor drives Point mode. It needs no Google Play services. `desktop` renders test scenes to PNG files with Java2D, so CI can show what a rendering change looks like without a phone.
+
+GitHub Actions runs the engine tests, builds the APK, starts the app on an Android emulator and saves screenshots on every push. The sky data is built from the source catalogues by a Python script in the repo.
+
+## Limits
+
+- **No real phone yet.** So far the app has run on an emulator in CI, not on a physical phone, so Point mode hasn't been tried with real hardware sensors.
+- **First version.** Skyglass is at 0.1.0 and still changing. The code and build steps are on GitHub.
+
+## Credits
+
+The code is MIT licensed. Star data comes from the HYG database by David Nash, deep sky objects from OpenNGC by Mattia Verga, constellation figures and the Milky Way from d3-celestial by Olaf Frohn, cities from Natural Earth, and planet positions from Astronomy Engine by Don Cross.

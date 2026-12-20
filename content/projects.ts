@@ -115,6 +115,23 @@ export const PROJECTS: Project[] = [
     hasCaseStudy: true,
   },
   {
+    slug: "skyglass",
+    title: "Skyglass",
+    oneLiner:
+      "Free, offline night sky app for Android: 41,487 stars, all 88 constellations, planets, eclipses and meteor showers, tested against USNO, NASA and IMO published times.",
+    tags: ["Kotlin", "Jetpack Compose", "Android", "GitHub Actions"],
+    links: [
+      { label: "Case study", href: "/projects/skyglass/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/Skyglass", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/skyglass-cover",
+      alt: "Skyglass cover graphic: a phone outline showing a small constellation of linked stars",
+    },
+    hasCaseStudy: true,
+  },
+  {
     slug: "wd-internship-2026",
     title: "Enterprise HAMR Simulator",
     oneLiner:
