@@ -1,37 +1,56 @@
 import MetricTile from "@/components/ui/MetricTile";
+import Picture from "@/components/ui/Picture";
 
 Skyglass is a free, open-source planetarium for Android. Hold your phone up and it shows the stars, planets and constellations in that part of the sky, for where you are and the current time, or any other time you pick. It runs offline, has no ads or accounts, and doesn't ask for internet access.
 
-Positions come from a full astronomy engine, and the tests check it against times that observatories publish.
+Positions come from a full astronomy engine, and the tests check it against times that observatories publish. The screenshots above come from an Android 14 emulator; the test suite takes them on every push.
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
   <MetricTile value="41,487" label="stars down to magnitude 8, from the HYG catalogue" />
   <MetricTile value="88" label="constellations, with figures and optional IAU boundaries" />
   <MetricTile value="541" label="galaxies, clusters and nebulae, including all 110 Messier objects" />
-  <MetricTile value="72" label="engine tests, many against USNO, NASA and IMO published times" />
+  <MetricTile value="85" label="engine tests, many against USNO, NASA and IMO published times, plus 9 on an emulator" />
 </section>
 
 ## What it does
 
-- **Stars.** Coloured by temperature, with IAU names and Bayer letters as you zoom in. Each star's proper motion is applied for the date you're viewing.
-- **Solar System.** The Sun, the Moon with its real phase and lit side, the eight planets and Pluto. Saturn's rings tilt the way they really do, and Jupiter's four large moons appear when you zoom in.
-- **The sky itself.** The Milky Way band, twilight and daytime colours that follow the Sun, moonlight, a light pollution setting from Bortle 1 to 9, dimming near the horizon and atmospheric refraction.
-- **Tonight.** When each planet rises, peaks and sets, and the best time to see it. A list of coming events: Moon phases, solar and lunar eclipses, equinoxes and solstices, oppositions, conjunctions, the Moon passing planets and meteor shower peaks.
+- **Stars.** Coloured by temperature, with IAU names and Bayer letters as you zoom in. Each star's proper motion is applied for the date you're viewing, along with aberration and refraction.
+- **Solar System.** The Sun, the Moon and the planets, drawn as shaded globes when you zoom in. The Moon shows its real phase, libration and earthshine. Saturn's rings tilt the way they really do, Jupiter's belts and Red Spot turn with the planet, and its four large moons appear at high zoom.
+- **Eclipses.** The Moon turns copper red in Earth's shadow. During a total solar eclipse the sky darkens, stars come out and the corona appears.
+- **Deep sky.** Galaxies, clusters and nebulae drawn at their real size and orientation, the way they look in a telescope. They fade in twilight and moonlight.
+- **The sky itself.** The Milky Way with its dust lanes, twilight and daytime colours that follow the Sun, moonlight, a light pollution setting from Bortle 1 to 9, and dimming near the horizon. Pick a landscape: forest, mountains, ocean, desert, city or see-through ground.
+- **Tonight.** Sunset, full darkness, moonrise and moonset, and which planets you can see and when. It also lists the next two months of events, such as eclipses, oppositions, close pairings and meteor shower peaks, in the observing site's own time zone.
 - **Point at the sky.** The view follows your phone through its rotation sensor, corrected from magnetic to true north.
 - **Search.** Type a name ("Vega"), a Bayer letter ("alpha cen") or a catalogue number ("M31", "NGC 7000") and the view swings to it. You can also set your location by searching 7,342 cities and towns.
 - **Time travel.** Jump to any date, step by minutes, hours or days, or run time at up to a day per second in either direction.
+- **Equipment circles.** See what fits in binoculars, a finder or a telescope eyepiece.
 - **Night mode.** Turns the whole screen red so your eyes stay adapted to the dark.
+- **Share.** Save the current view as a picture with the date, time and place.
 
 Tap anything for its magnitude, distance, spectral type, coordinates and its next rise, transit and set.
+
+<figure className="my-8">
+<Picture
+  src="/images/projects/skyglass/engine"
+  alt="Four close-ups drawn by the Skyglass engine: the Orion Nebula, the Andromeda Galaxy with M32 and M110, the total lunar eclipse of 3 March 2026, and the total solar eclipse of 12 August 2026 seen from Spain"
+  width={1648}
+  height={400}
+  widths={[640, 960, 1648]}
+  sizes="(min-width: 1120px) 1072px, 100vw"
+  className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
+/>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The Orion Nebula, the Andromeda Galaxy, the 3 March 2026 lunar eclipse and the 12 August 2026 solar eclipse from Spain. The engine draws these on a desktop with the same code the phone runs. None of it is a photograph.</figcaption>
+</figure>
 
 ## Accuracy
 
 The Sun, Moon and planets come from Astronomy Engine, which uses VSOP87 for the planets and a full lunar theory for the Moon. It agrees with NASA JPL Horizons to about an arcminute. Positions include light travel time, aberration, precession, nutation and parallax from your own spot on Earth, which moves the Moon by up to a degree.
 
-The engine's 72 tests check it against published events. A few of them:
+The engine's 85 tests check it against published events. A few of them:
 
 - The Sun's declination at the June 2026 solstice equals the obliquity (23.44°), at the USNO solstice time.
 - The Moon sits centred on the Sun at the 12 August 2026 total eclipse, from NASA's eclipse catalogue.
+- The contacts of the 3 March 2026 lunar eclipse land within 2 minutes of NASA's times, with umbral magnitude 1.15.
 - Sunrise in San Jose on 21 December 2026 comes at 07:19 PST, within 3 minutes of the USNO tables.
 - The Perseid, Geminid and Quadrantid peaks for 2026 land on the dates in the IMO meteor shower calendar.
 - Arcturus moves −0.0555° in declination per century, from its Hipparcos proper motion.
@@ -42,7 +61,7 @@ The project has three modules. `core` is plain Kotlin with no Android code: cata
 
 `app` is the Android app. A custom `View` implements `Painter` with Canvas, Jetpack Compose draws the controls, and the rotation sensor drives Point mode. It needs no Google Play services. `desktop` renders test scenes to PNG files with Java2D, so CI can show what a rendering change looks like without a phone.
 
-GitHub Actions runs the engine tests, builds the APK, starts the app on an Android emulator and saves screenshots on every push. The sky data is built from the source catalogues by a Python script in the repo.
+GitHub Actions runs the engine tests, builds the APK, starts the app on an Android 14 emulator and saves screenshots on every push. The sky data is built from the source catalogues by a Python script in the repo.
 
 ## Limits
 

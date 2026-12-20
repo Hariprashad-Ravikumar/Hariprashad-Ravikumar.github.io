@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/skyglass-cover",
-      alt: "Skyglass cover graphic: a phone outline showing a small constellation of linked stars",
+      alt: "Four Skyglass screenshots from an Android 14 emulator: Orion over San Jose, the summer Milky Way, red night mode, and the Moon with its details card",
     },
     hasCaseStudy: true,
   },
