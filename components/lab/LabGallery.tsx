@@ -48,7 +48,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 export default function LabGallery() {
   const theme = useSiteTheme();
   const spark = theme === "light" ? "#0066cc" : "#2997ff";
-  const [chosen, setChosen] = useState<BgKind>("particles");
+  const [chosen, setChosen] = useState<BgKind>("threads");
 
   useEffect(() => {
     try {

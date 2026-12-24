@@ -29,8 +29,8 @@ function Scene({ kind, light, small }: { kind: BgKind; light: boolean; small: bo
           particleCount={small ? 90 : 180}
           particleSpread={12}
           speed={0.05}
-          particleColors={light ? ["#0066cc", "#4d8fd9", "#1d1d1f"] : ["#ffffff", "#2997ff", "#a9c9ff"]}
-          particleBaseSize={small ? 70 : 90}
+          particleColors={light ? ["#0058b0", "#2f6fbf", "#1d1d1f"] : ["#ffffff", "#2997ff", "#a9c9ff"]}
+          particleBaseSize={light ? (small ? 95 : 120) : small ? 70 : 90}
           alphaParticles
           moveParticlesOnHover={!small}
           particleHoverFactor={0.4}
@@ -39,7 +39,7 @@ function Scene({ kind, light, small }: { kind: BgKind; light: boolean; small: bo
           clickBurst={false}
           lightMode={light}
           pixelRatio={dpr}
-          opacity={light ? 0.75 : 0.85}
+          opacity={light ? 1 : 0.85}
         />
       );
     case "dotgrid":
@@ -74,13 +74,15 @@ function Scene({ kind, light, small }: { kind: BgKind; light: boolean; small: bo
     case "threads":
       return (
         <Threads
-          color={light ? "#0066cc" : "#2997ff"}
-          lineCount={small ? 50 : 80}
-          amplitude={1.2}
-          speed={0.4}
-          brightness={light ? 1 : 1.2}
+          color={light ? "#4d6f99" : "#2997ff"}
+          accentColor={light ? "#0066cc" : "#8cc4ff"}
+          lineCount={small ? 45 : 80}
+          amplitude={1.1}
+          distance={0.35}
+          speed={0.35}
+          brightness={light ? 0.9 : 1.15}
           enableMouseInteraction={!small}
-          opacity={light ? 0.55 : 0.7}
+          opacity={light ? 0.5 : 0.65}
         />
       );
     case "galaxy":

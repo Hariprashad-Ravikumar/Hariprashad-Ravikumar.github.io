@@ -16,9 +16,9 @@ import { useSiteTheme } from "./hooks";
 export const BG_KEY = "lab-bg";
 const BG_KINDS: BgKind[] = ["particles", "dotgrid", "silk", "threads", "galaxy"];
 
-/** The background picked on the preview page, or Particles by default. */
+/** The background picked on the preview page, or Threads (Hari's pick) by default. */
 function useChosenBackground(): BgKind {
-  const [kind, setKind] = useState<BgKind>("particles");
+  const [kind, setKind] = useState<BgKind>("threads");
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(BG_KEY) as BgKind | null;
@@ -88,16 +88,19 @@ export default function HeroLab() {
         <div className="relative mt-6">
           {/* Holds the line's height while it types, so nothing below moves. */}
           <p aria-hidden="true" className="text-h3 invisible font-medium">{TAGLINE}</p>
-          <TextType
-            as="p"
-            text={TAGLINE}
-            loop={false}
-            typingSpeed={28}
-            initialDelay={900}
-            cursorStyle="bar"
-            hideCursorWhileTyping={false}
-            className="text-h3 absolute inset-0 font-medium text-[var(--ink-900)]"
-          />
+          {/* TextType sets its own `relative`, so the overlay is a wrapper. */}
+          <div className="absolute inset-0">
+            <TextType
+              as="p"
+              text={TAGLINE}
+              loop={false}
+              typingSpeed={28}
+              initialDelay={900}
+              cursorStyle="bar"
+              hideCursorWhileTyping={false}
+              className="text-h3 font-medium text-[var(--ink-900)]"
+            />
+          </div>
         </div>
 
         <p className="text-body prose-measure mt-6 text-[var(--ink-700)]">
