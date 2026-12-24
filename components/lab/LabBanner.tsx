@@ -7,9 +7,9 @@ import { readCursor, saveCursor, type CursorKind } from "./LabCursor";
 
 const PAGES = [
   { href: "/lab/", label: "Parts" },
-  { href: "/lab/home/", label: "Home" },
-  { href: "/lab/projects/", label: "Projects" },
-  { href: "/lab/research/", label: "Research" },
+  { href: "/", label: "Home" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/research/", label: "Research" },
 ];
 
 const CURSORS: { kind: CursorKind; label: string }[] = [
@@ -42,9 +42,9 @@ export default function LabBanner() {
   return (
     <div className="mx-auto mt-4 w-full max-w-[1080px] px-5 sm:px-6">
       <div className="material-surface flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--r-md)] px-4 py-3 text-sm">
-        <span className="font-semibold text-[var(--ink-900)]">Design preview</span>
-        <span className="text-[var(--ink-500)]">Hidden from search. The live site has not changed.</span>
-        <nav aria-label="Preview pages" className="flex flex-wrap gap-1">
+        <span className="font-semibold text-[var(--ink-900)]">Parts</span>
+        <span className="text-[var(--ink-500)]">Hidden from search. The cursor you pick here also applies to the site in this browser.</span>
+        <nav aria-label="Pages" className="flex flex-wrap gap-1">
           {PAGES.map((page) => {
             const active = pathname === page.href || pathname === page.href.slice(0, -1);
             return (

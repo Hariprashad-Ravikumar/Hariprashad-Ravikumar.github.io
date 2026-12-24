@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Picture from "@/components/ui/Picture";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { LinkButton } from "@/components/ui/Button";
@@ -10,25 +10,8 @@ import RotatingText from "@/components/rb/RotatingText";
 import TextType from "@/components/rb/TextType";
 import Magnet from "@/components/rb/Magnet";
 import ClickSpark from "@/components/rb/ClickSpark";
-import HeroBackground, { type BgKind } from "./HeroBackground";
+import HeroBackground from "./HeroBackground";
 import { useSiteTheme } from "./hooks";
-
-export const BG_KEY = "lab-bg";
-const BG_KINDS: BgKind[] = ["particles", "dotgrid", "silk", "threads", "galaxy"];
-
-/** The background picked on the preview page, or Threads (Hari's pick) by default. */
-function useChosenBackground(): BgKind {
-  const [kind, setKind] = useState<BgKind>("threads");
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(BG_KEY) as BgKind | null;
-      if (saved && BG_KINDS.includes(saved)) setKind(saved);
-    } catch {
-      /* Storage blocked: keep the default. */
-    }
-  }, []);
-  return kind;
-}
 
 const TAGLINE = "Computational physicist. I build ML and simulation software.";
 const ROLES = ["Physics PhD", "Applied AI", "ML engineering", "Physics PhD"];
@@ -53,17 +36,18 @@ function LivelyButton({ children, spark }: { children: ReactNode; spark: string 
 }
 
 /**
- * The home page's top section with the React Bits look (preview only).
- * Same words, links and photo as the live version; only the motion differs.
+ * The home page's top section with the React Bits look: Threads behind the
+ * name, the name blurring in, a role line that turns once, a typed tagline,
+ * and buttons that lean toward the pointer. Same words, links and photo as
+ * before; only the motion differs.
  */
 export default function HeroLab() {
-  const background = useChosenBackground();
   const theme = useSiteTheme();
   const spark = theme === "light" ? "#0066cc" : "#2997ff";
 
   return (
     <section className="relative isolate grid scroll-mt-20 grid-cols-1 items-center gap-10 py-12 !pb-6 md:grid-cols-[3fr_2fr] md:py-20 md:!pb-8">
-      <HeroBackground kind={background} className="-top-24" />
+      <HeroBackground kind="threads" className="-top-24" />
 
       <div>
         <BlurText

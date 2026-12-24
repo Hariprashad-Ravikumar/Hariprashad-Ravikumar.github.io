@@ -3,6 +3,7 @@ import Nav from "@/components/layout/Nav";
 import { getBuildInfo } from "@/lib/build-info";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
+import LabCursor from "@/components/lab/LabCursor";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { EDUCATION } from "@/content/resume";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
@@ -107,6 +108,8 @@ export default function RootLayout({
           <main id="main" tabIndex={-1} data-ai-content className="flex-1 focus:outline-none">{children}</main>
         </PageTransition>
         <Footer />
+        {/* Soft cursor glow: mouse and trackpad only, off for reduced motion. */}
+        <LabCursor />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNHPM3N7SY" />
         <script
           // eslint-disable-next-line react/no-danger

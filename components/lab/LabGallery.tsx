@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import BlurText from "@/components/rb/BlurText";
 import RotatingText from "@/components/rb/RotatingText";
 import TextType from "@/components/rb/TextType";
@@ -10,14 +10,13 @@ import Magnet from "@/components/rb/Magnet";
 import ClickSpark from "@/components/rb/ClickSpark";
 import HeroBackground, { BG_LABELS, type BgKind } from "./HeroBackground";
 import MetricTile from "@/components/ui/MetricTile";
-import { BG_KEY } from "./HeroLab";
 import { useSiteTheme } from "./hooks";
 
 const HOME_CHOICES: { kind: BgKind; note: string }[] = [
+  { kind: "threads", note: "Fine flowing lines, like field lines. This one is on the home page." },
   { kind: "particles", note: "A quiet starfield that drifts and leans away from the pointer." },
   { kind: "dotgrid", note: "A grid of dots that light up near the pointer." },
   { kind: "silk", note: "Soft moving fabric, the calmest of the four." },
-  { kind: "threads", note: "Fine flowing lines, like field lines." },
 ];
 
 function Tile({ kind, title, note, action }: { kind: BgKind; title: string; note: string; action?: ReactNode }) {
@@ -48,32 +47,12 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 export default function LabGallery() {
   const theme = useSiteTheme();
   const spark = theme === "light" ? "#0066cc" : "#2997ff";
-  const [chosen, setChosen] = useState<BgKind>("threads");
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(BG_KEY) as BgKind | null;
-      if (saved && saved in BG_LABELS) setChosen(saved);
-    } catch {
-      /* Storage blocked: keep the default. */
-    }
-  }, []);
-
-  const choose = (kind: BgKind) => {
-    setChosen(kind);
-    try {
-      window.localStorage.setItem(BG_KEY, kind);
-    } catch {
-      /* Storage blocked: the choice lasts for this page only. */
-    }
-  };
-
   return (
     <div className="flex flex-col gap-14 pb-20">
       <section>
         <h2 className="text-h2 text-[var(--ink-900)]">Home page background</h2>
         <p className="text-body mt-2 max-w-2xl text-[var(--ink-500)]">
-          Pick one and open the Home preview to see it behind your name. Your pick is saved in this browser.
+          Threads is the one behind your name on the home page. The other three are here to compare.
         </p>
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {HOME_CHOICES.map(({ kind, note }) => (
@@ -83,18 +62,9 @@ export default function LabGallery() {
               title={BG_LABELS[kind]}
               note={note}
               action={
-                <button
-                  type="button"
-                  onClick={() => choose(kind)}
-                  aria-pressed={chosen === kind}
-                  className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold transition-colors ${
-                    chosen === kind
-                      ? "bg-[var(--cta-bg)] text-[var(--cta-fg)]"
-                      : "border border-[var(--line)] text-[var(--ink-700)] hover:bg-[var(--surface-50)]"
-                  }`}
-                >
-                  {chosen === kind ? "On Home" : "Use on Home"}
-                </button>
+                kind === "threads" ? (
+                  <span className="shrink-0 rounded-full bg-[var(--cta-bg)] px-3 py-1 text-sm font-semibold text-[var(--cta-fg)]">On Home</span>
+                ) : undefined
               }
             />
           ))}
