@@ -258,8 +258,11 @@ function EmailSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
                   <p className="text-small text-[var(--ink-500)]">
                     Quick check that you&rsquo;re human, then the address appears here.
                   </p>
-                  <div className="mt-4 overflow-hidden rounded-[10px]">
-                    <div ref={widgetRef} className="min-h-[65px] w-full [&_iframe]:block" />
+                  {/* The check draws its own square 1px border. Rounding it here
+                      used to cut that border at the corners, so the widget sits
+                      1px past each edge and this box draws the border instead. */}
+                  <div className="mt-4 overflow-hidden rounded-[10px] border border-[var(--line)]">
+                    <div ref={widgetRef} className="-m-px min-h-[65px] [&_iframe]:block" />
                   </div>
                   {status === "loading" && (
                     <p className="text-small mt-2 text-[var(--ink-500)]" aria-live="polite">
