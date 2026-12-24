@@ -93,9 +93,9 @@ export type Thesis = {
 
 export const PHD_THESIS: Thesis = {
   citation:
-    "Ravikumar, H. (2026). Dependence of the Sivers TMD Shift on Quark Longitudinal Momentum Fraction x from Lattice QCD. PhD dissertation, Department of Physics, New Mexico State University.",
+    "Ravikumar, H. (2026). Dependence of the Sivers TMD Shift on Quark Longitudinal Momentum Fraction x from Lattice QCD. PhD dissertation, Department of Physics, New Mexico State University. ProQuest Dissertations & Theses, Order No. 33030427.",
   summary:
-    "A lattice QCD calculation of how the Sivers shift, the average sideways momentum of quarks in a transversely polarized nucleon, depends on the quark momentum fraction x. Symbolic regression (PySR) and a global fit carry the results to the light-cone limit.",
+    "A lattice QCD calculation of how the isovector (u−d) Sivers shift depends on the quark momentum fraction x, using 2+1 flavors of clover-improved Wilson fermions at a lattice spacing of 0.11403 fm and a pion mass of 317 MeV. PySR symbolic regression and a global fit carry the results to the light-cone limit. At |bT| = 0.34 fm, the x-weighted Sivers shift for SIDIS and Drell-Yan is about 0.006 to 0.011 GeV for 0.3 ≤ x ≤ 0.4. For 0.34 ≤ |bT| ≤ 0.94 fm, it is close to, but not exactly, a product of a function of x and a function of |bT|, 6 to 8% away from the best factorized form.",
   advisor: "Advisor: Michael G. Engelhardt.",
   keywords: [
     "Lattice QCD",
@@ -104,8 +104,8 @@ export const PHD_THESIS: Thesis = {
     "Parton distribution functions",
     "Symbolic regression",
   ],
-  // TODO(hari): add the ProQuest link once the dissertation is published there.
-  availability: "Forthcoming on ProQuest Dissertations & Theses.",
+  href: "https://www.proquest.com/docview/3434597598",
+  linkLabel: "ProQuest",
 };
 
 export const MASTERS_THESIS: Thesis = {

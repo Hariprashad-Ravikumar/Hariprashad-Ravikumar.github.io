@@ -62,7 +62,7 @@ export function llmsBody(): string {
       : []),
     "## Theses",
     "",
-    `- PhD dissertation: ${PHD_THESIS.citation} ${PHD_THESIS.availability ?? ""}`.trimEnd(),
+    `- PhD dissertation: ${PHD_THESIS.citation} ${PHD_THESIS.href ?? PHD_THESIS.availability ?? ""}`.trimEnd(),
     `- Master's thesis: ${MASTERS_THESIS.citation}${MASTERS_THESIS.href ? ` ${MASTERS_THESIS.href}` : ""}`,
     "",
     "## Case studies",
