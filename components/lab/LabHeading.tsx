@@ -25,8 +25,10 @@ export default function LabHeading({ text, className = "" }: { text: string; cla
   if (!rb) return <h1 className={className}>{text}</h1>;
   return (
     <h1 className={`relative ${className}`}>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="invisible">{text}</span>
+      {/* The real text, kept see-through so the page's text, search engines
+          and screen readers read it once; the letters drawn on top are only
+          the animation. */}
+      <span className="opacity-0">{text}</span>
       <span aria-hidden="true" className="absolute inset-0">
         {SplitText && (
           <SplitText text={text} tag="span" splitType="chars" effect="rise" delay={30} duration={0.8} trigger="load" textAlign="left" />

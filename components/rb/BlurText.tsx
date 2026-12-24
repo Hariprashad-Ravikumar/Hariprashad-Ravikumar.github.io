@@ -37,7 +37,9 @@ type BlurTextProps = {
   color?: string;
   fromColor?: string;
   focusOnHover?: boolean;
-  /** Site change: the element to render, so a heading can stay a heading. */
+  /** Site change: the element to render, so a heading can stay a heading.
+   *  Also a site change: the words themselves carry the text (no hidden copy),
+   *  so a heading reads once to search engines and screen readers. */
   as?: 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'div';
   style?: CSSProperties;
 };
@@ -396,7 +398,6 @@ const BlurText = ({
 
     return (
       <motion.span
-        aria-hidden="true"
         key={piece.key}
         className="inline-block will-change-[transform,filter,opacity]"
         style={style}
@@ -428,7 +429,6 @@ const BlurText = ({
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
         onClick={trigger === 'click' ? replay : undefined}
       >
-        <span className="sr-only select-none">{text}</span>
         {groups.map((indices, w) => (
           <span
             key={`word-${w}`}

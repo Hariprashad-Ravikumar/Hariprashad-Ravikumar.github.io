@@ -36,9 +36,9 @@ export default function MetricValue({ value, className = "" }: { value: string; 
   if (!parts) return <span className={className}>{value}</span>;
   return (
     <span className={`relative inline-block ${className}`}>
-      <span className="sr-only">{value}</span>
-      {/* Holds the width so nothing shifts while the count runs. */}
-      <span aria-hidden="true" className="invisible">{value}</span>
+      {/* The real value, see-through, so copied text and screen readers get it
+          once; it also holds the width so nothing shifts during the count. */}
+      <span className="opacity-0">{value}</span>
       <span aria-hidden="true" className="absolute inset-0 whitespace-nowrap">
         {CountUp && (
           <CountUp
