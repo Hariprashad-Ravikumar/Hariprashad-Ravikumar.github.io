@@ -22,7 +22,17 @@ const CURSORS: { kind: CursorKind; label: string }[] = [
 export default function LabBanner() {
   const pathname = usePathname();
   const [cursor, setCursor] = useState<CursorKind>("glow");
-  useEffect(() => setCursor(readCursor()), []);
+  const [noWebGL, setNoWebGL] = useState(false);
+  useEffect(() => {
+    setCursor(readCursor());
+    // The backgrounds and the glow cursor need WebGL; say so when it's off.
+    try {
+      const canvas = document.createElement("canvas");
+      setNoWebGL(!(canvas.getContext("webgl2") || canvas.getContext("webgl")));
+    } catch {
+      setNoWebGL(true);
+    }
+  }, []);
 
   const pick = (kind: CursorKind) => {
     setCursor(kind);
@@ -68,6 +78,11 @@ export default function LabBanner() {
             </button>
           ))}
         </div>
+        {noWebGL && (
+          <p role="status" className="w-full text-[var(--ink-700)]">
+            This browser has 3D graphics (WebGL) turned off, so the moving backgrounds and the glow cursor can&rsquo;t show here.
+          </p>
+        )}
       </div>
     </div>
   );
