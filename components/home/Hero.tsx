@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Picture from "@/components/ui/Picture";
 import SocialLinks from "@/components/ui/SocialLinks";
@@ -9,6 +9,11 @@ import { LinkButton } from "@/components/ui/Button";
 import { METRICS } from "@/content/metrics";
 import Section from "@/components/layout/Section";
 import { sectionRevealTransition, sectionRevealVariants, sectionStaggerContainer } from "@/lib/motion";
+import { useLabFlags } from "@/components/lab/LabFlags";
+
+// The React Bits version shown only on the preview pages (/lab/). Its code is
+// a separate download that the live home page never asks for.
+const HeroLab = dynamic(() => import("@/components/lab/HeroLab"));
 
 const TAGLINE = "Computational physicist. I build ML and simulation software.";
 
@@ -24,6 +29,8 @@ const heroImageVariants = {
 
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement | null>(null);
+  const { rb } = useLabFlags();
+  if (rb) return <HeroLab />;
 
   return (
     <Section className="grid grid-cols-1 items-center gap-10 !pb-6 md:grid-cols-[3fr_2fr] md:!pb-8">

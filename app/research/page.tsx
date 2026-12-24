@@ -8,6 +8,8 @@ import FigureCluster from "@/components/media/FigureCluster";
 import Reveal from "@/components/ui/Reveal";
 import { METRICS } from "@/content/metrics";
 import { buildMetadata } from "@/lib/seo";
+import LabHeading from "@/components/lab/LabHeading";
+import LabBackdrop from "@/components/lab/LabBackdrop";
 
 export const metadata = buildMetadata({
   title: "Research | Lattice QCD, HPC & Physics-Informed ML",
@@ -54,11 +56,14 @@ export default function ResearchPage() {
     <Container>
       <PageJsonLd type="CollectionPage" name={"Research"} description={String(metadata.description)} path={"/research/"} />
       <div className="py-10 md:py-14">
-        <h1 className="text-h1 text-[var(--ink-900)]">Research</h1>
-        <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
-          I use GPU-accelerated HPC and machine learning to get physics out of quantum field
-          theory simulations that produce terabytes of noisy data.
-        </p>
+        <div className="relative isolate">
+          <LabBackdrop kind="galaxy" className="-top-32 -bottom-10" />
+          <LabHeading text="Research" className="text-h1 text-[var(--ink-900)]" />
+          <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
+            I use GPU-accelerated HPC and machine learning to get physics out of quantum field
+            theory simulations that produce terabytes of noisy data.
+          </p>
+        </div>
 
 
         <Reveal as="div" className="mt-6 flex max-w-3xl flex-col gap-4">

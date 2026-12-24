@@ -6,6 +6,7 @@ import { PROJECTS } from "@/content/projects";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import GitHubActivity from "@/components/content/GitHubActivity";
 import { getAchievements, getContributions } from "@/lib/github";
+import LabHeading from "@/components/lab/LabHeading";
 
 export const metadata = buildMetadata({
   title: "Projects | Simulation, ML & Scientific Software",
@@ -73,7 +74,7 @@ export default function ProjectsPage() {
       <PageJsonLd type="CollectionPage" name={"Projects"} description={String(metadata.description)} path={"/projects/"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROJECTS_JSON_LD).replace(/</g, "\\u003c") }} />
       <div className="py-10 md:py-14">
-        <h1 className="text-h1 text-[var(--ink-900)]">Projects</h1>
+        <LabHeading text="Projects" className="text-h1 text-[var(--ink-900)]" />
         <p className="text-body prose-measure mt-3 text-[var(--ink-500)]">
           Simulation software, ML systems and research tools I have built. Cards with a case study open the full write-up.
         </p>

@@ -941,3 +941,9 @@ a:focus-visible .gs-wordmark.gs-underline::after {
 a:has(.gs-wordmark) {
   text-decoration-line: none !important;
 }
+
+/* Preview pages (/lab/): React Bits backgrounds fade in once loaded. */
+@keyframes lab-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

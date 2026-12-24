@@ -8,6 +8,11 @@ import ProjectCover from "@/components/media/ProjectCover";
 import type { Project } from "@/content/projects";
 import { GitHubIcon, GoogleCloudIcon, HuggingFaceIcon, LinkedInIcon, type IconKey } from "@/components/ui/brand-icons";
 import { springPress } from "@/lib/springs";
+import { useLabFlags } from "@/components/lab/LabFlags";
+import { useLazyComponent, useSiteTheme } from "@/components/lab/hooks";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
+
+type RBCardProps = { className?: string; style?: CSSProperties; children?: ReactNode; theme?: "dark" | "light"; spotlightColor?: string; intensity?: number; spotlightSize?: number; borderGlow?: number };
 
 const MotionLink = motion.create(Link);
 
@@ -18,13 +23,44 @@ const LINK_ICONS: Partial<Record<IconKey, typeof GitHubIcon>> = {
   huggingface: HuggingFaceIcon,
 };
 
+/** The card's frame: today's glow on live pages, React Bits SpotlightCard on preview pages. */
+function CardShell({
+  RBCard,
+  theme,
+  className,
+  children,
+}: {
+  RBCard: ComponentType<RBCardProps> | null;
+  theme: "dark" | "light" | null;
+  className: string;
+  children: ReactNode;
+}) {
+  if (!RBCard) return <SpotlightCard className={className}>{children}</SpotlightCard>;
+  return (
+    <RBCard
+      className={`${className} rounded-[var(--r-md)]! p-0! focus-within:ring-2 focus-within:ring-[var(--brand-500)]`}
+      theme={theme ?? "dark"}
+      spotlightColor={theme === "light" ? "rgba(0, 102, 204, 0.18)" : "rgba(41, 151, 255, 0.22)"}
+      intensity={0.9}
+      spotlightSize={320}
+      borderGlow={0.8}
+      style={{ "--spotlight-card-surface": "var(--glass-surface-bg)", "--spotlight-card-border": "var(--glass-surface-border)" } as CSSProperties}
+    >
+      {children}
+    </RBCard>
+  );
+}
+
 export default function ProjectCard({ project }: { project: Project }) {
   const caseStudyHref = project.hasCaseStudy ? `/projects/${project.slug}/` : null;
 
+  const { rb } = useLabFlags();
+  const theme = useSiteTheme();
+  // Preview pages only: the React Bits SpotlightCard glow, loaded on demand.
+  const RBCard = useLazyComponent<RBCardProps>(rb, () => import("@/components/rb/RBSpotlightCard"));
+  const cardClass = `relative flex h-full flex-col overflow-hidden ${caseStudyHref ? "cursor-pointer" : ""}`;
   return (
-    <SpotlightCard
-      className={`relative flex h-full flex-col overflow-hidden ${caseStudyHref ? "cursor-pointer" : ""}`}
-    >
+    <CardShell RBCard={rb ? RBCard : null} theme={theme} className={cardClass}>
       {caseStudyHref && (
         <Link
           href={caseStudyHref}
@@ -82,6 +118,6 @@ export default function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </div>
-    </SpotlightCard>
+    </CardShell>
   );
 }
