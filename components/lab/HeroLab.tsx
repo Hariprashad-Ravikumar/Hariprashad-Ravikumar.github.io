@@ -66,7 +66,7 @@ export default function HeroLab() {
             rotationInterval={2200}
             staggerDuration={0.02}
             effect="slide"
-            mainClassName="inline-flex overflow-hidden"
+            mainClassName="inline-flex overflow-hidden pb-[0.14em] -mb-[0.14em]"
           />
         </p>
         <div className="relative mt-6">
