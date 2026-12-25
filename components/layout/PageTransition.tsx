@@ -12,7 +12,7 @@ import { useMotionV2 } from "@/components/lab/hooks";
 
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  // Motion v2 preview: the old page leaves at once and only the new page
+  // Shared motion (Dec 25): the old page leaves at once and only the new page
   // fades in, so a click never waits on an exit animation.
   const v2 = useMotionV2();
 

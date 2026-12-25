@@ -110,7 +110,7 @@ function Scene({ kind, light, small, calm = 1, v2 = false }: { kind: BgKind; lig
 }
 
 /**
- * Motion v2 preview: the background moves for about 5 s after it appears,
+ * Shared motion (Dec 25): the background moves for about 5 s after it appears,
  * then slows to a stop over 1.5 s (it still answers the mouse on desktop).
  * Nothing on the page then moves on its own for longer than 5 s, which saves
  * battery on phones and suits people who find constant motion distracting.

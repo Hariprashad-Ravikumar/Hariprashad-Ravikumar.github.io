@@ -72,7 +72,7 @@ export default function LabCursor() {
     <div aria-hidden="true" className="motion-canvas pointer-events-none fixed inset-0 z-[70]">
       <GlowCursor
         key={`${theme}-${v2 ? "v2" : "v1"}`}
-        // Motion v2 preview: drawn at 1x, which looks the same for a soft
+        // Shared motion (Dec 25): drawn at 1x, which looks the same for a soft
         // glow and costs far less on laptops with built-in graphics.
         maxDevicePixelRatio={v2 ? 1 : 2}
         theme={theme}

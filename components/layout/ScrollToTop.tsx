@@ -29,12 +29,10 @@ export default function ScrollToTop() {
     if (window.location.hash) return;
     const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     toTop();
-    // Motion v2 preview: the link that was clicked is gone with the old page,
-    // so keyboard and screen reader focus would fall back to the top of the
-    // document. Put it on the new page's content instead (no scroll jump).
-    if (document.documentElement.dataset.motion === "v2") {
-      document.getElementById("main")?.focus({ preventScroll: true });
-    }
+    // The link that was clicked is gone with the old page, so keyboard and
+    // screen reader focus would fall back to the top of the document. Put it
+    // on the new page's content instead (no scroll jump).
+    document.getElementById("main")?.focus({ preventScroll: true });
     const id = requestAnimationFrame(toTop);
     return () => cancelAnimationFrame(id);
   }, []);

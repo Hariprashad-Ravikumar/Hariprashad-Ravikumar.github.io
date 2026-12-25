@@ -949,10 +949,8 @@ a:has(.gs-wordmark) {
 }
 
 /* ------------------------------------------------------------------
-   Motion v2 preview. Everything below applies only when <html> carries
-   data-motion="v2" (set by ?motion=v2, see MOTION_SCRIPT in app/layout.tsx),
-   so the live look stays as it is until this is switched on for everyone.
-   One motion language for every page:
+   One motion language for every page (live since Dec 25, 2026; the design
+   before it is saved on the branch design-before-motion-v2-2026-12-25):
    - every page title rises in word by word, once (CSS only, the text is in
      the HTML and readable with no JavaScript);
    - the line under a title fades in just after it;
@@ -970,59 +968,52 @@ a:has(.gs-wordmark) {
 .rise-word {
   display: inline-block;
 }
-html[data-motion="v2"] .rise-word {
+.rise-word {
   animation: v2-rise 560ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
   animation-delay: calc(min(var(--i, 0), 8) * 45ms);
 }
-html[data-motion="v2"] .rise-after {
+.rise-after {
   animation: v2-fade 480ms ease-out both;
   animation-delay: var(--rise-after-delay, 200ms);
 }
-/* The old letter-by-letter title (live look) is not used in the preview. */
-html:not([data-motion="v2"]) .lh-real {
-  opacity: 0;
-}
-html:not([data-motion="v2"]) .mv-real {
-  opacity: 0;
-}
-html[data-motion="v2"] .mv-real {
+.mv-real {
   font-variant-numeric: tabular-nums;
 }
 /* Cards: glow follows a mouse or trackpad. Touch screens get the press only,
    and no grey tap flash. */
-html[data-motion="v2"] .spotlight,
-html[data-motion="v2"] a {
+.spotlight,
+a {
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) and (pointer: fine) {
-  html[data-motion="v2"] .spotlight:hover::before {
+  .spotlight:hover::before {
     opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-motion="v2"] .rise-word,
-  html[data-motion="v2"] .rise-after {
+  .rise-word,
+  .rise-after {
     animation: none;
   }
 }
 @media print {
-  html[data-motion="v2"] .rise-word,
-  html[data-motion="v2"] .rise-after {
+  .rise-word,
+  .rise-after {
     animation: none;
   }
 }
 /* Windows High Contrast and other forced-colour modes: no canvases, plain
    text, and a real outline for keyboard focus. */
 @media (forced-colors: active) {
-  html[data-motion="v2"] .motion-canvas,
-  html[data-motion="v2"] .rise-word,
-  html[data-motion="v2"] .rise-after {
+  .motion-canvas,
+  .rise-word,
+  .rise-after {
     animation: none;
   }
-  html[data-motion="v2"] .motion-canvas {
+  .motion-canvas {
     display: none;
   }
-  html[data-motion="v2"] :focus-visible {
+  :focus-visible {
     outline: 2px solid CanvasText;
     outline-offset: 2px;
   }

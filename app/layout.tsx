@@ -4,7 +4,6 @@ import { getBuildInfo } from "@/lib/build-info";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
 import LabCursor from "@/components/lab/LabCursor";
-import MotionPreviewBadge from "@/components/lab/MotionPreviewBadge";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { EDUCATION } from "@/content/resume";
 import { GOOGLE_SCHOLAR_URL } from "@/content/publications";
@@ -22,10 +21,6 @@ export const metadata = {
 
 // Runs before first paint so the page never flashes the wrong theme.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;var m=document.getElementById("theme-color-meta");if(m)m.setAttribute("content",t==="dark"?"#000000":"#ffffff")}catch(e){}})();`;
-
-// Motion v2 preview: ?motion=v2 turns it on for this browser (remembered),
-// ?motion=off turns it off. Visitors without it see the live look.
-const MOTION_SCRIPT = `(function(){try{var k="motion-preview",q=new URLSearchParams(location.search).get("motion");if(q==="v2")localStorage.setItem(k,"v2");else if(q==="off")localStorage.removeItem(k);if(localStorage.getItem(k)==="v2")document.documentElement.dataset.motion="v2"}catch(e){}})();`;
 
 // §11: JSON-LD Person schema.
 const PERSON_JSON_LD = {
@@ -95,10 +90,6 @@ export default function RootLayout({
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
         />
-        <script
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }}
-        />
       </head>
       <body className="flex min-h-full flex-col antialiased" suppressHydrationWarning>
         <script
@@ -119,7 +110,6 @@ export default function RootLayout({
         <Footer />
         {/* Soft cursor glow: mouse and trackpad only, off for reduced motion. */}
         <LabCursor />
-        <MotionPreviewBadge />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNHPM3N7SY" />
         <script
           // eslint-disable-next-line react/no-danger

@@ -14,7 +14,7 @@ const HeroBackground = dynamic(() => import("./HeroBackground"), { ssr: false })
 export default function LabBackdrop({ kind, className = "" }: { kind: BgKind; className?: string }) {
   const { rb } = useLabFlags();
   const v2 = useMotionV2();
-  // Motion v2 preview: inner pages have no moving background, so every page
+  // Shared motion (Dec 25): inner pages have no moving background, so every page
   // below Home shares one look. Home keeps its Threads.
   if (!rb || v2) return null;
   return <HeroBackground kind={kind} className={className} />;

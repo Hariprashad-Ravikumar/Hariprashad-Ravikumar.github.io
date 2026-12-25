@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 
 export type SiteTheme = "dark" | "light";
 
@@ -78,17 +78,12 @@ export function useLazyComponent<P>(
 }
 
 /**
- * Whether the motion v2 preview is on (html[data-motion="v2"], set before
- * first paint by ?motion=v2). False on the server and during hydration, so
- * the first client render matches the static HTML; it turns true right after.
+ * The shared motion style (once a preview behind ?motion=v2) is live for
+ * everyone since Dec 25, 2026, so this is always true, on the server too.
+ * Components still read it so the older branches are easy to find and remove.
  */
-const noSubscribe = () => () => {};
 export function useMotionV2(): boolean {
-  return useSyncExternalStore(
-    noSubscribe,
-    () => document.documentElement.dataset.motion === "v2",
-    () => false,
-  );
+  return true;
 }
 
 /** Live prefers-reduced-motion, updated if the visitor changes it. */

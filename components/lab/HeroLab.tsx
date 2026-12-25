@@ -26,7 +26,7 @@ const BIG_TEXT = {
   lineHeight: 1.04,
 } as const;
 
-// Motion v2 preview: the name is about 10.2 em wide, so 9.6% of the column
+// Shared motion (Dec 25): the name is about 10.2 em wide, so 9.6% of the column
 // width keeps it on one line at every screen size.
 const FIT_TEXT = "clamp(24px, min(6.2vw, 9.6cqi), 64px)";
 
@@ -50,7 +50,7 @@ function LivelyButton({ children, spark }: { children: ReactNode; spark: string 
 export default function HeroLab() {
   const theme = useSiteTheme();
   const spark = theme === "light" ? "#0066cc" : "#2997ff";
-  // Motion v2 preview: the name uses the same word rise as every other page
+  // Shared motion (Dec 25): the name uses the same word rise as every other page
   // title and may wrap; the role line turns in under 5 s; the tagline types
   // quickly and its cursor goes away when done; nothing moves with reduced
   // motion on; on phones the buttons come before the photo.

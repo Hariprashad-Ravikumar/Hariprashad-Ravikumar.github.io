@@ -58,7 +58,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const theme = useSiteTheme();
   const v2 = useMotionV2();
   const finePointer = useMedia("(hover: hover) and (pointer: fine)");
-  // The React Bits SpotlightCard glow, loaded on demand. Motion v2 preview:
+  // The React Bits SpotlightCard glow, loaded on demand. Shared motion (Dec 25):
   // only for a mouse or trackpad; touch screens get the plain card and its
   // press, so the glow doesn't flash each time a scroll starts on a card.
   const glow = rb && (!v2 || finePointer);

@@ -35,7 +35,7 @@ function format(n: number, p: Parts) {
 }
 
 /**
- * Motion v2 preview: the final value is on screen from the start. When at
+ * Shared motion (Dec 25): the final value is on screen from the start. When at
  * least half of it is in view, it counts once from 60% up to that value in
  * under a second. It never shows blank or 0, and print, copy and screen
  * readers get the final value. Reduced motion: no count at all.
