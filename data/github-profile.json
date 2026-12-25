@@ -1,7 +1,7 @@
 {
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "publicRepos": 36,
  "recent": [
   {
@@ -68,7 +68,7 @@
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1180248450,
+  "totalBytes": 1180599143,
   "repos": 36,
   "languages": [
    {
@@ -90,7 +90,7 @@
     "color": "#3572A5",
     "bytes": 560432,
     "repos": 9,
-    "percent": 9.9
+    "percent": 9.8
    },
    {
     "name": "Wolfram Language",
@@ -111,7 +111,7 @@
     "color": "#f1e05a",
     "bytes": 225508,
     "repos": 3,
-    "percent": 3.0
+    "percent": 2.9
    },
    {
     "name": "Kotlin",
@@ -123,9 +123,9 @@
    {
     "name": "TypeScript",
     "color": "#3178c6",
-    "bytes": 459911,
+    "bytes": 808533,
     "repos": 1,
-    "percent": 2.0
+    "percent": 2.3
    },
    {
     "name": "Cuda",
@@ -158,7 +158,7 @@
    {
     "name": "CSS",
     "color": "#663399",
-    "bytes": 32463,
+    "bytes": 34534,
     "repos": 3,
     "percent": 0.6
    },
@@ -174,7 +174,7 @@
     "color": "#fcb32c",
     "bytes": 62036,
     "repos": 1,
-    "percent": 0.3
+    "percent": 0.2
    },
    {
     "name": "Fortran",
@@ -187,8 +187,8 @@
  },
  "activity": {
   "from": "2025-12-21",
-  "to": "2026-12-24",
-  "commits": 295,
+  "to": "2026-12-25",
+  "commits": 308,
   "pullRequests": 13,
   "issues": 0,
   "reviews": 0
