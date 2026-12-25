@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import RiseText from "@/components/ui/RiseText";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import PubEntry from "@/components/content/PubEntry";
@@ -142,8 +143,8 @@ export default function PublicationsPage() {
       <PageJsonLd type="CollectionPage" name={"Publications"} description={String(metadata.description)} path={"/publications/"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([...articles, ...theses]).replace(/</g, "\\u003c") }} />
       <div className="py-10 md:py-14">
-        <h1 className="text-h1 text-[var(--ink-900)]">Publications</h1>
-        <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
+        <RiseText text="Publications" className="text-h1 text-[var(--ink-900)]" />
+        <p className="rise-after text-body mt-3 max-w-3xl text-[var(--ink-700)]">
           Peer-reviewed papers, work in progress, theses, and conference contributions.
         </p>
 

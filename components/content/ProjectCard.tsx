@@ -9,7 +9,7 @@ import type { Project } from "@/content/projects";
 import { GitHubIcon, GoogleCloudIcon, HuggingFaceIcon, LinkedInIcon, type IconKey } from "@/components/ui/brand-icons";
 import { springPress } from "@/lib/springs";
 import { useLabFlags } from "@/components/lab/LabFlags";
-import { useLazyComponent, useSiteTheme } from "@/components/lab/hooks";
+import { useLazyComponent, useMedia, useMotionV2, useSiteTheme } from "@/components/lab/hooks";
 import type { ComponentType, CSSProperties, ReactNode } from "react";
 
 type RBCardProps = { className?: string; style?: CSSProperties; children?: ReactNode; theme?: "dark" | "light"; spotlightColor?: string; intensity?: number; spotlightSize?: number; borderGlow?: number };
@@ -56,11 +56,16 @@ export default function ProjectCard({ project }: { project: Project }) {
 
   const { rb } = useLabFlags();
   const theme = useSiteTheme();
-  // Preview pages only: the React Bits SpotlightCard glow, loaded on demand.
-  const RBCard = useLazyComponent<RBCardProps>(rb, () => import("@/components/rb/RBSpotlightCard"));
+  const v2 = useMotionV2();
+  const finePointer = useMedia("(hover: hover) and (pointer: fine)");
+  // The React Bits SpotlightCard glow, loaded on demand. Motion v2 preview:
+  // only for a mouse or trackpad; touch screens get the plain card and its
+  // press, so the glow doesn't flash each time a scroll starts on a card.
+  const glow = rb && (!v2 || finePointer);
+  const RBCard = useLazyComponent<RBCardProps>(glow, () => import("@/components/rb/RBSpotlightCard"));
   const cardClass = `relative flex h-full flex-col overflow-hidden ${caseStudyHref ? "cursor-pointer" : ""}`;
   return (
-    <CardShell RBCard={rb ? RBCard : null} theme={theme} className={cardClass}>
+    <CardShell RBCard={glow ? RBCard : null} theme={theme} className={cardClass}>
       {caseStudyHref && (
         <Link
           href={caseStudyHref}

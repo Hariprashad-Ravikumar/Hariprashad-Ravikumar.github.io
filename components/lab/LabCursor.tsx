@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useAfterIdle, useMedia, useSiteTheme } from "./hooks";
+import { useAfterIdle, useMedia, useMotionV2, useSiteTheme } from "./hooks";
 
 export type CursorKind = "glow" | "target" | "none";
 export const CURSOR_KEY = "lab-cursor";
@@ -41,6 +41,7 @@ export default function LabCursor() {
   const ready = useAfterIdle();
   const finePointer = useMedia("(hover: hover) and (pointer: fine)");
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
+  const v2 = useMotionV2();
 
   useEffect(() => {
     setKind(readCursor());
@@ -68,9 +69,12 @@ export default function LabCursor() {
   }
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70]">
+    <div aria-hidden="true" className="motion-canvas pointer-events-none fixed inset-0 z-[70]">
       <GlowCursor
-        key={theme}
+        key={`${theme}-${v2 ? "v2" : "v1"}`}
+        // Motion v2 preview: drawn at 1x, which looks the same for a soft
+        // glow and costs far less on laptops with built-in graphics.
+        maxDevicePixelRatio={v2 ? 1 : 2}
         theme={theme}
         color={theme === "light" ? "#0066cc" : "#2997ff"}
         intensity={theme === "light" ? 0.45 : 0.6}

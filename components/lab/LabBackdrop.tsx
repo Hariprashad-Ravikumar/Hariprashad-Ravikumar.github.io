@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useLabFlags } from "./LabFlags";
+import { useMotionV2 } from "./hooks";
 import type { BgKind } from "./HeroBackground";
 
 const HeroBackground = dynamic(() => import("./HeroBackground"), { ssr: false });
@@ -12,6 +13,9 @@ const HeroBackground = dynamic(() => import("./HeroBackground"), { ssr: false })
  */
 export default function LabBackdrop({ kind, className = "" }: { kind: BgKind; className?: string }) {
   const { rb } = useLabFlags();
-  if (!rb) return null;
+  const v2 = useMotionV2();
+  // Motion v2 preview: inner pages have no moving background, so every page
+  // below Home shares one look. Home keeps its Threads.
+  if (!rb || v2) return null;
   return <HeroBackground kind={kind} className={className} />;
 }

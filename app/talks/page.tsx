@@ -1,4 +1,5 @@
 import Container from "@/components/layout/Container";
+import RiseText from "@/components/ui/RiseText";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import TalkList from "@/components/content/TalkList";
 import { TALKS } from "@/content/talks";
@@ -29,8 +30,8 @@ export default function TalksPage() {
     <Container>
       <PageJsonLd type="CollectionPage" name={"Talks"} description={String(metadata.description)} path={"/talks/"} extra={TALKS_EXTRA} />
       <div className="py-10 md:py-14">
-        <h1 className="text-h1 text-[var(--ink-900)]">Talks</h1>
-        <div className="mt-6">
+        <RiseText text="Talks" className="text-h1 text-[var(--ink-900)]" />
+        <div className="rise-after mt-6">
           <TalkList />
         </div>
       </div>

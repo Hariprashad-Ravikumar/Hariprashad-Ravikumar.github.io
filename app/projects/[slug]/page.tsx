@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import RiseText, { RiseWords } from "@/components/ui/RiseText";
+import type { CSSProperties } from "react";
 import Container from "@/components/layout/Container";
 import Picture from "@/components/ui/Picture";
 import YouTubeLoop from "@/components/media/YouTubeLoop";
@@ -218,9 +220,11 @@ export default async function ProjectCaseStudyPage({
       <article className="py-14 md:py-20">
         {h1Override ? (
           <h1 className="text-h1 text-[var(--ink-900)]">
-            <span className="block font-bold">{h1Override.line1}</span>
-            <span className="mt-1 block text-[0.62em] font-semibold leading-tight text-[var(--ink-700)]">{h1Override.line2}</span>
-            <span className="mt-3 flex items-center gap-2.5 text-lg font-normal text-[var(--ink-500)] sm:text-xl">
+            <span className="block font-bold"><RiseWords text={h1Override.line1} /></span>
+            <span className="mt-1 block text-[0.62em] font-semibold leading-tight text-[var(--ink-700)]">
+              <RiseWords text={h1Override.line2} start={3} />
+            </span>
+            <span className="rise-after mt-3 flex items-center gap-2.5 text-lg font-normal text-[var(--ink-500)] sm:text-xl">
               <Picture
                 src="/images/wd/WD_Logo"
                 alt="Western Digital logo"
@@ -233,11 +237,14 @@ export default async function ProjectCaseStudyPage({
             </span>
           </h1>
         ) : (
-          <h1 className="text-h1 text-[var(--ink-900)]">{project?.title ?? slug}</h1>
+          <RiseText text={project?.title ?? slug} className="text-h1 text-[var(--ink-900)]" />
         )}
-        {project && LEAD_SLUGS.has(slug) && <CaseStudyLead project={project} />}
-        <div className="mt-8">
-          <CaseStudy />
+        {/* Everything under the title fades in just after it (motion preview). */}
+        <div className="rise-after" style={{ "--rise-after-delay": "240ms" } as CSSProperties}>
+          {project && LEAD_SLUGS.has(slug) && <CaseStudyLead project={project} />}
+          <div className="mt-8">
+            <CaseStudy />
+          </div>
         </div>
         <CaseStudyNav slug={slug} />
       </article>

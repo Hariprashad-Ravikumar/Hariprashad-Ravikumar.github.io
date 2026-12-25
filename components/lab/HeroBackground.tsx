@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useAfterIdle, useSiteTheme, useSmallScreen } from "./hooks";
+import { useEffect, useState } from "react";
+import { useAfterIdle, useMotionV2, useSiteTheme, useSmallScreen } from "./hooks";
 
 export type BgKind = "particles" | "dotgrid" | "silk" | "threads" | "galaxy";
 
@@ -20,7 +21,7 @@ const Silk = dynamic(() => import("@/components/rb/Silk"), { ssr: false });
 const Threads = dynamic(() => import("@/components/rb/Threads"), { ssr: false });
 const Galaxy = dynamic(() => import("@/components/rb/Galaxy"), { ssr: false });
 
-function Scene({ kind, light, small }: { kind: BgKind; light: boolean; small: boolean }) {
+function Scene({ kind, light, small, calm = 1, v2 = false }: { kind: BgKind; light: boolean; small: boolean; calm?: number; v2?: boolean }) {
   const dpr = small ? 1 : 1.5;
   switch (kind) {
     case "particles":
@@ -79,7 +80,9 @@ function Scene({ kind, light, small }: { kind: BgKind; light: boolean; small: bo
           lineCount={small ? 45 : 80}
           amplitude={1.1}
           distance={0.35}
-          speed={0.35}
+          speed={0.35 * calm}
+          paused={v2 && calm === 0}
+          dpr={v2 ? dpr : 2}
           brightness={light ? 0.9 : 1.15}
           enableMouseInteraction={!small}
           opacity={light ? 0.5 : 0.65}
@@ -107,6 +110,29 @@ function Scene({ kind, light, small }: { kind: BgKind; light: boolean; small: bo
 }
 
 /**
+ * Motion v2 preview: the background moves for about 5 s after it appears,
+ * then slows to a stop over 1.5 s (it still answers the mouse on desktop).
+ * Nothing on the page then moves on its own for longer than 5 s, which saves
+ * battery on phones and suits people who find constant motion distracting.
+ * Returns the speed factor, 1 down to 0.
+ */
+function useCalmDown(enabled: boolean): number {
+  const [calm, setCalm] = useState(1);
+  useEffect(() => {
+    if (!enabled) return;
+    const started = performance.now();
+    const id = window.setInterval(() => {
+      const t = (performance.now() - started) / 1000;
+      const next = t < 5 ? 1 : Math.max(0, 1 - (t - 5) / 1.5);
+      setCalm(next);
+      if (next === 0) window.clearInterval(id);
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [enabled]);
+  return calm;
+}
+
+/**
  * A React Bits background, drawn behind a section. It loads after the page
  * is idle, fades out toward the bottom so text below stays easy to read, and
  * never takes clicks. With reduced motion turned on, each React Bits
@@ -129,18 +155,20 @@ export default function HeroBackground({
   const ready = useAfterIdle();
   const small = useSmallScreen();
   const mask = `linear-gradient(to bottom, black ${fadeTo}, transparent)`;
+  const v2 = useMotionV2();
+  const calm = useCalmDown(v2 && theme !== null && ready);
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute -z-10 overflow-hidden ${
+      className={`motion-canvas pointer-events-none absolute -z-10 overflow-hidden ${
         fullBleed ? "inset-y-0 left-1/2 w-screen -translate-x-1/2" : "inset-0"
       } ${className}`.trim()}
       style={{ maskImage: mask, WebkitMaskImage: mask }}
     >
       {theme && ready && (
         <div className="h-full w-full animate-[lab-fade-in_1.2s_ease-out_both]">
-          <Scene key={`${kind}-${theme}`} kind={kind} light={theme === "light"} small={small} />
+          <Scene key={`${kind}-${theme}-${v2 ? "v2" : "v1"}`} kind={kind} light={theme === "light"} small={small} calm={v2 ? calm : 1} v2={v2} />
         </div>
       )}
     </div>

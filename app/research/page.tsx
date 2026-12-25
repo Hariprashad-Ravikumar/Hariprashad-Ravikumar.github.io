@@ -59,7 +59,7 @@ export default function ResearchPage() {
         <div className="relative isolate">
           <LabBackdrop kind="galaxy" className="-top-32 -bottom-10" />
           <LabHeading text="Research" className="text-h1 text-[var(--ink-900)]" />
-          <p className="text-body mt-3 max-w-3xl text-[var(--ink-700)]">
+          <p className="rise-after text-body mt-3 max-w-3xl text-[var(--ink-700)]">
             I use GPU-accelerated HPC and machine learning to get physics out of quantum field
             theory simulations that produce terabytes of noisy data.
           </p>

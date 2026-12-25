@@ -76,3 +76,21 @@ export function useLazyComponent<P>(
   }, [enabled]); // eslint-disable-line react-hooks/exhaustive-deps
   return Component;
 }
+
+/**
+ * Whether the motion v2 preview is on (html[data-motion="v2"], set before
+ * first paint by ?motion=v2). False on the server and during hydration, so
+ * the first client render matches the static HTML; it turns true right after.
+ */
+export function useMotionV2(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    setOn(document.documentElement.dataset.motion === "v2");
+  }, []);
+  return on;
+}
+
+/** Live prefers-reduced-motion, updated if the visitor changes it. */
+export function useReducedMotionPref(): boolean {
+  return useMedia("(prefers-reduced-motion: reduce)");
+}

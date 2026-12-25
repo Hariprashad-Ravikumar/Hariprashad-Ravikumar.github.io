@@ -1,7 +1,8 @@
 "use client";
 
 import { useLabFlags } from "./LabFlags";
-import { useLazyComponent } from "./hooks";
+import { useLazyComponent, useMotionV2 } from "./hooks";
+import { RiseWords } from "@/components/ui/RiseText";
 
 type SplitTextProps = {
   text: string;
@@ -15,25 +16,30 @@ type SplitTextProps = {
 };
 
 /**
- * A page title. Live pages render the plain heading. On the preview pages the
- * letters rise into place once (React Bits SplitText). The heading's text is
- * the same either way, so search engines and screen readers see no change.
+ * A page title. In the motion v2 preview it is the shared word rise (CSS,
+ * the same on every page). In the live look the letters rise into place once
+ * (React Bits SplitText) over a see-through copy of the real text, so search
+ * engines and screen readers read the title once either way.
  */
 export default function LabHeading({ text, className = "" }: { text: string; className?: string }) {
   const { rb } = useLabFlags();
-  const SplitText = useLazyComponent<SplitTextProps>(rb, () => import("@/components/rb/SplitText"));
+  const v2 = useMotionV2();
+  const SplitText = useLazyComponent<SplitTextProps>(rb && !v2, () => import("@/components/rb/SplitText"));
   if (!rb) return <h1 className={className}>{text}</h1>;
   return (
     <h1 className={`relative ${className}`}>
-      {/* The real text, kept see-through so the page's text, search engines
-          and screen readers read it once; the letters drawn on top are only
-          the animation. */}
-      <span className="opacity-0">{text}</span>
-      <span aria-hidden="true" className="absolute inset-0">
-        {SplitText && (
-          <SplitText text={text} tag="span" splitType="chars" effect="rise" delay={30} duration={0.8} trigger="load" textAlign="left" />
-        )}
+      {/* The real text. Live look: kept see-through (.lh-real) under the
+          animated letters. Preview: visible, rising word by word. */}
+      <span className="lh-real">
+        <RiseWords text={text} />
       </span>
+      {!v2 && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+          {SplitText && (
+            <SplitText text={text} tag="span" splitType="chars" effect="rise" delay={30} duration={0.8} trigger="load" textAlign="left" />
+          )}
+        </span>
+      )}
     </h1>
   );
 }

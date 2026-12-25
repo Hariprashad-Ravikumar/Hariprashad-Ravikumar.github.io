@@ -75,7 +75,7 @@ export default function ProjectsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROJECTS_JSON_LD).replace(/</g, "\\u003c") }} />
       <div className="py-10 md:py-14">
         <LabHeading text="Projects" className="text-h1 text-[var(--ink-900)]" />
-        <p className="text-body prose-measure mt-3 text-[var(--ink-500)]">
+        <p className="rise-after text-body prose-measure mt-3 text-[var(--ink-500)]">
           Simulation software, ML systems and research tools I have built. Cards with a case study open the full write-up.
         </p>
         <ProjectGroup title="Case studies" projects={CASE_STUDIES} />

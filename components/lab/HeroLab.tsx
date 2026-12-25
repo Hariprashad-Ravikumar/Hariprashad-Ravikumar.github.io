@@ -11,7 +11,9 @@ import TextType from "@/components/rb/TextType";
 import Magnet from "@/components/rb/Magnet";
 import ClickSpark from "@/components/rb/ClickSpark";
 import HeroBackground from "./HeroBackground";
-import { useSiteTheme } from "./hooks";
+import { useMotionV2, useReducedMotionPref, useSiteTheme } from "./hooks";
+import { useEffect, useState } from "react";
+import { RiseWords } from "@/components/ui/RiseText";
 
 const TAGLINE = "Computational physicist. I build ML and simulation software.";
 const ROLES = ["Physics PhD", "Applied AI", "ML engineering", "Physics PhD"];
@@ -44,46 +46,77 @@ function LivelyButton({ children, spark }: { children: ReactNode; spark: string 
 export default function HeroLab() {
   const theme = useSiteTheme();
   const spark = theme === "light" ? "#0066cc" : "#2997ff";
+  // Motion v2 preview: the name uses the same word rise as every other page
+  // title and may wrap; the role line turns in under 5 s; the tagline types
+  // quickly and its cursor goes away when done; nothing moves with reduced
+  // motion on; on phones the buttons come before the photo.
+  const v2 = useMotionV2();
+  const reduce = useReducedMotionPref();
+  const [typed, setTyped] = useState(false);
+  // The cursor blinks a moment after the line is typed, then goes away, so
+  // nothing keeps blinking (typing takes about 250 ms + 18 ms a letter).
+  useEffect(() => {
+    if (!v2) return;
+    const id = window.setTimeout(() => setTyped(true), 250 + TAGLINE.length * 18 + 1400);
+    return () => window.clearTimeout(id);
+  }, [v2]);
 
   return (
     <section className="relative isolate grid scroll-mt-20 grid-cols-1 items-center gap-10 py-12 !pb-6 md:grid-cols-[3fr_2fr] md:py-20 md:!pb-8">
       <HeroBackground kind="threads" className="-top-24" />
 
       <div>
-        <BlurText
-          as="h1"
-          text="Hariprashad Ravikumar"
-          trigger="load"
-          delay={90}
-          stepDuration={0.4}
-          className="text-[var(--ink-900)]"
-          style={{ ...BIG_TEXT, whiteSpace: "nowrap", flexWrap: "nowrap" }}
-        />
-        <p className="mt-1 text-[var(--ink-500)]" style={BIG_TEXT}>
-          <RotatingText
-            texts={ROLES}
-            loop={false}
-            rotationInterval={2200}
-            staggerDuration={0.02}
-            effect="slide"
-            mainClassName="inline-flex overflow-hidden pb-[0.14em] -mb-[0.14em]"
+        {v2 ? (
+          <h1 className="text-[var(--ink-900)]" style={BIG_TEXT}>
+            <RiseWords text="Hariprashad Ravikumar" />
+          </h1>
+        ) : (
+          <BlurText
+            as="h1"
+            text="Hariprashad Ravikumar"
+            trigger="load"
+            delay={90}
+            stepDuration={0.4}
+            className="text-[var(--ink-900)]"
+            style={{ ...BIG_TEXT, whiteSpace: "nowrap", flexWrap: "nowrap" }}
           />
+        )}
+        <p className="mt-1 text-[var(--ink-500)]" style={BIG_TEXT}>
+          {v2 && reduce ? (
+            ROLES[0]
+          ) : (
+            <RotatingText
+              key={v2 ? "v2" : "v1"}
+              texts={ROLES}
+              loop={false}
+              rotationInterval={v2 ? 1400 : 2200}
+              staggerDuration={0.02}
+              effect="slide"
+              mainClassName="inline-flex overflow-hidden pb-[0.14em] -mb-[0.14em]"
+            />
+          )}
         </p>
         <div className="relative mt-6">
           {/* Holds the line's height while it types, so nothing below moves. */}
           <p aria-hidden="true" className="text-h3 invisible font-medium">{TAGLINE}</p>
           {/* TextType sets its own `relative`, so the overlay is a wrapper. */}
           <div className="absolute inset-0">
-            <TextType
-              as="p"
-              text={TAGLINE}
-              loop={false}
-              typingSpeed={28}
-              initialDelay={900}
-              cursorStyle="bar"
-              hideCursorWhileTyping={false}
-              className="text-h3 font-medium text-[var(--ink-900)]"
-            />
+            {v2 && reduce ? (
+              <p className="text-h3 font-medium text-[var(--ink-900)]">{TAGLINE}</p>
+            ) : (
+              <TextType
+                key={v2 ? "v2" : "v1"}
+                as="p"
+                text={TAGLINE}
+                loop={false}
+                typingSpeed={v2 ? 18 : 28}
+                initialDelay={v2 ? 250 : 900}
+                cursorStyle="bar"
+                hideCursorWhileTyping={false}
+                showCursor={!(v2 && typed)}
+                className="text-h3 font-medium text-[var(--ink-900)]"
+              />
+            )}
           </div>
         </div>
 
@@ -96,7 +129,7 @@ export default function HeroLab() {
         </p>
       </div>
 
-      <div className="flex justify-center md:justify-end">
+      <div className={`flex justify-center md:justify-end ${v2 ? "order-last md:order-none" : ""}`}>
         <div className="hero-portrait w-full max-w-[200px] overflow-hidden rounded-full sm:max-w-[260px] md:max-w-[320px]">
           <Picture
             src="/images/hero/headshot"

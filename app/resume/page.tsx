@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RiseText from "@/components/ui/RiseText";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import { LinkButton } from "@/components/ui/Button";
@@ -36,8 +37,8 @@ export default function ResumePage() {
         <ResumeSideNav />
 
         <div className="min-w-0 flex-1">
-          <h1 className="text-h1 text-[var(--ink-900)]">Résumé</h1>
-          <div className="mb-8 mt-5 flex flex-wrap gap-3">
+          <RiseText text="Résumé" className="text-h1 text-[var(--ink-900)]" />
+          <div className="rise-after mb-8 mt-5 flex flex-wrap gap-3">
             <LinkButton href="/cv/CV_HARI.pdf" variant="primary" target="_blank" rel="noopener noreferrer">
               Download PDF
             </LinkButton>

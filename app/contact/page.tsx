@@ -1,4 +1,5 @@
 import ProfileQR from "@/components/ui/ProfileQR";
+import RiseText from "@/components/ui/RiseText";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
@@ -100,8 +101,8 @@ export default function ContactPage() {
       <Reveal as="div" className="py-14 md:py-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="text-h1 text-[var(--ink-900)]">Get in touch</h1>
-            <p className="text-h3 prose-measure mt-2 font-normal text-[var(--ink-500)]">
+            <RiseText text="Get in touch" className="text-h1 text-[var(--ink-900)]" />
+            <p className="rise-after text-h3 prose-measure mt-2 font-normal text-[var(--ink-500)]">
               Happy to connect about applied AI and research engineering.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">

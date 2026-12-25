@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useLabFlags } from "./LabFlags";
-import { useLazyComponent } from "./hooks";
+import { useLazyComponent, useMotionV2 } from "./hooks";
 
 type CountUpProps = {
   to: number;
@@ -24,21 +25,92 @@ function parse(value: string) {
   return { prefix, number, suffix, decimals, separator: digits.includes(",") ? "," : "" };
 }
 
+type Parts = NonNullable<ReturnType<typeof parse>>;
+
+function format(n: number, p: Parts) {
+  const fixed = n.toFixed(p.decimals);
+  const [int, dec] = fixed.split(".");
+  const grouped = p.separator ? int.replace(/\B(?=(\d{3})+(?!\d))/g, p.separator) : int;
+  return `${p.prefix}${grouped}${dec ? `.${dec}` : ""}${p.suffix}`;
+}
+
 /**
- * A metric's number. On the live pages it is plain text. On the preview pages
- * it counts up once as it scrolls into view (React Bits CountUp) and ends on
- * exactly the same text. Screen readers and copied text get the final value.
+ * Motion v2 preview: the final value is on screen from the start. When at
+ * least half of it is in view, it counts once from 60% up to that value in
+ * under a second. It never shows blank or 0, and print, copy and screen
+ * readers get the final value. Reduced motion: no count at all.
+ */
+function CountOnce({ value, parts, className }: { value: string; parts: Parts; className: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState<string | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        const start = performance.now();
+        const duration = 900;
+        const from = parts.number * 0.6;
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const n = from + (parts.number - from) * eased;
+          if (t < 1) {
+            setShown(format(parts.decimals ? n : Math.round(n), parts));
+            raf = requestAnimationFrame(step);
+          } else {
+            setShown(null);
+          }
+        };
+        raf = requestAnimationFrame(step);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+    // `parts` is parsed from `value` on every render; the value is what matters.
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <span ref={ref} className={`relative inline-block ${className}`}>
+      {/* The real value always holds the width; while counting it is hidden
+          and the counting copy (not read aloud) is drawn over it. */}
+      <span className="mv-real" style={shown ? { opacity: 0 } : undefined}>
+        {value}
+      </span>
+      {shown && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 select-none whitespace-nowrap tabular-nums">
+          {shown}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/**
+ * A metric's number. Live look: it counts up once as it scrolls into view
+ * (React Bits CountUp) over a see-through copy of the final text. Motion v2
+ * preview: see CountOnce above.
  */
 export default function MetricValue({ value, className = "" }: { value: string; className?: string }) {
   const { rb } = useLabFlags();
+  const v2 = useMotionV2();
   const parts = rb ? parse(value) : null;
-  const CountUp = useLazyComponent<CountUpProps>(Boolean(parts), () => import("@/components/rb/CountUp"));
+  const CountUp = useLazyComponent<CountUpProps>(Boolean(parts) && !v2, () => import("@/components/rb/CountUp"));
   if (!parts) return <span className={className}>{value}</span>;
+  if (v2) return <CountOnce value={value} parts={parts} className={className} />;
   return (
     <span className={`relative inline-block ${className}`}>
-      {/* The real value, see-through, so copied text and screen readers get it
-          once; it also holds the width so nothing shifts during the count. */}
-      <span className="opacity-0">{value}</span>
+      {/* The real value, see-through (.mv-real), so copied text and screen
+          readers get it once; it also holds the width during the count. */}
+      <span className="mv-real">{value}</span>
       <span aria-hidden="true" className="absolute inset-0 whitespace-nowrap">
         {CountUp && (
           <CountUp

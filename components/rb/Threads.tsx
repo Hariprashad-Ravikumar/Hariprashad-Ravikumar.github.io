@@ -26,6 +26,8 @@ export interface ThreadsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'colo
   fade?: number;
   opacity?: number;
   paused?: boolean;
+  /** Highest pixel ratio to draw at (default 2). Lower it on phones to save battery. */
+  dpr?: number;
 }
 
 type Settings = {
@@ -50,6 +52,7 @@ type Settings = {
   fade: number;
   opacity: number;
   paused: boolean;
+  dpr: number;
 };
 
 const LINE_VERTEX = `#version 300 es
@@ -239,6 +242,7 @@ const Threads = ({
   fade = 0,
   opacity = 1,
   paused = false,
+  dpr = 2,
   ...rest
 }: ThreadsProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -268,7 +272,8 @@ const Threads = ({
     brightness: clamp(brightness, 0.25, 2),
     fade: clamp(fade, 0, 1),
     opacity: clamp(opacity, 0, 1),
-    paused
+    paused,
+    dpr: clamp(dpr, 0.5, 2)
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -395,7 +400,7 @@ const Threads = ({
     const resize = () => {
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const baseDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const baseDpr = Math.min(window.devicePixelRatio || 1, settingsRef.current.dpr);
       const longest = Math.max(width, height) * baseDpr;
       const dpr = longest > MAX_RENDER_DIM ? (baseDpr * MAX_RENDER_DIM) / longest : baseDpr;
       canvas.width = Math.max(1, Math.round(width * dpr));
@@ -570,6 +575,9 @@ const Threads = ({
       gl.deleteVertexArray(screenVao);
       gl.deleteProgram(lineProgram);
       gl.deleteProgram(screenProgram);
+      // Hand the GPU context back now, so visiting the page again doesn't
+      // pile up contexts (browsers keep only about 16; iOS Safari fewer).
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);
 
