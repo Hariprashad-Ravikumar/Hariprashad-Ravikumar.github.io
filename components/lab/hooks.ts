@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 export type SiteTheme = "dark" | "light";
 
@@ -82,12 +82,13 @@ export function useLazyComponent<P>(
  * first paint by ?motion=v2). False on the server and during hydration, so
  * the first client render matches the static HTML; it turns true right after.
  */
+const noSubscribe = () => () => {};
 export function useMotionV2(): boolean {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    setOn(document.documentElement.dataset.motion === "v2");
-  }, []);
-  return on;
+  return useSyncExternalStore(
+    noSubscribe,
+    () => document.documentElement.dataset.motion === "v2",
+    () => false,
+  );
 }
 
 /** Live prefers-reduced-motion, updated if the visitor changes it. */
