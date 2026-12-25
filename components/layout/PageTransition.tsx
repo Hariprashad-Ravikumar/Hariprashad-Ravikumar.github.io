@@ -8,13 +8,9 @@ import {
   pageTransitionVariants,
 } from "@/lib/motion";
 import ScrollToTop from "@/components/layout/ScrollToTop";
-import { useMotionV2 } from "@/components/lab/hooks";
 
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  // Shared motion (Dec 25): the old page leaves at once and only the new page
-  // fades in, so a click never waits on an exit animation.
-  const v2 = useMotionV2();
 
   return (
     // reducedMotion="user" makes every framer-motion animation in the tree
@@ -27,7 +23,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
           variants={pageTransitionVariants}
           initial="initial"
           animate="animate"
-          exit={v2 ? { opacity: 0, transition: { duration: 0 } } : "exit"}
+          exit="exit"
           transition={pageTransitionTransition}
         >
           {children}
