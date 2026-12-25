@@ -26,6 +26,10 @@ const BIG_TEXT = {
   lineHeight: 1.04,
 } as const;
 
+// Motion v2 preview: the name is about 10.2 em wide, so 9.6% of the column
+// width keeps it on one line at every screen size.
+const FIT_TEXT = "clamp(24px, min(6.2vw, 9.6cqi), 64px)";
+
 /** A button that leans toward the pointer and gives a small spark on click. */
 function LivelyButton({ children, spark }: { children: ReactNode; spark: string }) {
   return (
@@ -65,9 +69,11 @@ export default function HeroLab() {
     <section className="relative isolate grid scroll-mt-20 grid-cols-1 items-center gap-10 py-12 !pb-6 md:grid-cols-[3fr_2fr] md:py-20 md:!pb-8">
       <HeroBackground kind="threads" className="-top-24" />
 
-      <div>
+      <div style={v2 ? { containerType: "inline-size" } : undefined}>
         {v2 ? (
-          <h1 className="text-[var(--ink-900)]" style={BIG_TEXT}>
+          // Sized from this column's width (cqi), so the name stays on one
+          // line and never runs into the photo at in-between widths.
+          <h1 className="text-[var(--ink-900)]" style={{ ...BIG_TEXT, fontSize: FIT_TEXT, whiteSpace: "nowrap" }}>
             <RiseWords text="Hariprashad Ravikumar" />
           </h1>
         ) : (
@@ -81,7 +87,7 @@ export default function HeroLab() {
             style={{ ...BIG_TEXT, whiteSpace: "nowrap", flexWrap: "nowrap" }}
           />
         )}
-        <p className="mt-1 text-[var(--ink-500)]" style={BIG_TEXT}>
+        <p className="mt-1 text-[var(--ink-500)]" style={v2 ? { ...BIG_TEXT, fontSize: FIT_TEXT } : BIG_TEXT}>
           {v2 && reduce ? (
             ROLES[0]
           ) : (
