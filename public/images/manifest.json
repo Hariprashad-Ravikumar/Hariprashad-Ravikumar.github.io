@@ -566,22 +566,22 @@
       {
         "width": 640,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-640.webp",
-        "bytes": 22744
+        "bytes": 22562
       },
       {
         "width": 960,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-960.webp",
-        "bytes": 46712
+        "bytes": 45818
       },
       {
         "width": 1440,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-1440.webp",
-        "bytes": 94316
+        "bytes": 91950
       },
       {
         "width": 1920,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-1920.webp",
-        "bytes": 145996
+        "bytes": 142606
       }
     ]
   },
