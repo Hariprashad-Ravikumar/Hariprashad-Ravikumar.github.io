@@ -566,22 +566,22 @@
       {
         "width": 640,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-640.webp",
-        "bytes": 9068
+        "bytes": 22744
       },
       {
         "width": 960,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-960.webp",
-        "bytes": 15176
+        "bytes": 46712
       },
       {
         "width": 1440,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-1440.webp",
-        "bytes": 25296
+        "bytes": 94316
       },
       {
         "width": 1920,
         "path": "/images/bundle/projects/latex-cv-cicd-cover-1920.webp",
-        "bytes": 37720
+        "bytes": 145996
       }
     ]
   },
@@ -593,22 +593,22 @@
       {
         "width": 640,
         "path": "/images/bundle/projects/neural-network-cover-640.webp",
-        "bytes": 9408
+        "bytes": 9912
       },
       {
         "width": 960,
         "path": "/images/bundle/projects/neural-network-cover-960.webp",
-        "bytes": 15746
+        "bytes": 15502
       },
       {
         "width": 1440,
         "path": "/images/bundle/projects/neural-network-cover-1440.webp",
-        "bytes": 25930
+        "bytes": 23586
       },
       {
         "width": 1920,
         "path": "/images/bundle/projects/neural-network-cover-1920.webp",
-        "bytes": 38084
+        "bytes": 30268
       }
     ]
   },
@@ -620,22 +620,22 @@
       {
         "width": 640,
         "path": "/images/bundle/projects/tmd-pipeline-cover-640.webp",
-        "bytes": 9192
+        "bytes": 11872
       },
       {
         "width": 960,
         "path": "/images/bundle/projects/tmd-pipeline-cover-960.webp",
-        "bytes": 15686
+        "bytes": 19640
       },
       {
         "width": 1440,
         "path": "/images/bundle/projects/tmd-pipeline-cover-1440.webp",
-        "bytes": 26680
+        "bytes": 30746
       },
       {
         "width": 1920,
         "path": "/images/bundle/projects/tmd-pipeline-cover-1920.webp",
-        "bytes": 38476
+        "bytes": 42436
       }
     ]
   },
@@ -647,22 +647,22 @@
       {
         "width": 640,
         "path": "/images/bundle/projects/transformer-pretraining-cover-640.webp",
-        "bytes": 4626
+        "bytes": 5754
       },
       {
         "width": 960,
         "path": "/images/bundle/projects/transformer-pretraining-cover-960.webp",
-        "bytes": 7692
+        "bytes": 9078
       },
       {
         "width": 1440,
         "path": "/images/bundle/projects/transformer-pretraining-cover-1440.webp",
-        "bytes": 12054
+        "bytes": 14472
       },
       {
         "width": 1920,
         "path": "/images/bundle/projects/transformer-pretraining-cover-1920.webp",
-        "bytes": 16460
+        "bytes": 20362
       }
     ]
   },
@@ -674,22 +674,22 @@
       {
         "width": 640,
         "path": "/images/bundle/projects/z2-lattice-cover-640.webp",
-        "bytes": 9886
+        "bytes": 11278
       },
       {
         "width": 960,
         "path": "/images/bundle/projects/z2-lattice-cover-960.webp",
-        "bytes": 16952
+        "bytes": 20672
       },
       {
         "width": 1440,
         "path": "/images/bundle/projects/z2-lattice-cover-1440.webp",
-        "bytes": 27248
+        "bytes": 32956
       },
       {
         "width": 1920,
         "path": "/images/bundle/projects/z2-lattice-cover-1920.webp",
-        "bytes": 40502
+        "bytes": 47120
       }
     ]
   },

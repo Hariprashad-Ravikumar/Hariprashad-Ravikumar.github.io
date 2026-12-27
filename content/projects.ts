@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/transformer-pretraining-cover",
-      alt: "Transformer Pretrained From Scratch cover graphic, with the model's grid of attention heads and its two induction heads lit",
+      alt: "Induction-head prefix-matching score heatmap by layer and head, with two heads in layer 6 standing out (scores 0.79 and 0.74)",
     },
     hasCaseStudy: true,
   },
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/llm-distill-cpu-cover",
-      alt: "Cover graphic for distilling a 70B LLM into a 23 MB CPU model: a large grid of cells funnels into a small bright block",
+      alt: "Bar chart of test F1 against Llama-3-70B labels on 10,000 pages: TF-IDF 0.478, MiniLM fp32 0.642, shipped int8 MiniLM 0.645 at 23 MB and about 10 ms a page",
     },
     hasCaseStudy: true,
   },
@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/opengrammar-cover",
-      alt: "OpenGrammar cover graphic: lines of text with red and blue squiggly underlines and a small suggestion badge",
+      alt: "OpenGrammar screenshot: a text box with underlined mistakes next to the review panel listing a word repetition, a spelling mistake and a wordy phrase",
     },
     hasCaseStudy: true,
   },
@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/open-overleaf-cover",
-      alt: "Open-OverLeaf cover graphic: a page of LaTeX source and a typeset page with arrows between them, above a git branch that merges back",
+      alt: "Open-OverLeaf screenshot: LaTeX source in the editor on the left and the compiled PDF on the right",
     },
     hasCaseStudy: true,
   },
@@ -191,7 +191,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/tmd-pipeline-cover",
-      alt: "Lattice QCD TMD pipeline cover graphic",
+      alt: "Lattice QCD data for A2B against b_T at several b_L values, with error bars and the PySR symbolic-regression fit drawn through them",
     },
     hasCaseStudy: true,
   },
@@ -245,7 +245,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/neural-network-cover",
-      alt: "Neural network from scratch cover graphic",
+      alt: "Five handwritten digits with the NumPy network's predictions: three correct and two wrong (a 7 read as 9, an 8 read as 5)",
     },
     hasCaseStudy: false,
   },
@@ -265,7 +265,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/z2-lattice-cover",
-      alt: "Z2 lattice gauge Monte Carlo cover graphic",
+      alt: "Wilson loop expectation value against loop area from the Z2 Monte Carlo, with an exponential area-law fit, f = 1.2334 plus or minus 0.0049",
     },
     hasCaseStudy: false,
   },
@@ -280,7 +280,7 @@ export const PROJECTS: Project[] = [
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/latex-cv-cicd-cover",
-      alt: "Automated LaTeX CV CI/CD pipeline cover graphic",
+      alt: "First page of the LaTeX CV next to the repository's list of successful GitHub Actions runs that build the PDF and deploy it to Pages",
     },
     hasCaseStudy: false,
   },
