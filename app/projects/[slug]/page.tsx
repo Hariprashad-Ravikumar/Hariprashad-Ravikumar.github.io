@@ -20,6 +20,7 @@ const CASE_STUDIES = {
   "llm-distill-cpu": () => import("@/content/projects/llm-distill-cpu.mdx"),
   opengrammar: () => import("@/content/projects/opengrammar.mdx"),
   skyglass: () => import("@/content/projects/skyglass.mdx"),
+  "open-overleaf": () => import("@/content/projects/open-overleaf.mdx"),
 } as const;
 
 type CaseStudySlug = keyof typeof CASE_STUDIES;
@@ -53,7 +54,7 @@ const H1_OVERRIDES: Partial<Record<CaseStudySlug, { line1: string; line2: string
 
 // Case studies whose prose has no picture or links of its own get the
 // project's cover and its demo/code links under the title.
-const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-datascience-lab", "llm-distill-cpu", "opengrammar", "skyglass"]);
+const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-datascience-lab", "llm-distill-cpu", "opengrammar", "skyglass", "open-overleaf"]);
 
 // The TMD pipeline has no public code; its talk slides are the next thing to read.
 const EXTRA_LINKS: Record<string, { label: string; href: string }[]> = {

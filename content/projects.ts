@@ -115,6 +115,23 @@ export const PROJECTS: Project[] = [
     hasCaseStudy: true,
   },
   {
+    slug: "open-overleaf",
+    title: "Open-OverLeaf",
+    oneLiner:
+      "Open-source alternative to Overleaf™ that you host yourself: live PDF, real-time co-editing, comments and history, and co-authors sync through GitHub commits and pushes.",
+    tags: ["TypeScript", "Yjs", "CodeMirror", "TeX Live", "Docker"],
+    links: [
+      { label: "Case study", href: "/projects/open-overleaf/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/open-overleaf-cover",
+      alt: "Open-OverLeaf cover graphic: a page of LaTeX source and a typeset page with arrows between them, above a git branch that merges back",
+    },
+    hasCaseStudy: true,
+  },
+  {
     slug: "skyglass",
     title: "Skyglass",
     oneLiner:

@@ -1,0 +1,67 @@
+import MetricTile from "@/components/ui/MetricTile";
+import Picture from "@/components/ui/Picture";
+
+Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that you run on your own machine or server. You get a live PDF preview, real-time co-editing, comments, chat and a full version history, and every project can sync with a GitHub repository. It is free and open source, with nothing held back for a paid plan.
+
+Co-authors don't need to share a server. Each one can run their own copy of Open-OverLeaf, or use plain git, and you all meet in one repository. Open-OverLeaf commits under your name, pulls what the others pushed, merges it and pushes the result.
+
+<section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
+  <MetricTile value="36" label="automated tests, including two separate servers syncing through one repository" />
+  <MetricTile value="3" label="TeX engines: pdfLaTeX, XeLaTeX and LuaLaTeX, through latexmk" />
+  <MetricTile value="1" label="command to run it with Docker, TeX Live included" />
+  <MetricTile value="MIT" label="license, free to use and change" />
+</section>
+
+<figure className="my-8">
+<Picture
+  src="/images/projects/open-overleaf/editor"
+  alt="Open-OverLeaf's editor: a file tree and outline on the left, LaTeX source in the middle, and the compiled two-page PDF on the right"
+  width={1440}
+  height={860}
+  widths={[640, 960, 1440]}
+  sizes="(min-width: 1120px) 1072px, 100vw"
+  className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
+/>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The editor with the article template, compiled by pdfLaTeX. This screenshot comes from the repository's automated screenshot run in a real Chromium browser.</figcaption>
+</figure>
+
+## What it does
+
+- **Writing.** A CodeMirror 6 editor with LaTeX highlighting, search and replace, Vim keys if you want them, and autocomplete that knows your own `\label`s, your BibTeX keys (with titles) and your file names. An outline follows the cursor.
+- **Compiling.** Ctrl+Enter, or compile as you type. latexmk runs BibTeX or Biber and repeats passes on its own. Errors come back with the file, the line, the log context and a plain hint, such as which package to install.
+- **PDF.** A pdf.js viewer with zoom, text selection and a dark mode. SyncTeX works both ways: double-click the PDF to jump to the source, or send the cursor line to the PDF.
+- **Together.** Live co-editing with everyone's cursor, sharing by username or invite link, comments that stay attached to their text while it changes, and project chat.
+- **History.** Open-OverLeaf saves a version every few minutes while people edit. You can compare any version with now, and restore one file or the whole project.
+- **GitHub.** Link a new or existing repository, or import one as a project. One button commits, merges and pushes.
+
+## How the GitHub sync works
+
+Every project is a git working tree on the server. The sync button does what a careful person would do by hand: commit your edits under your name, fetch the branch, merge, and push. If someone pushed in the meantime, it fetches, merges and tries again. When two people changed the same lines, it stops and lists the files, and for each one you keep yours, keep theirs, or open it and combine both by hand.
+
+The hard part was keeping live editors open during a sync. Before git touches the folder, Open-OverLeaf writes every open document to disk and pauses further writes. Afterwards it replays the file changes into the live documents as a Yjs update built from the state at the pause, so text that people typed while git was running gets merged in instead of overwritten.
+
+The automatic history snapshots live on their own git ref, so they never reach the branch you push. Co-authors only see the commits you make on purpose.
+
+## How it's built
+
+The server is TypeScript on Node.js 22: Express for the API, `ws` for websockets, SQLite through Node's built-in `node:sqlite` for accounts and sharing, and the system `git` and `latexmk` for the real work. Each open text file is a Yjs document that the server keeps in step with the file on disk and with every connected browser, using the y-websocket protocol. The browser app is React with Vite, CodeMirror 6 through `y-codemirror.next`, and pdf.js.
+
+Documents compile with shell escape off and project `latexmkrc` files ignored. TeX runs in paranoid file mode, so a document can't read the server's database or keys by absolute path or through `..`. Git never creates symbolic links from what co-authors push. GitHub tokens are encrypted on the server with AES-256-GCM.
+
+## Testing
+
+36 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and edit one file from two clients at once. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled. The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. The UI tests run the real browser bundle in jsdom against a live server: sign up, create a project, type, compile, link a repository and push, comment and chat. CI also builds the Docker image and compiles three templates inside it.
+
+## Limits
+
+- **Testing so far.** I have tested the interface in jsdom and in automated screenshots, but I haven't yet written a real paper in it with a co-author.
+- **No visual editor.** You edit the LaTeX source. There is no rich-text mode.
+- **No tracked changes.** Comments, history and git cover most review needs for now.
+- **One TeX for everyone.** All projects on a server share one TeX installation.
+- **Platforms.** It runs on Linux. macOS should work the same way, and Windows hasn't been tested.
+
+## Try it
+
+Clone the repo and run `docker compose up -d`, then open `localhost:3210` and create the first account. Without Docker you need Node.js 22.13 or newer, git and TeX Live: run `npm install`, `npm run build` and `node bin/open-overleaf.js --open`. The README covers GitHub tokens, settings and running it behind HTTPS.
+
+Open-OverLeaf is an independent project. It isn't affiliated with or endorsed by Overleaf, and it shares no code with it. Overleaf is a trademark of its owner.
