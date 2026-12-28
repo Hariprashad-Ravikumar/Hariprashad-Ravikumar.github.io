@@ -36,6 +36,20 @@ const PAIRS = [
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
+/** For browsers inside other apps, which often refuse the clipboard API. */
+function copyBySelection(value: string, host: HTMLElement | null): boolean {
+  const back = document.activeElement as HTMLElement | null;
+  const box = document.createElement("textarea");
+  box.value = value;
+  box.style.cssText = "position:fixed;opacity:0";
+  (host ?? document.body).append(box);
+  box.select();
+  const ok = document.execCommand("copy");
+  box.remove();
+  back?.focus({ preventScroll: true });
+  return ok;
+}
+
 /** A quote cut from the middle of a sentence says so. */
 function quoted(q: string): string {
   return `“${/^[a-zµ]/.test(q) ? "…" : ""}${q}${/[.!?)]$/.test(q) ? "" : "…"}”`;
@@ -276,12 +290,13 @@ export default function SkillMap({ data, onClose, start, linkBase = "" }: Props)
   // ---------- copying ----------
 
   const copy = async (what: "summary" | "link", value: string) => {
+    let done = true;
     try {
       await navigator.clipboard.writeText(value);
-      setCopied(what);
     } catch {
-      setCopied("failed");
+      done = copyBySelection(value, root.current);
     }
+    setCopied(done ? what : "failed");
     window.setTimeout(() => setCopied(""), 2400);
   };
 
