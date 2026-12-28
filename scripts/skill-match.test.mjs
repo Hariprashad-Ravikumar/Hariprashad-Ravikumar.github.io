@@ -58,7 +58,8 @@ test("ordinary words are not skills", () => {
 
 test("one-letter and symbol names keep their edges", () => {
   assert.deepEqual(run("Python, R, or C++").shown, ["cpp", "python"]);
-  assert.deepEqual(run("Experience in R.").missing, []);
+  assert.deepEqual(run("SQL and R.\nMore").missing, ["R"]);
+  assert.deepEqual(run("Reports to R. Smith").missing, []);
   assert.deepEqual(run("Tools: R, Go").missing, ["Go", "R"]);
 });
 

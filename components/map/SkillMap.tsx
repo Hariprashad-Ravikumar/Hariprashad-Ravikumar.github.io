@@ -214,6 +214,7 @@ export default function SkillMap({ data, onClose, start, linkBase = "" }: Props)
 
   const toggle = (id: string) => {
     setTouched(true);
+    still.current = true;
     setDetail(null);
     setCopied("");
     setChosen((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]));
@@ -572,6 +573,10 @@ export default function SkillMap({ data, onClose, start, linkBase = "" }: Props)
       )}
       {total > 0 && (
         <div className={css.foot}>
+          <a className={css.primary} href={`${linkBase}/contact/`} target="_blank" rel="noopener">
+            Get in touch
+            <span className={css.srOnly}> (opens in a new tab)</span>
+          </a>
           <button type="button" className={css.secondary} onClick={() => copy("summary", summary(result))}>
             {copied === "summary" ? "Copied" : copied === "failed" ? "Copying was blocked" : "Copy summary"}
           </button>
@@ -602,6 +607,8 @@ export default function SkillMap({ data, onClose, start, linkBase = "" }: Props)
                 className={css.chip}
                 onClick={() => {
                   setTouched(true);
+                  still.current = true;
+                  setHover(null);
                   setChosen(p);
                 }}
               >

@@ -65,7 +65,9 @@ function standsAlone(text: string, start: number, end: number): boolean {
   if (WORD.test(before) && WORD.test(text[start])) return false;
   if (WORD.test(after) && WORD.test(text[end - 1])) return false;
   // "R&D" is not R, "C++" is not C, "node.js" is not Node.
-  if (end - start === 1 && (/[&+#'’.]/.test(after) || /[&.'’]/.test(before))) return false;
+  if (end - start === 1 && (/[&+#'’]/.test(after) || /[&.'’]/.test(before))) return false;
+  // "R. Smith" is an initial, "SQL and R." is the end of a sentence.
+  if (end - start === 1 && after === "." && /^[ \t]?[\p{L}]/u.test(text.slice(end + 1))) return false;
   if (before === "@" || (before === "." && WORD.test(text[start - 2] ?? ""))) return false;
   // "Go beyond", "Go to": the verb, not the language.
   if (text.slice(start, end) === "Go" && /^\s+[a-z]/.test(text.slice(end)) && !/^\s+(or|and)\b/.test(text.slice(end))) return false;

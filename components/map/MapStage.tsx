@@ -266,7 +266,7 @@ export default function MapStage({ data, state, focus, onHover, onPick, reducedM
                 <clipPath id={`map-clip-${w.id}`}>
                   <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} />
                 </clipPath>
-                <rect className={css.pillFill} clipPath={`url(#map-clip-${w.id})`} x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} style={{ transform: `scaleX(${on ? count / most : 0})`, transformOrigin: `${-pillW / 2}px 0` }} />
+                <rect className={css.pillFill} clipPath={`url(#map-clip-${w.id})`} x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} style={{ transform: `scaleX(${on ? count / most : 0})` }} />
                 <rect className={css.pillLine} x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} />
                 <text x={on ? -8 : 0} dy="0.34em" textAnchor="middle" style={{ fontSize: pillFont }}>
                   {w.short}

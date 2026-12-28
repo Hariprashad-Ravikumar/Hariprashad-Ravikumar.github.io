@@ -71,7 +71,7 @@ Bonus
   },
   {
     label: "Data scientist",
-    text: `Data Scientist, Hardware R&D
+    text: `Data Scientist, Product Performance
 
 What you'll do
 - Build statistical models that predict device performance from test data.
@@ -87,7 +87,7 @@ Requirements
 - SQL and R.
 
 Preferred
-- Semiconductor or data storage background.
+- Semiconductor or manufacturing background.
 - Design of experiments.
 - Power BI or Tableau.
 - Physics-informed machine learning.

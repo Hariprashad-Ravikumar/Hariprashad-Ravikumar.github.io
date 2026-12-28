@@ -843,7 +843,7 @@ export const OUTSIDE: OutsideTerm[] = [
   { label: "Diffusion models", aliases: ["diffusion models", "stable diffusion", "image generation", "video generation", "=GANs"] },
   { label: "Time series", aliases: ["time series", "time-series", "=ARIMA", "anomaly detection"], near: "forecasting" },
   { label: "Causal inference", aliases: ["causal inference", "causal modeling", "=uplift modeling"], near: "statistics" },
-  { label: "A/B testing", aliases: ["a/b test", "a/b testing", "ab testing", "online experiments", "experimentation", "experiment design", "design of experiments", "=DOE"], near: "statistics" },
+  { label: "Experiment design, A/B tests", aliases: ["a/b test", "a/b testing", "ab testing", "online experiments", "experimentation", "experiment design", "design of experiments", "=DOE"], near: "statistics" },
   { label: "Bayesian methods", aliases: ["bayesian"], near: "uncertainty" },
   { label: "Feature engineering", aliases: ["feature engineering", "feature generation"], near: "regression" },
   { label: "Feature stores", aliases: ["feature store", "feature serving", "=Feast"] },
