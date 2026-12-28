@@ -164,7 +164,8 @@ export default function MapStage({ data, state, focus, onHover, onPick, reducedM
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 720);
+      // A slow frame can carry a time from before `start`, so clamp both ends.
+      const t = Math.max(0, Math.min(1, (now - start) / 720));
       draw(t);
       if (t < 1) frame = requestAnimationFrame(tick);
     };

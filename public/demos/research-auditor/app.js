@@ -24,7 +24,7 @@ function rich(text) {
   const out = [];
   const re = /([_^])(\{[^{}]*\}|[-+]?[\p{L}\p{N}]+)/gu;
   let i = 0, m;
-  text = text.replaceAll("\\%", "%");
+  text = text.replaceAll("\\%", "%").replaceAll("g-2", "g\u20112"); // the second one keeps g-2 on one line
   while ((m = re.exec(text))) {
     out.push(text.slice(i, m.index), el(m[1] === "_" ? "sub" : "sup", {}, m[2].replace(/^\{|\}$/g, "")));
     i = re.lastIndex;

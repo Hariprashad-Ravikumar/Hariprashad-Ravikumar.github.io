@@ -56,7 +56,8 @@ function CountOnce({ value, parts, className }: { value: string; parts: Parts; c
         const duration = 900;
         const from = parts.number * 0.6;
         const step = (now: number) => {
-          const t = Math.min(1, (now - start) / duration);
+          // A slow frame can carry a time from before `start`, so clamp both ends.
+          const t = Math.max(0, Math.min(1, (now - start) / duration));
           const eased = 1 - Math.pow(1 - t, 3);
           const n = from + (parts.number - from) * eased;
           if (t < 1) {
