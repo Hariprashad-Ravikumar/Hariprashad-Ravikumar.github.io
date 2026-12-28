@@ -6,7 +6,7 @@ Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that 
 Co-authors don't need to share a server. Each one can run their own copy of Open-OverLeaf, or use plain git, and you all meet in one repository. Open-OverLeaf commits under your name, pulls what the others pushed, merges it and pushes the result.
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
-  <MetricTile value="36" label="automated tests, including two separate servers syncing through one repository" />
+  <MetricTile value="37" label="automated tests, including two separate servers syncing through one repository" />
   <MetricTile value="3" label="TeX engines: pdfLaTeX, XeLaTeX and LuaLaTeX, through latexmk" />
   <MetricTile value="1" label="command to run it with Docker, TeX Live included" />
   <MetricTile value="MIT" label="license, free to use and change" />
@@ -50,7 +50,7 @@ Documents compile with shell escape off and project `latexmkrc` files ignored. T
 
 ## Testing
 
-36 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and edit one file from two clients at once. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled. The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. The UI tests run the real browser bundle in jsdom against a live server: sign up, create a project, type, compile, link a repository and push, comment and chat. CI also builds the Docker image and compiles three templates inside it.
+37 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and edit one file from two clients at once. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled. The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. The UI tests run the real browser bundle in jsdom against a live server: sign up, create a project, type, compile, link a repository and push, comment and chat. CI also builds the Docker image and compiles three templates inside it.
 
 ## Limits
 
@@ -62,6 +62,18 @@ Documents compile with shell escape off and project `latexmkrc` files ignored. T
 
 ## Try it
 
-Clone the repo and run `docker compose up -d`, then open `localhost:3210` and create the first account. Without Docker you need Node.js 22.13 or newer, git and TeX Live: run `npm install`, `npm run build` and `node bin/open-overleaf.js --open`. The README covers GitHub tokens, settings and running it behind HTTPS.
+With Docker, one command downloads and starts it. TeX Live is inside, so the image is about 3 GB.
+
+```bash
+docker run -d --name open-overleaf -p 127.0.0.1:3210:3210 -v ool-data:/data ghcr.io/hariprashad-ravikumar/open-overleaf
+```
+
+Then open `localhost:3210` and create the first account. If you already have Node.js 22.13 or newer and TeX on your computer, you can skip Docker:
+
+```bash
+npx --yes https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/download/v0.1.0/open-overleaf-0.1.0.tgz --single-user --open
+```
+
+The <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf#readme">README</a> covers GitHub tokens, settings and running it behind HTTPS.
 
 Open-OverLeaf is an independent project. It isn't affiliated with or endorsed by Overleaf, and it shares no code with it. Overleaf is a trademark of its owner.

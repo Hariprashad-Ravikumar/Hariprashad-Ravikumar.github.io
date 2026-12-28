@@ -6,7 +6,7 @@ OpenGrammar is a free, open-source writing assistant for Chrome that runs on you
 Grammar and spelling come from LanguageTool. Rewrites and tone come from a small language model through Ollama. Both run on your machine, so with the default settings your text goes to `localhost` and nowhere else. There's no account, no subscription and no tracking.
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
-  <MetricTile value="72" label="unit tests passing, plus a CI run against a real LanguageTool server" />
+  <MetricTile value="74" label="unit tests passing, plus a CI run against a real LanguageTool server" />
   <MetricTile value="0" label="runtime dependencies and no build step: plain JavaScript on Manifest V3" />
   <MetricTile value="3" label="citation styles: APA 7, MLA 9 and Chicago 17" />
   <MetricTile value="MIT" label="license, free to use and change" />
@@ -46,7 +46,7 @@ It works in ordinary text areas and in rich editors built on `contenteditable`, 
 
 ## Testing
 
-72 unit tests cover the LanguageTool client, the style rules, citations, tone, the dictionary, settings and a jsdom run of the content script. CI runs lint, a manifest check and the tests on Node 22 and 24. It then runs an integration test against a real LanguageTool container and uploads the packaged extension.
+74 unit tests cover the LanguageTool client, the style rules, citations, tone, the dictionary, settings and a jsdom run of the content script. CI runs lint, a manifest check and the tests on Node 22 and 24. It then runs an integration test against a real LanguageTool container and uploads the packaged extension.
 
 ## Limits
 
@@ -57,6 +57,6 @@ It works in ordinary text areas and in rich editors built on `contenteditable`, 
 
 ## Try it
 
-Clone the repo, open `chrome://extensions`, turn on Developer mode and load the folder unpacked. Then start LanguageTool with `docker compose up -d`. Ollama is optional. Without it, everything works except the AI features. The README has the full steps, including how to let Ollama accept requests from the extension.
+Download the zip from the <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/OpenGrammar/releases/latest">latest release</a> and unzip it. Open `chrome://extensions`, turn on Developer mode and load the folder unpacked. Then start LanguageTool with Docker. Ollama is optional. Without it, everything works except the AI features. The README has the full steps, including how to let Ollama accept requests from the extension.
 
 OpenGrammar is an independent project and isn't affiliated with any commercial writing-assistant company.

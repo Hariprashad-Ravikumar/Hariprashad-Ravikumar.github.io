@@ -693,7 +693,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "auditor", q: "one Docker Compose command starts it with a local model" },
           { w: "router", q: "fixed by baking the model into the Docker image at build time" },
           { w: "overleaf", q: "CI also builds the Docker image and compiles three templates inside it." },
-          { w: "grammar", q: "Then start LanguageTool with docker compose up -d." },
+          { w: "grammar", q: "Then start LanguageTool with Docker." },
         ],
       },
       {
@@ -713,7 +713,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "distill", q: "GitHub Actions runs the unit tests and a quick eval of the int8 model on every push." },
           { w: "skyglass", q: "GitHub Actions runs the engine tests, builds the APK, starts the app on an Android 14 emulator and saves screenshots on every push." },
           { w: "grammar", q: "CI runs lint, a manifest check and the tests on Node 22 and 24." },
-          { w: "overleaf", q: "36 tests run on every push, on Node 22 and 24." },
+          { w: "overleaf", q: "37 tests run on every push, on Node 22 and 24." },
           { w: "forecast", q: "GitHub Actions builds the backend and deploys it to Azure on every push." },
           { w: "cvci", q: "GitHub Actions pipeline compiling my LaTeX CV to PDF and deploying on every push." },
         ],
@@ -751,7 +751,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         aliases: ["unit testing", "unit tests", "automated testing", "automated tests", "integration testing", "integration tests", "test automation", "well-tested", "load testing", "performance testing", "testing frameworks", "software testing", "end-to-end testing", "regression testing", "regression tests"],
         proofs: [
           { w: "overleaf", q: "The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository" },
-          { w: "grammar", q: "72 unit tests cover the LanguageTool client, the style rules, citations, tone, the dictionary, settings and a jsdom run of the content script." },
+          { w: "grammar", q: "74 unit tests cover the LanguageTool client, the style rules, citations, tone, the dictionary, settings and a jsdom run of the content script." },
           { w: "skyglass", q: "The engine's 85 tests check it against published events." },
           { w: "router", q: "A concurrency test (Locust, 8 concurrent users, 45 seconds, against the live /route endpoint) produced 86 requests with zero client-visible failures." },
         ],

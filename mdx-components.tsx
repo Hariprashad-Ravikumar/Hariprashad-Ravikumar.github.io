@@ -23,6 +23,13 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {...props}
       />
     ),
+    pre: (props) => (
+      <pre
+        tabIndex={0}
+        className="prose-measure mb-3 overflow-x-auto rounded-lg border border-[var(--line)] bg-[var(--surface-50)] px-4 py-3 text-sm leading-relaxed [&_code]:bg-transparent [&_code]:p-0"
+        {...props}
+      />
+    ),
     ...components,
   };
 }
