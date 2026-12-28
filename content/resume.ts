@@ -32,20 +32,21 @@ export const EDUCATION = [
 
 /** §10.2 Tech Stack groupings — the only place these lists are defined. */
 export const TECHNICAL_SKILLS = [
-  { group: "Languages", items: ["Python", "C++", "CUDA", "Lua", "Bash", "JavaScript/TypeScript", "LaTeX"] },
+  { group: "Languages", items: ["Python", "C++", "CUDA", "SQL", "Lua", "Bash", "JavaScript/TypeScript", "LaTeX"] },
   {
     group: "ML & Scientific",
-    items: ["PyTorch", "TensorFlow", "scikit-learn", "SciPy", "NumPy", "pandas", "PySR", "Physics-Informed ML"],
+    items: ["PyTorch", "TensorFlow", "scikit-learn", "SciPy", "NumPy", "pandas", "Numba", "PySR", "Physics-Informed ML"],
   },
+  { group: "LLMs & Data", items: ["LangGraph", "Hugging Face", "ONNX Runtime", "PostgreSQL", "pgvector", "Redis"] },
   { group: "HPC & Parallel", items: ["MPI", "OpenMP", "SLURM", "Multi-GPU", "cuFFT", "NERSC Perlmutter"] },
-  { group: "Web & Visualization", items: ["Dash", "Plotly", "Flask", "React", "Matplotlib", "Three.js"] },
-  { group: "DevOps", items: ["Docker", "Kubernetes", "Jenkins", "GitHub Actions", "CI/CD", "Git", "Azure", "AWS"] },
+  { group: "Web & Visualization", items: ["Dash", "Plotly", "FastAPI", "Flask", "React", "Matplotlib", "Three.js"] },
+  { group: "DevOps", items: ["Docker", "Kubernetes", "Jenkins", "GitHub Actions", "CI/CD", "Git", "Google Cloud", "Azure", "AWS"] },
 ];
 
 export const RESEARCH_EXPERIENCE = [
   {
     role: "Research Assistant, New Mexico State University (2021 to 2026)",
-    desc: "Lattice QCD under Dr. Michael Engelhardt, including symbolic regression (PySR), high-performance computing (HPC), and theoretical modeling as part of PhD dissertation work.",
+    desc: "Lattice QCD under Dr. Michael Engelhardt, including symbolic regression (PySR), Bayesian model fitting, high-performance computing (HPC), and theoretical modeling as part of PhD dissertation work.",
   },
   {
     role: "Collaboration, Los Alamos National Laboratory",
@@ -61,6 +62,10 @@ export const AWARDS = [
   {
     title: '"Wildest Ideas" Award, WD Intern Summit 2026 Hackathon',
     org: "Western Digital",
+  },
+  {
+    title: "2025 NMC Collaboration Grant",
+    org: "Awarded by the New Mexico Consortium for a research project with scientists at Los Alamos National Laboratory",
   },
   {
     title: "2023 George and Barbara Goedecke Physics Excellence Fund Scholarship",
@@ -220,5 +225,12 @@ export const TEACHING = [
   {
     role: "Teaching Assistant, NMSU (2021 to 2023)",
     desc: "Led undergraduate physics labs, discussion sections, and tutoring for physics courses (Electromagnetism and Mechanics).",
+  },
+];
+
+export const LEADERSHIP = [
+  {
+    role: "Vice President, Physics Graduate Student Organization, NMSU (August 2025 to September 2026)",
+    desc: "Organized professional development events and served as the main liaison between 40+ graduate students and faculty.",
   },
 ];

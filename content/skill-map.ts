@@ -60,6 +60,8 @@ export const WORK: WorkItem[] = [
   { id: "grammar", title: "OpenGrammar", short: "OpenGrammar", kind: "project", page: "/projects/opengrammar/" },
   { id: "skyglass", title: "Skyglass", short: "Skyglass", kind: "project", page: "/projects/skyglass/" },
   { id: "forecast", title: "AI-DataScience-Lab", short: "AI-DataScience-Lab", kind: "project", page: "/projects/ai-datascience-lab/" },
+  { id: "planskill", title: "plan-with-me, a Claude Skill", short: "plan-with-me skill", kind: "project", page: "/projects/" },
+  { id: "scout", title: "n8n AI Job Scout", short: "n8n AI Job Scout", kind: "project", page: "/projects/" },
   { id: "haribot", title: "HariBot", short: "HariBot", kind: "project", page: "/projects/" },
   { id: "aquarius", title: "WD Aquarius", short: "WD Aquarius", kind: "project", page: "/projects/wd-internship-2026/" },
   { id: "numpynn", title: "Neural Network from Scratch", short: "NumPy neural network", kind: "project", page: "/projects/" },
@@ -136,7 +138,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: "model-training",
         label: "Model training",
-        aliases: ["model training", "training models", "train models", "training pipelines", "training runs", "training infrastructure", "pretraining", "pre-training", "pretrain", "train ML models", "training of models", "model training pipelines", "training stack"],
+        aliases: ["model training", "training models", "train models", "training pipelines", "training runs", "training infrastructure", "pretraining", "pre-training", "pretrain", "train ML models", "training of models", "model training pipelines", "training stack", "mixed precision", "gradient accumulation", "checkpointing"],
         proofs: [
           { w: "transformer", q: "Trained on ~1B tokens of FineWeb-Edu with a custom byte-level BPE tokenizer, also trained from scratch" },
           { w: "distill", q: "256 tokens, 2 epochs, all on CPU. Training took about 42 minutes." },
@@ -152,6 +154,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "forecast", q: "Version 1.0.0 (Beta) currently supports linear regression" },
           { w: "resume", q: "Supervised Machine Learning: Regression and Classification" },
         ],
+      },
+      {
+        id: "features",
+        label: "Feature engineering",
+        aliases: ["feature engineering", "feature generation", "feature extraction"],
+        proofs: [{ w: "router", q: "For every prompt, a single draft call to the cheap tier produces four measurable features:" }],
       },
       {
         id: "symbolic-regression",
@@ -173,6 +181,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         proofs: [
           { w: "router", q: "The real test is a fully disjoint 50-prompt holdout set the calibrator never touched" },
           { w: "distill", q: "The build fails if keep/drop F1 drops below 0.60." },
+          { w: "planskill", q: "It passed 28 of 28 checks on three test tasks, against 10 of 28 without it." },
           { w: "transformer", q: "A full causal ablation sweep, every head in every layer, zeroed one at a time" },
         ],
       },
@@ -227,7 +236,40 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "router", q: "Swapping the assignments (Gemini to mid, Claude Sonnet 5 to capable, which really is priced above Gemini) flipped the result completely." },
           { w: "forecast", q: "summarizes the dataset using OpenAI's GPT-3.5 API" },
           { w: "haribot", s: "OpenAI API" },
+          { w: "scout", s: "Gemini API" },
           { w: "resume", q: "Claude with the Anthropic API" },
+        ],
+      },
+      {
+        id: "agents",
+        label: "AI agents",
+        aliases: ["AI agent", "agentic", "LLM agents", "agent workflows", "multi-agent", "autonomous agents", "language-model agents", "agent orchestration", "agentic frameworks", "agents and automations", "agent skills", "multi-agent systems"],
+        proofs: [
+          { w: "router", q: "a planner splits a request, specialist agents answer the parts in parallel, and a synthesizer puts them together" },
+          { w: "planskill", q: "Agent skill that makes Claude read the codebase and ask design questions before it plans." },
+        ],
+      },
+      {
+        id: "langgraph",
+        label: "LangGraph",
+        family: "agentlib",
+        aliases: ["langgraph"],
+        proofs: [{ w: "router", q: "It is a LangGraph state graph of AI agents that share the same three model tiers" }],
+      },
+      {
+        id: "vector-search",
+        label: "RAG, vector search",
+        family: "vector",
+        aliases: ["=RAG", "retrieval-augmented", "retrieval augmented generation", "vector database", "vector db", "vector store", "vector search", "pgvector", "semantic search", "similarity search"],
+        proofs: [{ w: "router", q: "Long-term memory stores past questions and answers as embeddings in pgvector, on the same Postgres database, and carries facts across conversations." }],
+      },
+      {
+        id: "prompting",
+        label: "Prompt engineering",
+        aliases: ["prompt engineering", "prompt design", "prompting", "context engineering", "context management", "structured outputs", "structured output"],
+        proofs: [
+          { w: "planskill", q: "It passed 28 of 28 checks on three test tasks, against 10 of 28 without it." },
+          { w: "router", q: "The prompt asks for a JSON array and nothing else." },
         ],
       },
       {
@@ -314,6 +356,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
         ],
       },
       {
+        id: "bayesian",
+        label: "Bayesian inference",
+        aliases: ["bayesian", "bayesian inference", "bayesian statistics", "bayesian modeling", "bayesian methods"],
+        proofs: [{ w: "tmd", q: "I also fit non-linear, high-dimensional models to the same data with Bayesian inference in Python." }],
+      },
+      {
         id: "monte-carlo",
         label: "Monte Carlo",
         aliases: ["monte carlo", "=MCMC", "stochastic simulation", "stochastic modeling", "markov chain"],
@@ -366,9 +414,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       {
         id: "postgres",
-        label: "PostgreSQL, SQLite",
+        label: "SQL, PostgreSQL",
         family: "store",
-        aliases: ["postgresql", "postgres", "sqlite", "=RDBMS", "relational databases", "sqlalchemy", "databases"],
+        aliases: ["=SQL", "sql queries", "postgresql", "postgres", "sqlite", "=RDBMS", "relational databases", "sqlalchemy", "databases"],
         proofs: [
           { w: "router", q: "with Postgres logging every routing decision" },
           { w: "overleaf", q: "SQLite through Node's built-in node:sqlite for accounts and sharing" },
@@ -388,7 +436,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "hpc",
     label: "GPU and HPC",
-    side: "left",
+    side: "right",
     skills: [
       {
         id: "gpu",
@@ -406,7 +454,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         label: "HPC clusters, Slurm",
         aliases: ["=HPC", "high performance computing", "high-performance computing", "slurm", "supercomputing", "supercomputer", "=NERSC", "compute clusters", "cluster computing"],
         proofs: [
-          { w: "tmd", q: "75,000+ CPU/GPU hours run on NERSC Perlmutter" },
+          { w: "tmd", q: "They run on Perlmutter as Slurm job arrays, one job per gauge configuration, and write HDF5." },
           { w: "edm", q: "parallelized C++/CUDA kernels on NERSC Perlmutter with custom SLURM workflows", page: "/resume/" },
         ],
       },
@@ -478,6 +526,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         ],
       },
       { id: "kotlin", label: "Kotlin", family: "lang", aliases: ["kotlin"], proofs: [{ w: "skyglass", q: "core is plain Kotlin with no Android code: catalogues, astronomy, the stereographic projection, the renderer, search and object details." }] },
+      { id: "lua", label: "Lua", family: "lang", aliases: ["=Lua"], proofs: [{ w: "tmd", q: "The observables come from lattice measurements that I wrote as QLUA (Lua) scripts" }] },
       { id: "bash", label: "Bash", family: "lang", aliases: ["=Bash", "=bash", "shell scripting", "shell scripts", "bash scripting"], proofs: [{ w: "cvci", s: "Bash" }] },
       {
         id: "mathematica",
@@ -530,8 +579,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         aliases: ["=React", "react.js", "reactjs", "=React.JS"],
         proofs: [
           { w: "overleaf", q: "The browser app is React with Vite, CodeMirror 6 through y-codemirror.next, and pdf.js." },
-          { w: "forecast", q: "frontend deployed via GitHub Pages (React)" },
-        ],
+                  ],
       },
       {
         id: "node",
@@ -542,10 +590,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       {
         id: "dash-plotly",
-        label: "Dash, Plotly",
+        label: "Plotly, Matplotlib",
         family: "charts",
-        aliases: ["plotly", "=Dash", "plotly dash"],
-        proofs: [{ w: "hamr", q: "I shipped a full-stack enterprise physics engine using Dash and Plotly." }],
+        aliases: ["plotly", "=Dash", "plotly dash", "matplotlib"],
+        proofs: [{ w: "forecast", s: "Matplotlib" }, { w: "hamr", q: "I shipped a full-stack enterprise physics engine using Dash and Plotly." }],
       },
       {
         id: "redis",
@@ -553,6 +601,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
         family: "store",
         aliases: ["redis", "caching"],
         proofs: [{ w: "router", q: "Redis caching repeated prompts" }],
+      },
+      {
+        id: "n8n",
+        label: "n8n, automation",
+        aliases: ["=n8n", "=N8N", "workflow automation", "AI automation", "=Zapier or n8n"],
+        proofs: [
+          { w: "scout", q: "n8n workflow that pulls openings from company job boards every 12 hours, filters them with plain rules, and has Gemini score only the ones worth reading." },
+          { w: "router", q: "workflow sent every prompt to a Groq-hosted classifier" },
+        ],
       },
       {
         id: "full-stack",
@@ -626,6 +683,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "skyglass", q: "GitHub Actions runs the engine tests, builds the APK, starts the app on an Android 14 emulator and saves screenshots on every push." },
           { w: "grammar", q: "CI runs lint, a manifest check and the tests on Node 22 and 24." },
           { w: "overleaf", q: "36 tests run on every push, on Node 22 and 24." },
+          { w: "forecast", q: "GitHub Actions builds the backend and deploys it to Azure on every push." },
           { w: "cvci", q: "GitHub Actions pipeline compiling my LaTeX CV to PDF and deploying on every push." },
         ],
       },
@@ -634,7 +692,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
         label: "Google Cloud",
         family: "cloud",
         aliases: ["google cloud", "=GCP", "cloud run", "google cloud platform"],
-        proofs: [{ w: "router", q: "Two bugs only showed up once this actually ran on Cloud Run, not in local testing" }],
+        proofs: [
+          { w: "router", q: "Two bugs only showed up once this actually ran on Cloud Run, not in local testing" },
+          { w: "transformer", q: "The GPU was a Google Cloud Spot VM, which can be taken away at any moment." },
+        ],
       },
       {
         id: "azure",
@@ -650,7 +711,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         family: "monitoring",
         aliases: ["observability", "prometheus", "grafana", "alerting", "logging", "telemetry", "monitoring stacks", "system monitoring", "monitoring systems", "monitoring tools", "application monitoring", "monitoring and alerting", "logging and monitoring"],
         proofs: [
-          { w: "router", q: "The breaker recovered to closed after the 30-second reset window, confirmed live against the running /metrics endpoint." },
+          { w: "router", q: "Prometheus collects request counts, latency, cost and the tier chosen, and a Grafana dashboard plots them." },
         ],
       },
       {
@@ -785,14 +846,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
  */
 export const OUTSIDE: OutsideTerm[] = [
   // On the résumé's skills list only
-  { label: "Lua", aliases: ["=Lua"], listed: "Lua" },
-  { label: "Matplotlib", aliases: ["matplotlib"], listed: "Matplotlib" },
+  { label: "Numba", aliases: ["=Numba", "=numba"], listed: "Numba" },
   { label: "Physics-informed ML", aliases: ["physics-informed", "physics informed", "=PINN", "=SciML", "scientific machine learning"], listed: "Physics-Informed ML" },
   { label: "Multi-GPU", aliases: ["multi-gpu", "multiple GPUs"], listed: "Multi-GPU" },
 
   // Databases and data platforms
-  { label: "SQL", aliases: ["=SQL", "=T-SQL", "=PL/SQL", "sql queries"], near: "postgres" },
-  { label: "MySQL", aliases: ["mysql", "mariadb", "sql server", "oracle database"], near: "postgres", family: "store" },
+  { label: "MySQL and SQL Server", aliases: ["=T-SQL", "=PL/SQL", "mysql", "mariadb", "sql server", "oracle database"], near: "postgres", family: "store" },
   { label: "Snowflake", aliases: ["=Snowflake", "snowpark", "snowpipe"], family: "store" },
   { label: "BigQuery", aliases: ["bigquery"], family: "store" },
   { label: "Redshift", aliases: ["redshift"], family: "store" },
@@ -820,12 +879,11 @@ export const OUTSIDE: OutsideTerm[] = [
   { label: "Business intelligence", aliases: ["business intelligence", "=BI tools", "=KPI", "=KPIs"], near: "visualization" },
 
   // LLM applications
-  { label: "RAG", aliases: ["=RAG", "retrieval-augmented", "retrieval augmented generation", "retrieval systems", "retrieval pipelines", "hybrid search", "re-ranking", "reranking", "semantic search"], near: "nlp" },
-  { label: "Vector databases", aliases: ["vector database", "vector db", "vector store", "vector search", "=Pinecone", "=Weaviate", "=Milvus", "=Qdrant", "=Chroma", "pgvector", "=FAISS"], near: "nlp" },
-  { label: "AI agents", aliases: ["AI agent", "agentic", "LLM agents", "agent workflows", "multi-agent", "tool use", "tool calling", "function calling", "autonomous agents", "language-model agents", "agent orchestration", "agentic frameworks", "agents and automations"], near: "llm-apis" },
-  { label: "LangChain", aliases: ["langchain", "langgraph", "llamaindex", "crewai", "autogen", "semantic kernel", "claude agent sdk", "openai agents sdk"] },
+  { label: "Hybrid search, re-ranking", aliases: ["retrieval systems", "retrieval pipelines", "hybrid search", "re-ranking", "reranking"], near: "vector-search" },
+  { label: "Pinecone and similar", aliases: ["=Pinecone", "=Weaviate", "=Milvus", "=Qdrant", "=Chroma", "=FAISS"], near: "vector-search", family: "vector" },
+  { label: "Tool calling", aliases: ["tool use", "tool calling", "function calling"], near: "agents" },
+  { label: "LangChain", aliases: ["langchain", "llamaindex", "crewai", "autogen", "semantic kernel", "claude agent sdk", "openai agents sdk"], near: "langgraph", family: "agentlib" },
   { label: "MCP servers", aliases: ["=MCP", "model context protocol"] },
-  { label: "Prompt engineering", aliases: ["prompt engineering", "prompt design", "prompting", "context engineering", "context management"], near: "llm-apis" },
   { label: "LLM observability", aliases: ["=Langfuse", "=LangSmith", "opentelemetry", "AI observability", "=Phoenix", "=Braintrust", "llm observability"] },
   { label: "RLHF", aliases: ["=RLHF", "=DPO", "=PPO", "=GRPO", "preference tuning"] },
   { label: "LoRA", aliases: ["=LoRA", "=QLoRA", "=PEFT"], near: "fine-tuning" },
@@ -844,8 +902,6 @@ export const OUTSIDE: OutsideTerm[] = [
   { label: "Time series", aliases: ["time series", "time-series", "=ARIMA", "anomaly detection"], near: "forecasting" },
   { label: "Causal inference", aliases: ["causal inference", "causal modeling", "=uplift modeling"], near: "statistics" },
   { label: "Experiment design, A/B tests", aliases: ["a/b test", "a/b testing", "ab testing", "online experiments", "experimentation", "experiment design", "design of experiments", "=DOE"], near: "statistics" },
-  { label: "Bayesian methods", aliases: ["bayesian"], near: "uncertainty" },
-  { label: "Feature engineering", aliases: ["feature engineering", "feature generation"], near: "regression" },
   { label: "Feature stores", aliases: ["feature store", "feature serving", "=Feast"] },
   { label: "MLflow", aliases: ["mlflow", "weights & biases", "weights and biases", "=W&B", "experiment tracking", "model registry", "kubeflow", "=DVC", "=ClearML"] },
   { label: "SageMaker", aliases: ["sagemaker"] },
@@ -855,7 +911,7 @@ export const OUTSIDE: OutsideTerm[] = [
   { label: "Optimization methods", aliases: ["operations research", "linear programming", "convex optimization", "=Gurobi", "=CPLEX"] },
 
   // Large-scale training and systems
-  { label: "Distributed training", aliases: ["distributed training", "=DDP", "=FSDP", "deepspeed", "megatron", "model parallelism", "data parallelism", "model/data parallelism", "model parallelization", "distributed optimizers", "multi-node", "large-scale training", "=Horovod"], near: "gpu" },
+  { label: "Distributed training", aliases: ["distributed training", "=DDP", "=FSDP", "deepspeed", "megatron", "model parallelism", "data parallelism", "model/data parallelism", "model parallelization", "distributed optimizers", "multi-node", "large-scale training", "=Horovod"], near: "model-training" },
   { label: "Distributed systems", aliases: ["distributed systems", "distributed computing", "distributed system", "=Ray", "=Dask"], near: "parallel" },
   { label: "Optimizer research", aliases: ["optimizer development", "optimizer ablations", "optimizer design"] },
   { label: "Compilers", aliases: ["compiler", "=LLVM", "=MLIR", "=XLA", "=TVM"] },

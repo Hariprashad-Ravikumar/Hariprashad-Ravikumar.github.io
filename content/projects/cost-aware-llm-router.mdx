@@ -5,10 +5,11 @@ import RouterArchitectureDiagram from "@/components/content/RouterArchitectureDi
 import RouterV1ArchitectureDiagram from "@/components/content/RouterV1ArchitectureDiagram";
 import TechStack from "@/components/content/TechStack";
 import MetricTile from "@/components/ui/MetricTile";
+import Mermaid from "@/components/ui/Mermaid";
 import { LinkButton } from "@/components/ui/Button";
 import { GitHubIcon, GoogleCloudIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 
-A router that sits in front of multiple LLMs of different price and quality tiers and decides, per prompt, which tier should answer it. Most traffic goes to a cheap model, and only the hard prompts pay for an expensive one. The pattern is well established (LMSYS RouteLLM<a href="#ref-1" className="align-super text-[0.7em] text-[var(--brand-500)]">[1]</a>, RouterBench<a href="#ref-2" className="align-super text-[0.7em] text-[var(--brand-500)]">[2]</a>, cascade-routing approaches like FrugalGPT<a href="#ref-3" className="align-super text-[0.7em] text-[var(--brand-500)]">[3]</a>, and the "adaptive model" approach used in products like Devin/Windsurf), so the work here is in the engineering and the evaluation. That includes an earlier version that didn't save money, and why it didn't.
+A router that sits in front of multiple LLMs of different price and quality tiers and decides, per prompt, which tier should answer it. Most traffic goes to a cheap model, and only the hard prompts pay for an expensive one. The pattern is well established (LMSYS RouteLLM<a href="#ref-1" className="align-super text-[0.7em] text-[var(--brand-500)]">[1]</a>, RouterBench<a href="#ref-2" className="align-super text-[0.7em] text-[var(--brand-500)]">[2]</a>, cascade-routing approaches like FrugalGPT<a href="#ref-3" className="align-super text-[0.7em] text-[var(--brand-500)]">[3]</a>, and the "adaptive model" approach used in products like Devin/Windsurf), so the work here is in the engineering and the evaluation. That includes an earlier version that didn't save money, and why it didn't. A second mode adds [AI agents](#multi-agent-mode): a planner splits a request, specialist agents answer the parts in parallel, and a synthesizer puts them together.
 
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
@@ -129,6 +130,41 @@ Sweeping the error budget from 0.05 to 0.50 shows accuracy peaking at ε = 0.10-
 
 **Caveat**: n = 50, and the confidence intervals are not small. The result is reproducible but not settled. A larger held-out set would tighten the claim.
 
+<h2 id="multi-agent-mode" className="text-h2 mt-7 mb-2 scroll-mt-24 text-[var(--ink-900)]">Multi-agent mode</h2>
+
+`POST /route/multi-agent` is a second path next to the single-call router. It is a LangGraph state graph of AI agents that share the same three model tiers:
+
+<div className="my-6 rounded-xl border border-[var(--line)] bg-[var(--surface-0)] p-4 shadow-sm">
+  <Mermaid>
+  {`graph LR
+      A["Request"] --> R["Retriever<br/>pgvector recall"]
+      R --> P["Planner<br/>capable tier"]
+      P -->|Send| S1["Specialist<br/>assigned tier"]
+      P -->|Send| S2["Specialist<br/>assigned tier"]
+      S1 --> Y["Synthesizer<br/>capable tier"]
+      S2 --> Y
+      Y --> F["Final answer"]
+      SM[("Session memory<br/>Redis")] -.-> P
+      Y -.->|write| LM[("Long-term memory<br/>pgvector")]
+      LM -.->|read| R`}
+  </Mermaid>
+</div>
+
+1. **Retriever.** It pulls up to three related past answers from pgvector by cosine similarity.
+2. **Planner.** The capable tier splits the request into one to three sub-tasks and picks a tier for each. The prompt asks for a JSON array and nothing else. If the reply doesn't parse, the whole request goes to the cheap tier as a single task.
+3. **Specialists.** Each sub-task runs as its own node through LangGraph's `Send` API, so specialists work in parallel. If a tier is down, its sub-task moves to the capable tier.
+4. **Synthesizer.** It combines the answers and saves a summary for later recall. With only one sub-task it skips the extra model call.
+
+The agents share one typed state object. A specialist writes back its answer, tier, cost and latency, and nothing else, so full transcripts never travel between agents. LangGraph checkpoints each run to Postgres.
+
+There are two kinds of memory, because they solve different problems. Session memory keeps the last eight turns of a conversation in Redis for 30 minutes, so "minus 2 from that" refers to what was just said. Long-term memory stores past questions and answers as embeddings in pgvector, on the same Postgres database, and carries facts across conversations. That second part is retrieval-augmented generation (RAG): the planner reads what the vector search found before it plans.
+
+Two things went wrong along the way. An early planner answered "what was the first thing I asked" with a memory from a different session, so the prompt now labels the two sources and says which one counts as the conversation. And pgvector's approximate index (ivfflat) could return nothing for a query that should have matched the only row in a small table, so the search is an exact scan.
+
+On the deployed service I tested one conversation from start to finish. A formal proof went to the mid tier, a follow-up question recalled the answer and dropped to the cheap tier, and a second proof was split into two sub-tasks that ran in parallel. The live demo has a switch for this mode.
+
+The agents only call the three model providers. There are no external tools yet, so I didn't add tool calling or an MCP server.
+
 ## The obvious approach first
 
 <div className="my-6 flex flex-col gap-6 lg:flex-row lg:items-start">
@@ -169,6 +205,8 @@ A concurrency test (Locust, 8 concurrent users, 45 seconds, against the live `/r
     ["p99 latency", "11000 ms"],
   ]}
 />
+
+Prometheus collects request counts, latency, cost and the tier chosen, and a Grafana dashboard plots them. 31 pytest tests cover the decision rule, the statistics, the circuit breaker, and the planner, memory and session code.
 
 ## Try it
 

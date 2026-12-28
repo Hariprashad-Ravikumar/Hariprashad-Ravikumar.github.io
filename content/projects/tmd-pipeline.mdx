@@ -14,6 +14,10 @@ Extracting an analytical form from 30,000+ noisy lattice observables, at a proce
 
 An end-to-end ML pipeline. Monte Carlo lattice data goes through GPU-accelerated CUDA C++ preprocessing, then symbolic regression (PySR) recovers a closed-form analytical expression. Jackknife/bootstrap resampling quantifies uncertainty at every stage.
 
+The observables come from lattice measurements that I wrote as QLUA (Lua) scripts: two- and three-point correlation functions, with my own implementation of the staple-shaped gauge link that defines a TMD. They run on Perlmutter as Slurm job arrays, one job per gauge configuration, and write HDF5.
+
+I also fit non-linear, high-dimensional models to the same data with Bayesian inference in Python. Each fit uses the full covariance matrix, with one fit per jackknife sample spread across CPU cores. Automatic differentiation supplies the gradients and carries the errors through to the final numbers.
+
 ## Architecture
 
 Monte Carlo simulation, then CUDA C++ preprocessing (10× faster than the CPU pipeline it replaced), then PySR symbolic regression, which produces the analytical form. Jackknife/bootstrap error bands cross-check the result.
@@ -24,4 +28,4 @@ Monte Carlo simulation, then CUDA C++ preprocessing (10× faster than the CPU pi
 
 ## Stack
 
-<StackTags items={["CUDA C++", "PySR", "SLURM", "Python", "NERSC Perlmutter", "Jackknife/bootstrap uncertainty quantification"]} />
+<StackTags items={["CUDA C++", "PySR", "QLUA (Lua)", "lsqfit", "HDF5", "SLURM", "Python", "NERSC Perlmutter", "Jackknife/bootstrap uncertainty quantification"]} />

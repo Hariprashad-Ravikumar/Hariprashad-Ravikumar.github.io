@@ -25,8 +25,8 @@ export const PROJECTS: Project[] = [
     slug: "cost-aware-llm-router",
     title: "Cost-Aware Multi-Agent LLM Router",
     oneLiner:
-      "Calibrated router that cuts LLM API cost 93.9% at accuracy parity (96.0% vs 92.0%, overlapping CIs) versus always calling the most capable model.",
-    tags: ["FastAPI", "scikit-learn", "PostgreSQL", "Redis", "Docker"],
+      "Calibrated router that cuts LLM API cost 93.9% at accuracy parity (96.0% vs 92.0%, overlapping CIs) versus always calling the most capable model. A LangGraph multi-agent mode plans, answers in parallel and remembers.",
+    tags: ["FastAPI", "LangGraph", "scikit-learn", "PostgreSQL", "pgvector", "Redis", "Docker"],
     links: [
       { label: "Case study", href: "/projects/cost-aware-llm-router/" },
       {
@@ -187,13 +187,49 @@ export const PROJECTS: Project[] = [
     oneLiner:
       "CUDA and symbolic-regression pipeline that recovers formulas from 30,000+ lattice QCD observables.",
     tags: ["CUDA C++", "PySR", "SLURM", "Python"],
-    links: [{ label: "Case study", href: "/projects/tmd-pipeline/" }],
+    links: [
+      { label: "Case study", href: "/projects/tmd-pipeline/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/QLUA_codes_for_TMD", icon: "github" },
+      { label: "PySR notebooks", href: "https://github.com/Hariprashad-Ravikumar/PySR_Machine_learning_TMD_Lattice", icon: "github" },
+    ],
     cover: {
       mode: "generated",
       src: "/images/bundle/projects/tmd-pipeline-cover",
       alt: "Lattice QCD data for A2B against b_T at several b_L values, with error bars and the PySR symbolic-regression fit drawn through them",
     },
     hasCaseStudy: true,
+  },
+  {
+    slug: "plan-with-me",
+    title: "plan-with-me, a Claude Skill",
+    oneLiner:
+      "Agent skill that makes Claude read the codebase and ask design questions before it plans. It passed 28 of 28 checks on three test tasks, against 10 of 28 without it.",
+    tags: ["Claude", "Agent skills", "Prompt engineering", "Evals"],
+    links: [
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/claude-plan-with-me-skill", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/plan-with-me-cover",
+      alt: "Bar chart of checks passed on three planning tasks: 28 of 28 with the skill, 10 of 28 without it",
+    },
+    hasCaseStudy: false,
+  },
+  {
+    slug: "n8n-job-scout",
+    title: "n8n AI Job Scout",
+    oneLiner:
+      "n8n workflow that pulls openings from company job boards every 12 hours, filters them with plain rules, and has Gemini score only the ones worth reading.",
+    tags: ["n8n", "Gemini API", "JavaScript", "Python"],
+    links: [
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/n8n-ai-job-scout", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/n8n-job-scout-cover",
+      alt: "The workflow's 12 steps in order, from the schedule trigger through three filters to the Gemini scoring steps and the tracker",
+    },
+    hasCaseStudy: false,
   },
   {
     slug: "haribot",
@@ -233,7 +269,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "neural-network-from-scratch",
     title: "Neural Network from Scratch",
-    oneLiner: "Two-layer network in pure NumPy: ReLU + softmax, ~80% accuracy in 60 iterations.",
+    oneLiner: "Two-layer network in pure NumPy: ReLU + softmax, ~80% accuracy in 60 iterations. Reads handwritten digits, with backpropagation written by hand.",
     tags: ["NumPy", "Python"],
     links: [
       {
@@ -253,7 +289,7 @@ export const PROJECTS: Project[] = [
     slug: "z2-lattice-monte-carlo",
     title: "Z₂ Lattice Gauge Monte Carlo",
     oneLiner:
-      "Markov-chain Monte Carlo simulation of Z₂ lattice gauge theory, probing confinement via Wilson loops.",
+      "Markov-chain Monte Carlo simulation of Z₂ lattice gauge theory, probing confinement via Wilson loops. Uses the Metropolis algorithm in several dimensions.",
     tags: ["Python", "Monte Carlo"],
     links: [
       {

@@ -13,6 +13,7 @@ import {
   COURSEWORK,
   EDUCATION,
   INDUSTRY_EXPERIENCE,
+  LEADERSHIP,
   RESEARCH_EXPERIENCE,
   SCHOOLS,
   TEACHING,
@@ -205,6 +206,15 @@ export default function ResumePage() {
 
           <ResumeSection id="teaching" title="Teaching">
             {TEACHING.map((role) => (
+              <div key={role.role}>
+                <p className="text-h3 text-[var(--ink-900)]">{role.role}</p>
+                <p className="text-body prose-measure mt-1 text-[var(--ink-700)]">{role.desc}</p>
+              </div>
+            ))}
+          </ResumeSection>
+
+          <ResumeSection id="leadership" title="Leadership">
+            {LEADERSHIP.map((role) => (
               <div key={role.role}>
                 <p className="text-h3 text-[var(--ink-900)]">{role.role}</p>
                 <p className="text-body prose-measure mt-1 text-[var(--ink-700)]">{role.desc}</p>

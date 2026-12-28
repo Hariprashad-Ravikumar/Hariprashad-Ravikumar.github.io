@@ -14,9 +14,11 @@ Most personal data-science demos stop at a notebook. This one needed to be a rea
 
 The app supports CSV uploads, visualizes trends, fits a scikit-learn regression model, and summarizes the dataset using OpenAI's GPT-3.5 API.
 
+The column you predict from can hold dates or plain numbers. The app reports R² and mean squared error, draws the forecast over your data, and builds a PDF report you can download.
+
 ## Architecture
 
-Backend (Flask) hosted on Microsoft Azure App Service; frontend deployed via GitHub Pages (React).
+Backend (Flask) hosted on Microsoft Azure App Service; frontend deployed via GitHub Pages (React). GitHub Actions builds the backend and deploys it to Azure on every push.
 
 ## Results
 
@@ -24,4 +26,4 @@ Version 1.0.0 (Beta) currently supports linear regression, with plans to add pol
 
 ## Stack
 
-<StackTags items={["Flask", "Azure App Service", "React", "scikit-learn", "pandas", "OpenAI GPT-3.5 API"]} />
+<StackTags items={["Flask", "Azure App Service", "React", "scikit-learn", "pandas", "Matplotlib", "GitHub Actions", "OpenAI GPT-3.5 API"]} />

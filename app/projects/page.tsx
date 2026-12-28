@@ -45,11 +45,14 @@ const PROJECTS_JSON_LD = {
 const MORE = PROJECTS.filter((p) => !p.hasCaseStudy);
 
 /**
- * Five cards per group: two wide cards over three narrow ones on desktop
- * (one full-width card over two pairs on tablet), so no row ends with a
- * single card left on its own.
+ * Three cards a row on desktop, two on tablet. When the count doesn't divide,
+ * the first two or four cards go half-width (and the first one full-width on
+ * tablet), so no row ends with a single card left on its own.
  */
-const SPANS = ["sm:col-span-2 lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
+function span(i: number, count: number): string {
+  const wide = count % 3 === 2 ? 2 : count % 3 === 1 && count > 1 ? 4 : 0;
+  return `${count % 2 && i === 0 ? "sm:col-span-2 " : ""}${i < wide ? "lg:col-span-3" : "lg:col-span-2"}`;
+}
 
 function ProjectGroup({ title, projects }: { title: string; projects: typeof PROJECTS }) {
   return (
@@ -57,7 +60,7 @@ function ProjectGroup({ title, projects }: { title: string; projects: typeof PRO
       <h2 className="text-h3 text-[var(--ink-900)]">{title}</h2>
       <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
         {projects.map((project, i) => (
-          <Reveal key={project.slug} delay={(i % 3) * 0.06} className={projects.length === 5 ? SPANS[i] : "lg:col-span-2"}>
+          <Reveal key={project.slug} delay={(i % 3) * 0.06} className={span(i, projects.length)}>
             <ProjectCard project={project} />
           </Reveal>
         ))}

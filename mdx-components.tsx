@@ -8,6 +8,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <p className="text-body prose-measure mb-3 text-[var(--ink-700)]" {...props} />
     ),
     ul: (props) => <ul className="prose-measure mb-3 list-disc pl-5" {...props} />,
+    ol: (props) => <ol className="prose-measure mb-3 list-decimal pl-5" {...props} />,
     li: (props) => <li className="text-body mb-1 text-[var(--ink-700)]" {...props} />,
     blockquote: (props) => (
       <blockquote

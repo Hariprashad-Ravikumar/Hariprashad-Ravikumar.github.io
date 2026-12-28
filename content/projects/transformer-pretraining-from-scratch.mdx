@@ -33,6 +33,12 @@ A ~57M-non-embedding-parameter decoder-only transformer, pretrained from scratch
   </LinkButton>
 </div>
 
+## The training run
+
+The model trained for 7,630 steps on a single L4 GPU, at about 67,400 tokens a second, and finished at a training loss of 3.16. The GPU was a Google Cloud Spot VM, which can be taken away at any moment. So the training loop saves the model, optimizer and step as it goes, and a restarted job picks up from the last checkpoint.
+
+The loop is plain PyTorch: bf16 mixed precision, `torch.compile`, gradient accumulation, gradient clipping, and a warmup followed by cosine decay. Batches come from memory-mapped token files, so the billion-token corpus never has to fit in RAM. The code is written for distributed training with DistributedDataParallel (DDP), but I have only run it on one GPU, because Google Cloud turned down my request for a second.
+
 ## Evaluation
 
 Held-out loss, perplexity, and bits-per-byte (BPB), measured on ~497K held-out tokens never seen during training. BPB, not raw perplexity, is the metric that is actually comparable across models with different tokenizers, since it normalizes by the byte length of the original text rather than by token count.
@@ -161,7 +167,7 @@ The Triton kernel measured 6.6% slower, not faster. `torch.compile` already lowe
   </LinkButton>
 </div>
 
-The live demo runs the model entirely client-side via ONNX Runtime Web: no server compute, so it's free to host as a static page with no paid backend.
+The live demo runs the model entirely client-side via ONNX Runtime Web: no server compute, so it's free to host as a static page with no paid backend. The weights, tokenizer and model code are also on the Hugging Face Hub and load through `AutoModelForCausalLM`.
 
 ## Stack
 

@@ -21,6 +21,8 @@ const STACK = [
   { label: "SQLAlchemy / Alembic", Icon: SQLAlchemyIcon },
   { label: "PostgreSQL (Neon)", Icon: PostgreSQLIcon },
   { label: "Redis (Upstash)", Icon: RedisIcon },
+  { label: "LangGraph", Icon: null },
+  { label: "pgvector", Icon: null },
   { label: "scikit-learn", Icon: ScikitLearnIcon },
   { label: "Hugging Face (sentence-transformers)", Icon: HuggingFaceIcon },
   { label: "Prometheus", Icon: PrometheusIcon },
@@ -42,7 +44,7 @@ export default function TechStack() {
           key={label}
           className="material-trim flex items-center gap-1.5 rounded-[var(--r-sm)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-500)]"
         >
-          <Icon className="h-4 w-auto" />
+          {Icon && <Icon className="h-4 w-auto" />}
           {label}
         </span>
       ))}

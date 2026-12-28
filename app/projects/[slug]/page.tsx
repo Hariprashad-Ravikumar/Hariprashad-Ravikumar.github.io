@@ -56,7 +56,7 @@ const H1_OVERRIDES: Partial<Record<CaseStudySlug, { line1: string; line2: string
 // project's cover and its demo/code links under the title.
 const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-datascience-lab", "llm-distill-cpu", "opengrammar", "skyglass", "open-overleaf"]);
 
-// The TMD pipeline has no public code; its talk slides are the next thing to read.
+// Talk slides that go with a case study.
 const EXTRA_LINKS: Record<string, { label: string; href: string }[]> = {
   "tmd-pipeline": [
     {

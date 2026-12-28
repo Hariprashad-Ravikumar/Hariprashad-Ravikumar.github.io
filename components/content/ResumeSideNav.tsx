@@ -12,6 +12,7 @@ const SECTIONS = [
   { id: "certifications", label: "Certifications" },
   { id: "schools", label: "Schools and workshops" },
   { id: "teaching", label: "Teaching" },
+  { id: "leadership", label: "Leadership" },
 ];
 
 export default function ResumeSideNav() {
