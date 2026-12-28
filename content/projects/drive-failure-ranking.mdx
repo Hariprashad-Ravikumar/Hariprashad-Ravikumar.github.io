@@ -1,0 +1,50 @@
+import ResultsTable from "@/components/content/ResultsTable";
+import MetricTile from "@/components/ui/MetricTile";
+
+Backblaze publishes a simple rule for spotting hard drives in trouble: flag a drive as soon as any of five SMART error counters goes above zero. The rule flags thousands of drives and gives no order. If you can only replace a set number a month, which ones should go first?
+
+I built a model that ranks the flagged drives by how likely each one is to fail in the next 90 days. It uses the public Backblaze Drive Stats data for 10 enterprise drive models from one manufacturer. This is an independent project.
+
+<section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
+  <MetricTile value="182" label="failures averted in 950 simulated replacements (148 when sorting by the raw counter)" />
+  <MetricTile value="0.250" label="PR-AUC on drives the model never saw (0.058 by chance)" />
+  <MetricTile value="113,507" label="drives in the daily data, mid-2024 to end-2025" />
+  <MetricTile value="48" label="features per drive per month" />
+</section>
+
+## Data
+
+I used SQL in DuckDB to turn several gigabytes of daily readings into one row per flagged drive per month: 73,805 rows from 7,124 drives over 19 month-ends. The label is 1 if the drive fails within the next 90 days, and 6.0% of rows are. Rows whose outcome isn't known yet are dropped.
+
+The split is by drive, with a fixed hash of the serial number, so no drive appears in both training and test.
+
+## Features and model
+
+For each of the three counters that matter on these drives, the features describe its history: the value today, days since it first went above zero, and how much it rose, dropped and moved over the last 7, 30 and 90 days. Power-on hours, power cycles, temperature, model and capacity add context.
+
+The model is LightGBM with shallow trees and early stopping on a validation set. Its probability is used only to rank drives.
+
+## Results
+
+All numbers come from the 2,140 test drives.
+
+<ResultsTable
+  headers={["Method", "PR-AUC", "Failures averted (of 950 replacements)"]}
+  rows={[
+    ["LightGBM", "0.250", "182"],
+    ["Logistic regression, same features", "0.223", "162"],
+    ["Sort by raw SMART 197", "0.138", "148"],
+  ]}
+/>
+
+The simulation replaces the 50 riskiest flagged drives every month. At that budget, 19% of the drives it replaced would have failed within 90 days, and it reached 34% of the test drives that were ever that close to failing.
+
+A test in the repository derives every number above again from the data and the saved model.
+
+## Limits
+
+- **Same months in training and test.** The model is tested on drives it hasn't seen, not on future months. A forward-in-time test is the next step.
+- **Judgment calls.** I picked the features and the 7, 30 and 90 day windows by hand, without a systematic search.
+- **One fleet.** The data covers one public fleet and one manufacturer's drives, so I make no claim about others.
+
+Hard drive data: Backblaze Drive Stats, with credit to Backblaze as the source.

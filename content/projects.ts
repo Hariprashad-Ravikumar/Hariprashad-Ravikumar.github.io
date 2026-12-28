@@ -98,6 +98,23 @@ export const PROJECTS: Project[] = [
     hasCaseStudy: true,
   },
   {
+    slug: "drive-failure-ranking",
+    title: "Ranking Hard Drives by Failure Risk",
+    oneLiner:
+      "LightGBM model that ranks flagged hard drives by 90-day failure risk, on public Backblaze data: 182 failures averted in 950 simulated replacements, against 148 for the raw counter.",
+    tags: ["LightGBM", "DuckDB", "SQL", "pandas", "pytest"],
+    links: [
+      { label: "Case study", href: "/projects/drive-failure-ranking/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/smart-drive-failure-ranking", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/drive-failure-ranking-cover",
+      alt: "Failing drives averted over 19 months: LightGBM model 182, logistic regression 162, sorting by raw SMART 197 148",
+    },
+    hasCaseStudy: true,
+  },
+  {
     slug: "opengrammar",
     title: "OpenGrammar",
     oneLiner:

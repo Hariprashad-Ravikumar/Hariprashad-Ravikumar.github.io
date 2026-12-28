@@ -53,6 +53,7 @@ export const WORK: WorkItem[] = [
   { id: "router", title: "Cost-Aware Multi-Agent LLM Router", short: "LLM router", kind: "project", page: "/projects/cost-aware-llm-router/" },
   { id: "transformer", title: "Transformer Pretrained From Scratch", short: "Transformer from scratch", kind: "project", page: "/projects/transformer-pretraining-from-scratch/" },
   { id: "distill", title: "Distilling a 70B LLM into a 23 MB CPU Model", short: "70B LLM distilled to CPU", kind: "project", page: "/projects/llm-distill-cpu/" },
+  { id: "drives", title: "Ranking Hard Drives by Failure Risk", short: "Drive failure ranking", kind: "project", page: "/projects/drive-failure-ranking/" },
   { id: "hamr", title: "Enterprise HAMR Simulator, Western Digital", short: "HAMR simulator, WD", kind: "project", page: "/projects/wd-internship-2026/" },
   { id: "tmd", title: "Lattice QCD TMD Pipeline", short: "Lattice QCD pipeline", kind: "research", page: "/projects/tmd-pipeline/" },
   { id: "edm", title: "Nucleon EDMs with Los Alamos", short: "Nucleon EDMs, LANL", kind: "research", page: "/research/" },
@@ -156,10 +157,18 @@ export const SKILL_GROUPS: SkillGroup[] = [
         ],
       },
       {
+        id: "boosting",
+        label: "LightGBM",
+        family: "framework",
+        aliases: ["lightgbm", "gradient boosting", "gradient boosted", "decision tree", "decision tree learning", "tree-based models"],
+        proofs: [{ w: "drives", q: "The model is LightGBM with shallow trees and early stopping on a validation set." }],
+      },
+      {
         id: "features",
         label: "Feature engineering",
         aliases: ["feature engineering", "feature generation", "feature extraction"],
-        proofs: [{ w: "router", q: "For every prompt, a single draft call to the cheap tier produces four measurable features:" }],
+        proofs: [{ w: "drives", q: "For each of the three counters that matter on these drives, the features describe its history" },
+          { w: "router", q: "For every prompt, a single draft call to the cheap tier produces four measurable features:" }],
       },
       {
         id: "symbolic-regression",
@@ -380,12 +389,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "hamr", s: "NumPy/SciPy" },
         ],
       },
-      { id: "pandas", label: "pandas", aliases: ["pandas"], proofs: [{ w: "forecast", s: "pandas" }] },
+      { id: "pandas", label: "pandas", aliases: ["pandas"], proofs: [{ w: "drives", s: "pandas" }, { w: "forecast", s: "pandas" }] },
       {
         id: "forecasting",
         label: "Predictive modeling",
         aliases: ["forecasting", "predictive modeling", "predictive models", "predictive analytics", "prediction models", "forecast", "predictive"],
         proofs: [
+          { w: "drives", q: "I built a model that ranks the flagged drives by how likely each one is to fail in the next 90 days." },
           { w: "hamr", q: "Engineers can now predict and reduce erasure computationally." },
           { w: "forecast", q: "A full-stack forecasting tool built to explore the complete data science pipeline end to end" },
         ],
@@ -419,6 +429,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         aliases: ["=SQL", "sql queries", "postgresql", "postgres", "sqlite", "=RDBMS", "relational databases", "sqlalchemy", "databases"],
         proofs: [
           { w: "router", q: "with Postgres logging every routing decision" },
+          { w: "drives", q: "I used SQL in DuckDB to turn several gigabytes of daily readings into one row per flagged drive per month" },
           { w: "overleaf", q: "SQLite through Node's built-in node:sqlite for accounts and sharing" },
         ],
       },
@@ -892,7 +903,7 @@ export const OUTSIDE: OutsideTerm[] = [
   // Machine learning
   { label: "JAX", aliases: ["=JAX", "=Jax", "=Flax"], near: "pytorch", family: "framework" },
   { label: "Keras", aliases: ["=Keras", "=keras"], near: "deep-learning", family: "framework" },
-  { label: "XGBoost", aliases: ["xgboost", "lightgbm", "catboost", "gradient boosting", "random forest", "decision tree", "decision tree learning", "tree-based models"], near: "scikit-learn", family: "framework" },
+  { label: "XGBoost", aliases: ["xgboost", "catboost", "random forest"], near: "boosting", family: "framework" },
   { label: "Clustering", aliases: ["clustering", "unsupervised learning", "k-means", "dimensionality reduction"], near: "scikit-learn" },
   { label: "Reinforcement learning", aliases: ["reinforcement learning", "=RL"] },
   { label: "Computer vision", aliases: ["computer vision", "image processing", "opencv", "image classification", "object detection", "image segmentation"] },
