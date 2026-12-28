@@ -10,6 +10,7 @@ import { springDefault, springPress } from "@/lib/springs";
 import ThemeToggle from "./ThemeToggle";
 import CommandMenu, { SearchButton } from "./CommandMenu";
 import PageInspector, { PageInspectorButton } from "./PageInspector";
+import SkillMapHost, { MapButton } from "@/components/map/MapButton";
 import type { BuildInfo } from "@/lib/build-info";
 
 const LINKS = [
@@ -150,6 +151,7 @@ export default function Nav({ build }: { build: BuildInfo }) {
               <li aria-hidden="true" className="mx-2 h-6 w-px bg-[var(--line)]" />
               <li className="flex items-center gap-1.5">
                 <SearchButton />
+                <MapButton />
                 <PageInspectorButton />
                 <ThemeToggle />
               </li>
@@ -157,6 +159,7 @@ export default function Nav({ build }: { build: BuildInfo }) {
 
             <div className="flex items-center gap-1.5 lg:hidden">
             <SearchButton />
+            <MapButton />
             <PageInspectorButton />
             <ThemeToggle />
             <button
@@ -185,6 +188,7 @@ export default function Nav({ build }: { build: BuildInfo }) {
 
       <CommandMenu />
       <PageInspector build={build} />
+      <SkillMapHost />
 
       {/* Rendered as a sibling of motion.header, not a descendant — that
           header carries an inline `backdrop-filter`, which (like `transform`)

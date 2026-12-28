@@ -7,6 +7,7 @@
     "build": "mkdir -p public/cv && cp cv/CV_HARI.pdf public/cv/CV_HARI.pdf && next build --webpack && touch out/.nojekyll",
     "start": "next start",
     "lint": "eslint",
+    "test:map": "node --test --experimental-strip-types scripts/skill-match.test.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "og:screenshots": "node scripts/generate-og-screenshots.mjs",
     "audit:themes": "node scripts/audit-themes.mjs"

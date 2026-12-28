@@ -44,3 +44,24 @@ export function CloseIcon({ className = "h-5 w-5" }: IconProps) {
     </svg>
   );
 }
+
+/** Three linked dots, drawn to match the Phosphor light icons beside it. */
+export function MapIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 256 256"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="12"
+      strokeLinecap="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <circle cx="128" cy="60" r="26" />
+      <circle cx="58" cy="188" r="26" />
+      <circle cx="198" cy="188" r="26" />
+      <path d="M115 83 71 165M141 83l44 82M84 188h88" />
+    </svg>
+  );
+}
