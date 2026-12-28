@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-static>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Research Auditor</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4v24M10 4h12M10 28h12' stroke='%230b6bcb' stroke-width='3' fill='none'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230b6bcb'/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M10 4h12M10 28h12"/><circle cx="16" cy="16" r="5"/></svg>AI Research Auditor</h1>
+  <div class="controls">
+    <label>Model <select id="model"></select></label>
+    <span id="mode"></span>
+  </div>
+</header>
+<form id="ask" hidden>
+  <input id="question" type="text" maxlength="1000" autocomplete="off" aria-label="Question" placeholder="Ask the papers a question">
+  <button>Ask</button>
+</form>
+<main>
+  <nav aria-label="Recorded questions">
+    <div id="filters" role="group" aria-label="Question type"></div>
+    <ol id="questions"></ol>
+  </nav>
+  <article id="answer" aria-live="polite"></article>
+  <aside id="source" aria-label="Source passage"></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

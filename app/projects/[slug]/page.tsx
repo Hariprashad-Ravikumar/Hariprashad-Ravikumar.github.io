@@ -17,6 +17,7 @@ const CASE_STUDIES = {
   "cost-aware-llm-router": () => import("@/content/projects/cost-aware-llm-router.mdx"),
   "transformer-pretraining-from-scratch": () =>
     import("@/content/projects/transformer-pretraining-from-scratch.mdx"),
+  "ai-research-auditor": () => import("@/content/projects/ai-research-auditor.mdx"),
   "llm-distill-cpu": () => import("@/content/projects/llm-distill-cpu.mdx"),
   "drive-failure-ranking": () => import("@/content/projects/drive-failure-ranking.mdx"),
   opengrammar: () => import("@/content/projects/opengrammar.mdx"),
@@ -55,7 +56,7 @@ const H1_OVERRIDES: Partial<Record<CaseStudySlug, { line1: string; line2: string
 
 // Case studies whose prose has no picture or links of its own get the
 // project's cover and its demo/code links under the title.
-const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-datascience-lab", "llm-distill-cpu", "drive-failure-ranking", "opengrammar", "skyglass", "open-overleaf"]);
+const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-research-auditor", "ai-datascience-lab", "llm-distill-cpu", "drive-failure-ranking", "opengrammar", "skyglass", "open-overleaf"]);
 
 // Talk slides that go with a case study.
 const EXTRA_LINKS: Record<string, { label: string; href: string }[]> = {

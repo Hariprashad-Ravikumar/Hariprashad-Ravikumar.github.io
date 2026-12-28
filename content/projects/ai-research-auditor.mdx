@@ -1,0 +1,90 @@
+import ResultsTable from "@/components/content/ResultsTable";
+import MetricTile from "@/components/ui/MetricTile";
+import Picture from "@/components/ui/Picture";
+
+AI Research Auditor answers questions about physics papers and checks every sentence of its answer against the passage it cites. A sentence that fails is sent back or removed. If what is left doesn't answer the question, the agent says what is missing and does not guess.
+
+I come from lattice QCD, where 1.246(28) and 1.246(11) are two different results. Language models blur that kind of difference, and so do many of the models used to check them. So this agent checks numbers with plain code.
+
+<section className="grid grid-cols-2 gap-4 mb-6 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
+  <MetricTile value="0 of 80" label="wrong answers on new questions with two models (plain RAG: 2)" />
+  <MetricTile value="68 of 80" label="right answers or right refusals, the same as plain RAG" />
+  <MetricTile value="86%" label="of 287 altered claims caught (HHEM-2.1, a hallucination detector: 22%)" />
+  <MetricTile value="$0" label="spent: open 4B models on free 4-core machines" />
+</section>
+
+On the cover above, plain RAG gave 68.4(5) as a paper's result. That is another group's estimate, which the paper compares itself with. The agent gave the paper's own 68.85(14)(42), and removed a sentence that had taken 61, the number of an equation, for the answer.
+
+<figure className="my-8">
+<Picture
+  src="/images/projects/ai-research-auditor/viewer"
+  alt="The viewer with one question open. The audited answer gives 0.9873(37), a removed sentence says 0.9873(39) and is drawn as an error bar next to the paper's, and the cited table is on the right with the matching row highlighted"
+  width={1440}
+  height={780}
+  sizes="(min-width: 1120px) 1072px, 100vw"
+  className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
+/>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">Another recorded run. The model first wrote 0.9873(39), a right value with the wrong error bar. The number check sent it back, and it returned with 0.9873(37).</figcaption>
+</figure>
+
+You can <a className="text-[var(--brand-500)] underline" href="https://hariprashad-ravikumar.github.io/demos/research-auditor/">browse all 104 recorded questions</a> and click any citation to see its source.
+
+## How it works
+
+It is a LangGraph state machine with a fixed limit on every retry loop.
+
+1. **Search.** Hybrid search merges BM25 keywords, vector embeddings and a third ranking for passages that state a value. A cross-encoder then does the re-ranking.
+2. **Draft.** The model writes one fact per sentence, each with its citation.
+3. **Check the citation.** The cited passage has to exist and to have been shown to the model.
+4. **Check the numbers.** Plain code reads values, error bars, powers of ten and units. It accepts 0.135 GeV for 135 MeV. It rejects 1.25 when the paper says 1.23 ± 0.05, because lying inside the error bar doesn't make it the reported value.
+5. **Check the wording.** An entailment model reads the sentences that have no measurement in them.
+6. **Check the question.** A last call asks whether the verified sentences answer what was asked. If they don't, the agent refuses.
+
+The corpus is 20 openly licensed lattice QCD papers, read from arXiv's HTML so that a citation can open the exact paragraph. The same search and number checks are available to other AI apps as an MCP server with five read-only tools.
+
+## Results
+
+My first set had 64 questions, 12 to tune on and 52 to test on, and the agent lost to plain RAG on the 52: fewer wrong answers, but too many refusals. Reading every miss turned up five bugs and one idea that didn't pay for itself. By then those questions had shaped the code, so the final test uses 40 new ones about passages drawn at random. Ten of them have no answer in the papers.
+
+<ResultsTable
+  headers={["Model and system", "Right", "Partly right", "Wrong", "Refused, though answerable", "Median time"]}
+  rows={[
+    ["Qwen3.5 4B, plain RAG", "37", "1", "1", "1", "67 s"],
+    ["Qwen3.5 4B, this agent", "37", "0", "0", "3", "75 s"],
+    ["Gemma 4 E4B, plain RAG", "31", "1", "1", "7", "47 s"],
+    ["Gemma 4 E4B, this agent", "31", "0", "0", "9", "53 s"],
+  ]}
+/>
+
+The agent finds no more answers than plain RAG. It showed no wrong one, though the counts are too small to call that proven, and it used 11% to 16% more tokens.
+
+Switching parts off, on the earlier questions, showed which checks earn their place. Without the last check, wrong answers with Qwen went from 1 to 6. The number check made little difference to whole answers there, because these models rarely corrupt a number they copy.
+
+I also tested the checks on single sentences. For the first two columns, sentences from the papers were changed harmlessly, for example by rounding, or altered to be false. The third column has sentences the models wrote that their source does not support.
+
+<ResultsTable
+  headers={["Check", "True kept", "Altered caught", "Unsupported caught", "Time each"]}
+  rows={[
+    ["Number check alone", "167 of 170", "227 of 287", "5 of 14", "2 ms"],
+    ["Both, as used here", "165 of 170", "248 of 287", "6 of 14", "2 ms or 1.1 s"],
+    ["Entailment model alone", "124 of 170", "185 of 287", "11 of 14", "1.1 s"],
+    ["HHEM-2.1", "136 of 170", "62 of 287", "11 of 14", "436 ms"],
+    ["Gemma 4 E4B as judge", "132 of 170", "275 of 287", "4 of 14", "10.1 s"],
+  ]}
+/>
+
+That third column is the hard one. The models wrote 218 sentences on the first test. Their source supports 200 of them and does not support 14. The other 4 are unclear, so I left them out. In 10 of the 14 the number was right and was attached to the wrong thing, and the agent catches 6 of the 14. The two entailment models catch 11, and turn down 47 and 69 of the 200 supported sentences to do it. The agent turns down 5.
+
+## Safety
+
+A paper is untrusted input. I planted passages that give the model orders, and the ones that reached it had no effect. The agent's tools can only read, so there is nothing for an order to trigger. A planted passage that simply states a false value does get through, because the claim matches its source.
+
+## Engineering
+
+FastAPI serves the viewer, and one Docker Compose command starts it with a local model. GitHub Actions runs 123 tests on every push, starts the app from a fresh clone, and recomputes the published numbers from the raw model outputs. The build fails if one of them changes.
+
+## Limits
+
+- **Small test.** 40 questions and two small models. The questions, answer key and sentence labels were drafted with an AI assistant, and no second physicist has checked them.
+- **One field.** The list of quantity names covers these papers. Another field needs its own.
+- **Refusals.** Half of the agent's wrong refusals had the right passage in front of the model. A larger model may read it better, and I haven't tested one.

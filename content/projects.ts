@@ -55,6 +55,24 @@ export const PROJECTS: Project[] = [
     hasCaseStudy: true,
   },
   {
+    slug: "ai-research-auditor",
+    title: "AI Research Auditor",
+    oneLiner:
+      "LangGraph agent that answers questions about physics papers and checks every sentence and number against its source. On 40 new questions with two open models it ties plain RAG on right answers and shows no wrong one.",
+    tags: ["Python", "LangGraph", "MCP", "RAG", "FastAPI", "ONNX Runtime", "Docker"],
+    links: [
+      { label: "Case study", href: "/projects/ai-research-auditor/" },
+      { label: "Browse the runs", href: "https://hariprashad-ravikumar.github.io/demos/research-auditor/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/AI-Research-Auditor", icon: "github" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/ai-research-auditor-cover",
+      alt: "The auditor's viewer: a checked answer with its source highlighted, and one removed sentence. Plain RAG gave 68.4(5), the audited answer 68.85(14)(42)",
+    },
+    hasCaseStudy: true,
+  },
+  {
     slug: "transformer-pretraining-from-scratch",
     title: "Transformer Pretrained From Scratch",
     oneLiner:

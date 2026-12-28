@@ -52,6 +52,7 @@ export type OutsideTerm = { label: string; aliases: string[]; near?: string; lis
 export const WORK: WorkItem[] = [
   { id: "router", title: "Cost-Aware Multi-Agent LLM Router", short: "LLM router", kind: "project", page: "/projects/cost-aware-llm-router/" },
   { id: "transformer", title: "Transformer Pretrained From Scratch", short: "Transformer from scratch", kind: "project", page: "/projects/transformer-pretraining-from-scratch/" },
+  { id: "auditor", title: "AI Research Auditor", short: "AI Research Auditor", kind: "project", page: "/projects/ai-research-auditor/" },
   { id: "distill", title: "Distilling a 70B LLM into a 23 MB CPU Model", short: "70B LLM distilled to CPU", kind: "project", page: "/projects/llm-distill-cpu/" },
   { id: "drives", title: "Ranking Hard Drives by Failure Risk", short: "Drive failure ranking", kind: "project", page: "/projects/drive-failure-ranking/" },
   { id: "hamr", title: "Enterprise HAMR Simulator, Western Digital", short: "HAMR simulator, WD", kind: "project", page: "/projects/wd-internship-2026/" },
@@ -188,6 +189,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
           "LLM evaluation", "ablations", "ablation studies", "measure agent quality", "model validation", "structured evaluation pipelines", "test harnesses",
         ],
         proofs: [
+          { w: "auditor", q: "By then those questions had shaped the code, so the final test uses 40 new ones about passages drawn at random." },
           { w: "router", q: "The real test is a fully disjoint 50-prompt holdout set the calibrator never touched" },
           { w: "distill", q: "The build fails if keep/drop F1 drops below 0.60." },
           { w: "planskill", q: "It passed 28 of 28 checks on three test tasks, against 10 of 28 without it." },
@@ -254,6 +256,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         label: "AI agents",
         aliases: ["AI agent", "agentic", "LLM agents", "agent workflows", "multi-agent", "autonomous agents", "language-model agents", "agent orchestration", "agentic frameworks", "agents and automations", "agent skills", "multi-agent systems"],
         proofs: [
+          { w: "auditor", q: "If what is left doesn't answer the question, the agent says what is missing and does not guess." },
           { w: "router", q: "a planner splits a request, specialist agents answer the parts in parallel, and a synthesizer puts them together" },
           { w: "planskill", q: "Agent skill that makes Claude read the codebase and ask design questions before it plans." },
         ],
@@ -263,14 +266,26 @@ export const SKILL_GROUPS: SkillGroup[] = [
         label: "LangGraph",
         family: "agentlib",
         aliases: ["langgraph"],
-        proofs: [{ w: "router", q: "It is a LangGraph state graph of AI agents that share the same three model tiers" }],
+        proofs: [{ w: "router", q: "It is a LangGraph state graph of AI agents that share the same three model tiers" }, { w: "auditor", q: "It is a LangGraph state machine with a fixed limit on every retry loop." }],
       },
       {
         id: "vector-search",
         label: "RAG, vector search",
         family: "vector",
         aliases: ["=RAG", "retrieval-augmented", "retrieval augmented generation", "vector database", "vector db", "vector store", "vector search", "pgvector", "semantic search", "similarity search"],
-        proofs: [{ w: "router", q: "Long-term memory stores past questions and answers as embeddings in pgvector, on the same Postgres database, and carries facts across conversations." }],
+        proofs: [{ w: "router", q: "Long-term memory stores past questions and answers as embeddings in pgvector, on the same Postgres database, and carries facts across conversations." }, { w: "auditor", q: "Hybrid search merges BM25 keywords, vector embeddings and a third ranking for passages that state a value." }],
+      },
+      {
+        id: "hybrid-search",
+        label: "Hybrid search, re-ranking",
+        aliases: ["retrieval systems", "retrieval pipelines", "hybrid search", "re-ranking", "reranking"],
+        proofs: [{ w: "auditor", q: "Hybrid search merges BM25 keywords, vector embeddings and a third ranking for passages that state a value. A cross-encoder then does the re-ranking." }],
+      },
+      {
+        id: "mcp",
+        label: "MCP servers",
+        aliases: ["=MCP", "model context protocol"],
+        proofs: [{ w: "auditor", q: "The same search and number checks are available to other AI apps as an MCP server with five read-only tools." }],
       },
       {
         id: "prompting",
@@ -319,6 +334,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         label: "NLP, embeddings",
         aliases: ["=NLP", "natural language processing", "text classification", "embeddings", "embedding models", "tokenization", "text data", "natural language"],
         proofs: [
+          { w: "auditor", q: "An entailment model reads the sentences that have no measurement in them." },
           { w: "router", q: "Cosine distance between the prompt's embedding" },
           { w: "distill", q: "Score every model on the 10,000 test pages." },
           { w: "transformer", q: "with a custom byte-level BPE tokenizer" },
@@ -506,6 +522,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         weight: 0.5,
         aliases: ["python", "python3"],
         proofs: [
+          { w: "auditor", s: "Python" },
           { w: "hamr", q: "A modular Python physics and statistical library backs the frontend, calculating these metrics in parallel." },
           { w: "router", s: "Python" },
           { w: "transformer", s: "Python" },
@@ -568,6 +585,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         family: "backend",
         aliases: ["fastapi", "=Flask", "=flask", "python backend", "python web frameworks", "backend development", "backend services", "back-end development"],
         proofs: [
+          { w: "auditor", q: "FastAPI serves the viewer" },
           { w: "router", q: "It runs as a FastAPI service" },
           { w: "forecast", q: "Backend (Flask) hosted on Microsoft Azure App Service" },
           { w: "haribot", s: "Flask" },
@@ -672,6 +690,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         label: "Docker",
         aliases: ["docker", "containers", "containerization", "containerized", "containerised", "docker compose"],
         proofs: [
+          { w: "auditor", q: "one Docker Compose command starts it with a local model" },
           { w: "router", q: "fixed by baking the model into the Docker image at build time" },
           { w: "overleaf", q: "CI also builds the Docker image and compiles three templates inside it." },
           { w: "grammar", q: "Then start LanguageTool with docker compose up -d." },
@@ -689,6 +708,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         family: "ci",
         aliases: ["ci/cd", "=CI", "=CICD", "=CI / CD", "continuous integration", "continuous delivery", "continuous deployment", "github actions", "jenkins", "=DevOps", "ci/cd pipelines", "build pipelines"],
         proofs: [
+          { w: "auditor", q: "GitHub Actions runs 123 tests on every push, starts the app from a fresh clone, and recomputes the published numbers from the raw model outputs." },
           { w: "hamr", q: "We packaged it as a modular Python library and deployed it on Kubernetes via Jenkins CI/CD." },
           { w: "distill", q: "GitHub Actions runs the unit tests and a quick eval of the int8 model on every push." },
           { w: "skyglass", q: "GitHub Actions runs the engine tests, builds the APK, starts the app on an Android 14 emulator and saves screenshots on every push." },
@@ -890,11 +910,9 @@ export const OUTSIDE: OutsideTerm[] = [
   { label: "Business intelligence", aliases: ["business intelligence", "=BI tools", "=KPI", "=KPIs"], near: "visualization" },
 
   // LLM applications
-  { label: "Hybrid search, re-ranking", aliases: ["retrieval systems", "retrieval pipelines", "hybrid search", "re-ranking", "reranking"], near: "vector-search" },
   { label: "Pinecone and similar", aliases: ["=Pinecone", "=Weaviate", "=Milvus", "=Qdrant", "=Chroma", "=FAISS"], near: "vector-search", family: "vector" },
   { label: "Tool calling", aliases: ["tool use", "tool calling", "function calling"], near: "agents" },
   { label: "LangChain", aliases: ["langchain", "llamaindex", "crewai", "autogen", "semantic kernel", "claude agent sdk", "openai agents sdk"], near: "langgraph", family: "agentlib" },
-  { label: "MCP servers", aliases: ["=MCP", "model context protocol"] },
   { label: "LLM observability", aliases: ["=Langfuse", "=LangSmith", "opentelemetry", "AI observability", "=Phoenix", "=Braintrust", "llm observability"] },
   { label: "RLHF", aliases: ["=RLHF", "=DPO", "=PPO", "=GRPO", "preference tuning"] },
   { label: "LoRA", aliases: ["=LoRA", "=QLoRA", "=PEFT"], near: "fine-tuning" },
