@@ -1,32 +1,32 @@
 {
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
- "updated": "2026-12-27",
- "publicRepos": 36,
+ "updated": "2026-12-28",
+ "publicRepos": 39,
  "recent": [
   {
-   "name": "Skyglass",
-   "description": "Free, open-source night sky planetarium for Android",
-   "url": "https://github.com/Hariprashad-Ravikumar/Skyglass",
-   "language": "Kotlin",
-   "color": "#A97BFF",
-   "pushed": "2026-12-20"
+   "name": "Open-OverLeaf",
+   "description": "Open-source alternative to Overleaf™: a self-hosted LaTeX editor with real-time co-editing and GitHub sync. Not affiliated with or endorsed by Overleaf.",
+   "url": "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf",
+   "language": "TypeScript",
+   "color": "#3178c6",
+   "pushed": "2026-12-28"
   },
   {
    "name": "OpenGrammar",
-   "description": "Open-source writing assistant for Chrome that runs fully on your machine.",
+   "description": "Private grammar and spell checker for Chrome that runs on your own computer, with rewrites from a local LLM. Uses LanguageTool and Ollama.",
    "url": "https://github.com/Hariprashad-Ravikumar/OpenGrammar",
    "language": "JavaScript",
    "color": "#f1e05a",
-   "pushed": "2026-12-20"
+   "pushed": "2026-12-28"
   },
   {
-   "name": "PySR_Machine_learning_TMD_Lattice",
-   "description": "This repository contains PySR codes for Lattice TMD project",
-   "url": "https://github.com/Hariprashad-Ravikumar/PySR_Machine_learning_TMD_Lattice",
-   "language": "Jupyter Notebook",
-   "color": "#DA5B0B",
-   "pushed": "2026-12-19"
+   "name": "AI-Research-Auditor",
+   "description": "LangGraph agent that answers questions about physics papers and checks every sentence and number against its source. Benchmarked against plain RAG.",
+   "url": "https://github.com/Hariprashad-Ravikumar/AI-Research-Auditor",
+   "language": "Python",
+   "color": "#3572A5",
+   "pushed": "2026-12-28"
   }
  ],
  "languages": [
@@ -41,13 +41,13 @@
    "count": 12
   },
   {
-   "name": "HTML",
-   "color": "#e34c26",
-   "count": 3
-  },
-  {
    "name": "Python",
    "color": "#3572A5",
+   "count": 5
+  },
+  {
+   "name": "HTML",
+   "color": "#e34c26",
    "count": 3
   },
   {
@@ -64,102 +64,107 @@
    "name": "Kotlin",
    "color": "#A97BFF",
    "count": 1
+  },
+  {
+   "name": "TypeScript",
+   "color": "#3178c6",
+   "count": 1
   }
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1180599143,
-  "repos": 36,
+  "totalBytes": 1181720791,
+  "repos": 39,
   "languages": [
    {
     "name": "TeX",
     "color": "#3D6117",
     "bytes": 4736670,
     "repos": 12,
-    "percent": 32.0
+    "percent": 29.5
    },
    {
     "name": "Jupyter Notebook",
     "color": "#DA5B0B",
     "bytes": 222897487,
     "repos": 13,
-    "percent": 28.6
+    "percent": 26.4
    },
    {
     "name": "Python",
     "color": "#3572A5",
-    "bytes": 560432,
-    "repos": 9,
-    "percent": 9.8
+    "bytes": 781747,
+    "repos": 10,
+    "percent": 13.9
    },
    {
     "name": "Wolfram Language",
     "color": "#dd1100",
     "bytes": 916563711,
     "repos": 3,
-    "percent": 8.0
+    "percent": 7.3
    },
    {
     "name": "HTML",
     "color": "#e34c26",
     "bytes": 8079826,
     "repos": 7,
-    "percent": 7.6
+    "percent": 7.0
+   },
+   {
+    "name": "TypeScript",
+    "color": "#3178c6",
+    "bytes": 1544778,
+    "repos": 2,
+    "percent": 4.4
    },
    {
     "name": "JavaScript",
     "color": "#f1e05a",
-    "bytes": 225508,
-    "repos": 3,
-    "percent": 2.9
+    "bytes": 294535,
+    "repos": 5,
+    "percent": 3.0
    },
    {
     "name": "Kotlin",
     "color": "#A97BFF",
     "bytes": 1043521,
     "repos": 1,
-    "percent": 2.8
-   },
-   {
-    "name": "TypeScript",
-    "color": "#3178c6",
-    "bytes": 808533,
-    "repos": 1,
-    "percent": 2.3
+    "percent": 2.6
    },
    {
     "name": "Cuda",
     "color": "#3A4E3A",
     "bytes": 101070,
     "repos": 2,
-    "percent": 1.4
+    "percent": 1.3
    },
    {
     "name": "BibTeX Style",
     "color": null,
     "bytes": 669696,
     "repos": 2,
-    "percent": 1.3
+    "percent": 1.2
    },
    {
     "name": "Lua",
     "color": "#000080",
     "bytes": 2244819,
     "repos": 3,
-    "percent": 1.3
+    "percent": 1.2
+   },
+   {
+    "name": "CSS",
+    "color": "#663399",
+    "bytes": 105020,
+    "repos": 4,
+    "percent": 0.7
    },
    {
     "name": "C++",
     "color": "#f34b7d",
     "bytes": 12496426,
     "repos": 1,
-    "percent": 0.7
-   },
-   {
-    "name": "CSS",
-    "color": "#663399",
-    "bytes": 34534,
-    "repos": 3,
     "percent": 0.6
    },
    {
@@ -172,7 +177,7 @@
    {
     "name": "MDX",
     "color": "#fcb32c",
-    "bytes": 62036,
+    "bytes": 86611,
     "repos": 1,
     "percent": 0.2
    },
@@ -186,9 +191,9 @@
   ]
  },
  "activity": {
-  "from": "2025-12-21",
-  "to": "2026-12-27",
-  "commits": 308,
+  "from": "2025-12-28",
+  "to": "2026-12-28",
+  "commits": 437,
   "pullRequests": 13,
   "issues": 0,
   "reviews": 0
