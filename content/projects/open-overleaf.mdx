@@ -1,38 +1,74 @@
+import ResultsTable from "@/components/content/ResultsTable";
 import MetricTile from "@/components/ui/MetricTile";
 import Picture from "@/components/ui/Picture";
 
-Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that you run on your own machine or server. You get a live PDF preview, real-time co-editing, comments, chat and a full version history, and every project can sync with a GitHub repository. It is free and open source, with nothing held back for a paid plan.
+Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that you run on your own machine or server. People pay Overleaf for more co-authors, tracked changes, the full history, longer compiles and git or GitHub sync. Open-OverLeaf has all of these for free, and the price is that you host it.
 
-Co-authors don't need to share a server. Each one can run their own copy of Open-OverLeaf, or use plain git, and you all meet in one repository. Open-OverLeaf commits under your name, pulls what the others pushed, merges it and pushes the result.
+Co-authors can share one server and edit live, or each run their own copy (or plain git) and meet in one repository.
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
-  <MetricTile value="37" label="automated tests, including two separate servers syncing through one repository" />
-  <MetricTile value="3" label="TeX engines: pdfLaTeX, XeLaTeX and LuaLaTeX, through latexmk" />
+  <MetricTile value="81" label="automated tests, plus checks with several people in real browsers" />
+  <MetricTile value="0.78 s" label="from a small edit in a 24-page paper to the new PDF, on 4 cores" />
   <MetricTile value="1" label="command to run it with Docker, TeX Live included" />
   <MetricTile value="MIT" label="license, free to use and change" />
 </section>
 
 <figure className="my-8">
 <Picture
-  src="/images/projects/open-overleaf/editor"
-  alt="Open-OverLeaf's editor: a file tree and outline on the left, LaTeX source in the middle, and the compiled two-page PDF on the right"
+  src="/images/projects/open-overleaf/review"
+  alt="Tracked changes in Open-OverLeaf: a reviewer's edits marked in the LaTeX source, a list with accept and reject buttons, and the compiled paper on the right"
   width={1440}
   height={860}
   widths={[640, 960, 1440]}
   sizes="(min-width: 1120px) 1072px, 100vw"
   className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
 />
-<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The editor with the article template, compiled by pdfLaTeX. This screenshot comes from the repository's automated screenshot run in a real Chromium browser.</figcaption>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">A reviewer's three suggestions waiting for the author. This screenshot comes from the repository's automated screenshot run in a real Chromium browser, with a made-up paper.</figcaption>
 </figure>
+
+## Next to Overleaf's plans
+
+I read the limits and prices on Overleaf's own plans page and documentation on December 27, 2026. The $8.25 is the student price and Standard is $16.75, both when you pay for a year.
+
+<ResultsTable
+  headers={["Feature", "Open-OverLeaf", "Overleaf, free plan", "Overleaf, paid plans"]}
+  rows={[
+    ["Co-authors on a project", "No limit", "1", "10 on Standard, no limit on Pro"],
+    ["Tracked changes", "Yes", "No", "Yes"],
+    ["Project history", "All of it", "Last 24 hours", "All of it"],
+    ["Longest compile", "You decide", "10 seconds", "240 seconds"],
+    ["GitHub sync and git access", "Yes", "No", "Yes"],
+    ["Reference search and Zotero", "Yes", "No", "Yes"],
+    ["Dropbox", "Through a folder Dropbox syncs", "No", "Yes"],
+    ["Single sign-on", "No", "No", "On organization plans"],
+    ["Who runs the server", "You", "Overleaf", "Overleaf"],
+    ["Price", "Free", "Free", "From $8.25 a month"],
+  ]}
+/>
 
 ## What it does
 
-- **Writing.** A CodeMirror 6 editor with LaTeX highlighting, search and replace, Vim keys if you want them, and autocomplete that knows your own `\label`s, your BibTeX keys (with titles) and your file names. An outline follows the cursor.
-- **Compiling.** Ctrl+Enter, or compile as you type. latexmk runs BibTeX or Biber and repeats passes on its own. Errors come back with the file, the line, the log context and a plain hint, such as which package to install.
-- **PDF.** A pdf.js viewer with zoom, text selection and a dark mode. SyncTeX works both ways: double-click the PDF to jump to the source, or send the cursor line to the PDF.
-- **Together.** Live co-editing with everyone's cursor, sharing by username or invite link, comments that stay attached to their text while it changes, and project chat.
-- **History.** Open-OverLeaf saves a version every few minutes while people edit. You can compare any version with now, and restore one file or the whole project.
-- **GitHub.** Link a new or existing repository, or import one as a project. One button commits, merges and pushes.
+- **Reviewing.** Switch from Editing to Suggesting, and your edits wait for a co-author to accept or reject them. A reviewer can only suggest and comment, and the server checks that on every edit.
+- **Writing.** A CodeMirror 6 editor for the LaTeX source, and a visual editor for the same file that shows headings, equations and figures. There is a symbol palette, and you can find a paper by author or year inside `\cite{}`.
+- **References.** Add a paper from its DOI or arXiv number, or link a Zotero library or any address that serves a .bib file.
+- **Compiling.** latexmk runs BibTeX, Biber, indexes and glossaries. Errors come back with the file, the line and a plain hint. In a long thesis you can compile only the chapter you are in.
+- **Together.** Live co-editing with everyone's cursor, comments that stay attached to their text while it changes, and project chat.
+- **History.** Open-OverLeaf saves a version every few minutes while people edit. You can name a version, compare it with now, and restore one file or the whole project.
+- **Your own tools.** Sync with GitHub, `git clone` a project and push back to it, or keep it in step with a folder on the server.
+- **Optional AI help.** Point it at a model on your own machine or your own key. What it writes arrives as a suggestion, and it is off until you set it up.
+
+<figure className="my-8">
+<Picture
+  src="/images/projects/open-overleaf/visual"
+  alt="The visual editor with a paper's title, abstract and equations, and the compiled PDF beside it"
+  width={1440}
+  height={860}
+  widths={[640, 960, 1440]}
+  sizes="(min-width: 1120px) 1072px, 100vw"
+  className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
+/>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The visual editor. The file underneath stays plain LaTeX, so a co-author can edit the source at the same time.</figcaption>
+</figure>
 
 ## How the GitHub sync works
 
@@ -46,17 +82,22 @@ The automatic history snapshots live on their own git ref, so they never reach t
 
 The server is TypeScript on Node.js 22: Express for the API, `ws` for websockets, SQLite through Node's built-in `node:sqlite` for accounts and sharing, and the system `git` and `latexmk` for the real work. Each open text file is a Yjs document that the server keeps in step with the file on disk and with every connected browser, using the y-websocket protocol. The browser app is React with Vite, CodeMirror 6 through `y-codemirror.next`, and pdf.js.
 
-Documents compile with shell escape off and project `latexmkrc` files ignored. TeX runs in paranoid file mode, so a document can't read the server's database or keys by absolute path or through `..`. Git never creates symbolic links from what co-authors push. GitHub tokens are encrypted on the server with AES-256-GCM.
+Tracked changes live inside the shared document as marks on the text, so they move with it while other people type. The server replays each reviewer's edit on a trial copy first and refuses it if anything but a suggestion changed.
+
+On Linux, every compile runs in a Landlock sandbox: a document can read its own project and the TeX installation, and write only to its own build folder. Shell escape is off and project `latexmkrc` files are ignored. Git never creates symbolic links from what co-authors push. GitHub tokens are encrypted on the server with AES-256-GCM.
 
 ## Testing
 
-37 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and edit one file from two clients at once. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled. The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. The UI tests run the real browser bundle in jsdom against a live server: sign up, create a project, type, compile, link a repository and push, comment and chat. CI also builds the Docker image and compiles three templates inside it.
+81 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and try to break out of the compile sandbox. Random edits from several people check that tracked changes always settle to the same text for everyone. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled.
+
+The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. A second job drives real browsers: three people typing at once, a reviewer whose edit gets accepted, a server restart and a phone. CI also builds the Docker image and compiles every template inside it.
+
+I also measured co-editing with the server and all the clients on one machine, so without any network delay. With 10 people typing, a keystroke reached the others in 1 ms (median). With 50 people it took 101 ms, and all 50 copies ended up the same.
 
 ## Limits
 
-- **Testing so far.** I have tested the interface in jsdom and in automated screenshots, but I haven't yet written a real paper in it with a co-author.
-- **No visual editor.** You edit the LaTeX source. There is no rich-text mode.
-- **No tracked changes.** Comments, history and git cover most review needs for now.
+- **Testing so far.** The tests use real browsers and real servers, but I haven't yet written a real paper in it with a co-author. DOI, arXiv and Zotero lookups were tested against stand-in servers.
+- **You host it.** There is no hosted version, and no single sign-on or audit log.
 - **One TeX for everyone.** All projects on a server share one TeX installation.
 - **Platforms.** It runs on Linux. macOS should work the same way, and Windows hasn't been tested.
 
@@ -71,9 +112,9 @@ docker run -d --name open-overleaf -p 127.0.0.1:3210:3210 -v ool-data:/data ghcr
 Then open `localhost:3210` and create the first account. If you already have Node.js 22.13 or newer and TeX on your computer, you can skip Docker:
 
 ```bash
-npx --yes https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/download/v0.1.0/open-overleaf-0.1.0.tgz --single-user --open
+npx --yes https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/download/v0.2.0/open-overleaf-0.2.0.tgz --single-user --open
 ```
 
 The <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf#readme">README</a> covers GitHub tokens, settings and running it behind HTTPS.
 
-Open-OverLeaf is an independent project. It isn't affiliated with or endorsed by Overleaf, and it shares no code with it. Overleaf is a trademark of its owner.
+Open-OverLeaf is an independent project. It isn't affiliated with or endorsed by Overleaf, and it shares no code with it. Overleaf is a trademark of its owner. Claude, Anthropic's AI model, helped me build it.

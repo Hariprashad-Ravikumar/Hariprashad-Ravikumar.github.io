@@ -692,7 +692,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         proofs: [
           { w: "auditor", q: "one Docker Compose command starts it with a local model" },
           { w: "router", q: "fixed by baking the model into the Docker image at build time" },
-          { w: "overleaf", q: "CI also builds the Docker image and compiles three templates inside it." },
+          { w: "overleaf", q: "CI also builds the Docker image and compiles every template inside it." },
           { w: "grammar", q: "Then start LanguageTool with Docker." },
         ],
       },
@@ -713,7 +713,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "distill", q: "GitHub Actions runs the unit tests and a quick eval of the int8 model on every push." },
           { w: "skyglass", q: "GitHub Actions runs the engine tests, builds the APK, starts the app on an Android 14 emulator and saves screenshots on every push." },
           { w: "grammar", q: "CI runs lint, a manifest check and the tests on Node 22 and 24." },
-          { w: "overleaf", q: "37 tests run on every push, on Node 22 and 24." },
+          { w: "overleaf", q: "81 tests run on every push, on Node 22 and 24." },
           { w: "forecast", q: "GitHub Actions builds the backend and deploys it to Azure on every push." },
           { w: "cvci", q: "GitHub Actions pipeline compiling my LaTeX CV to PDF and deploying on every push." },
         ],

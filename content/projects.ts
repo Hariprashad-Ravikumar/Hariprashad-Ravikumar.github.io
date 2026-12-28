@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
     slug: "open-overleaf",
     title: "Open-OverLeaf",
     oneLiner:
-      "Open-source alternative to Overleaf™ that you host yourself: live PDF, real-time co-editing, comments and history, and co-authors sync through GitHub commits and pushes.",
+      "Free, open-source alternative to Overleaf™ that you host yourself: unlimited co-authors, tracked changes, a visual editor, full history, and git and GitHub sync.",
     tags: ["TypeScript", "Yjs", "CodeMirror", "TeX Live", "Docker"],
     links: [
       { label: "Case study", href: "/projects/open-overleaf/" },
