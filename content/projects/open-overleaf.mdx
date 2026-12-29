@@ -7,7 +7,7 @@ Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that 
 Co-authors can share one server and edit live, or each run their own copy (or plain git) and meet in one repository.
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
-  <MetricTile value="81" label="automated tests, plus checks with several people in real browsers" />
+  <MetricTile value="83" label="automated tests, plus checks with several people in real browsers" />
   <MetricTile value="0.78 s" label="from a small edit in a 24-page paper to the new PDF, on 4 cores" />
   <MetricTile value="1" label="command to run it with Docker, TeX Live included" />
   <MetricTile value="MIT" label="license, free to use and change" />
@@ -88,7 +88,7 @@ On Linux, every compile runs in a Landlock sandbox: a document can read its own 
 
 ## Testing
 
-81 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and try to break out of the compile sandbox. Random edits from several people check that tracked changes always settle to the same text for everyone. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled.
+83 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and try to break out of the compile sandbox. Random edits from several people check that tracked changes always settle to the same text for everyone. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled.
 
 The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. A second job drives real browsers: three people typing at once, a reviewer whose edit gets accepted, a server restart and a phone. CI also builds the Docker image and compiles every template inside it.
 
@@ -112,7 +112,7 @@ docker run -d --name open-overleaf -p 127.0.0.1:3210:3210 -v ool-data:/data ghcr
 Then open `localhost:3210` and create the first account. If you already have Node.js 22.13 or newer and TeX on your computer, you can skip Docker:
 
 ```bash
-npx --yes https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/download/v0.2.0/open-overleaf-0.2.0.tgz --single-user --open
+npx --yes https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/download/v0.2.1/open-overleaf-0.2.1.tgz --single-user --open
 ```
 
 The <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf#readme">README</a> covers GitHub tokens, settings and running it behind HTTPS.
