@@ -26,3 +26,4 @@ yarn-error.log*
 assets/raw/video/cost-aware-llm-router-card-raw.gif
 assets/raw/video/cost-aware-llm-router-full-raw.gif
 .theme-audit/
+__pycache__/
