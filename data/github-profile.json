@@ -2,15 +2,23 @@
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
  "updated": "2026-12-29",
- "publicRepos": 39,
+ "publicRepos": 40,
  "recent": [
+  {
+   "name": "open-overleaf-apps",
+   "description": "Install Open-OverLeaf on Unraid and Umbrel",
+   "url": "https://github.com/Hariprashad-Ravikumar/open-overleaf-apps",
+   "language": null,
+   "color": null,
+   "pushed": "2026-12-29"
+  },
   {
    "name": "Open-OverLeaf",
    "description": "Open-source alternative to Overleaf™: a self-hosted LaTeX editor with real-time co-editing and GitHub sync. Not affiliated with or endorsed by Overleaf.",
    "url": "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf",
    "language": "TypeScript",
    "color": "#3178c6",
-   "pushed": "2026-12-28"
+   "pushed": "2026-12-29"
   },
   {
    "name": "OpenGrammar",
@@ -18,14 +26,6 @@
    "url": "https://github.com/Hariprashad-Ravikumar/OpenGrammar",
    "language": "JavaScript",
    "color": "#f1e05a",
-   "pushed": "2026-12-28"
-  },
-  {
-   "name": "AI-Research-Auditor",
-   "description": "LangGraph agent that answers questions about physics papers and checks every sentence and number against its source. Benchmarked against plain RAG.",
-   "url": "https://github.com/Hariprashad-Ravikumar/AI-Research-Auditor",
-   "language": "Python",
-   "color": "#3572A5",
    "pushed": "2026-12-28"
   }
  ],
@@ -73,7 +73,7 @@
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1181720791,
+  "totalBytes": 1181763294,
   "repos": 39,
   "languages": [
    {
@@ -93,8 +93,8 @@
    {
     "name": "Python",
     "color": "#3572A5",
-    "bytes": 781747,
-    "repos": 10,
+    "bytes": 806695,
+    "repos": 11,
     "percent": 13.9
    },
    {
@@ -114,9 +114,9 @@
    {
     "name": "TypeScript",
     "color": "#3178c6",
-    "bytes": 1544778,
+    "bytes": 1562333,
     "repos": 2,
-    "percent": 4.4
+    "percent": 4.3
    },
    {
     "name": "JavaScript",
@@ -193,9 +193,9 @@
  "activity": {
   "from": "2025-12-28",
   "to": "2026-12-29",
-  "commits": 439,
-  "pullRequests": 13,
-  "issues": 0,
+  "commits": 453,
+  "pullRequests": 14,
+  "issues": 10,
   "reviews": 0
  },
  "mergedPRs": []
