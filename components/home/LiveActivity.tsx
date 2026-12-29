@@ -1,4 +1,5 @@
 import Section from "@/components/layout/Section";
+import RepoStats from "@/components/content/RepoStats";
 import BrandWordmark from "@/components/ui/BrandWordmark";
 import GoogleScholarWordmark from "@/components/ui/GoogleScholarWordmark";
 import { GitHubMarkIcon, GoogleScholarIcon } from "@/components/ui/brand-icons";
@@ -374,6 +375,19 @@ export default function LiveActivity() {
               {firstYear && <Stat value={allTime} label={`Since ${firstYear}`} />}
               <Stat value={profile.publicRepos} label="Public repositories" />
             </dl>
+
+            <div className="mt-5 border-t border-[var(--line)] pt-4">
+              <h3 className="text-xs font-medium text-[var(--ink-500)]">Most starred</h3>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-x-5">
+                <Link
+                  href="/projects/open-overleaf/"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--ink-900)] transition-colors hover:text-[var(--brand-500)]"
+                >
+                  Open-OverLeaf
+                </Link>
+                <RepoStats repo="Open-OverLeaf" />
+              </div>
+            </div>
 
             {profile.activity && <ActivityOverview activity={profile.activity} />}
 

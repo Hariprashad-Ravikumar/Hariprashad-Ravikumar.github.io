@@ -83,9 +83,9 @@ export default function RepoStats({ repo, className = "" }: { repo: string; clas
   if (!counts) return null;
   // GitHub gives Starstruck for a repository with 16 stars or more.
   const badge = counts.stars >= 16 ? achievements.achievements.find((a) => a.slug === "starstruck") : undefined;
-  const link = "inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:underline";
+  const link = "inline-flex min-h-11 items-center gap-1 whitespace-nowrap underline-offset-4 hover:underline";
   return (
-    <div className={`flex flex-wrap items-center gap-x-5 text-sm font-medium tabular-nums text-[var(--ink-700)] ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-4 text-[13px] font-medium tabular-nums text-[var(--ink-700)] ${className}`}>
       <a href={`https://github.com/${OWNER}/${repo}/stargazers`} target="_blank" rel="noopener noreferrer" aria-label={`${count(counts.stars, "star")} on GitHub (opens in a new tab)`} className={link}>
         <StarIcon />
         {count(counts.stars, "star")}
@@ -96,7 +96,7 @@ export default function RepoStats({ repo, className = "" }: { repo: string; clas
       </a>
       {badge && (
         <a href={achievements.profileUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub achievement: Starstruck (opens in a new tab)" className={link}>
-          <Image src={badge.image} alt="" width={24} height={24} unoptimized className="h-6 w-6" />
+          <Image src={badge.image} alt="" width={20} height={20} unoptimized className="h-5 w-5" />
           {`Starstruck${badge.tier ? ` ${badge.tier}` : ""}`}
         </a>
       )}
