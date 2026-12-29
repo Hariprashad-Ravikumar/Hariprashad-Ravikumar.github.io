@@ -22,11 +22,11 @@ jobs:
       - name: Commit and redeploy if the chart or badges changed
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          git add -N data/github-contributions.json data/github-achievements.json data/github-profile.json public/images/github-achievements 2>/dev/null || true
-          if git diff --quiet -- data/github-contributions.json data/github-achievements.json data/github-profile.json public/images/github-achievements; then echo "No change."; exit 0; fi
+          git add -N data/github-contributions.json data/github-achievements.json data/github-profile.json data/github-repos.json public/images/github-achievements 2>/dev/null || true
+          if git diff --quiet -- data/github-contributions.json data/github-achievements.json data/github-profile.json data/github-repos.json public/images/github-achievements; then echo "No change."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/github-contributions.json data/github-achievements.json data/github-profile.json public/images/github-achievements 2>/dev/null || git add data/github-contributions.json
+          git add data/github-contributions.json data/github-achievements.json data/github-profile.json data/github-repos.json public/images/github-achievements 2>/dev/null || git add data/github-contributions.json
           git commit -q -m "Update GitHub contributions and profile"
           git pull -q --rebase origin main
           git push

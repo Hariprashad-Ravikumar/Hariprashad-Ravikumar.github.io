@@ -10,6 +10,7 @@ What it records:
   - recent: the most recently pushed public repos that have a description
   - languages: primary language per public repo, counted, for a small bar
   - publicRepos: how many public, non-fork repos there are
+  - github-repos.json: star and fork counts for the repos in COUNTED
   - mergedPRs: pull requests merged into other people's projects (the
     homepage only shows these once there are at least two)
 """
@@ -23,6 +24,10 @@ from datetime import datetime, timezone
 LOGIN = "Hariprashad-Ravikumar"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "github-profile.json")
 
+REPOS_OUT = os.path.join(os.path.dirname(OUT), "github-repos.json")
+# Repos whose stars and forks the site shows (components/content/RepoStats.tsx).
+COUNTED = ("Open-OverLeaf",)
+
 # Repos left off the homepage: the site itself, the profile README, and
 # anything about an employer or a job search.
 SKIP_NAMES = {LOGIN.lower(), f"{LOGIN.lower()}.github.io"}
@@ -33,7 +38,7 @@ QUERY = """query($login: String!, $prs: String!) {
     repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false,
                  orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes {
-        name description url pushedAt isArchived isPrivate
+        name description url pushedAt isArchived isPrivate stargazerCount forkCount
         primaryLanguage { name color }
         languages(first: 30, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } }
       }
@@ -130,6 +135,22 @@ def language_share(repos: list[dict]) -> dict:
     }
 
 
+def save_counts(nodes: list[dict]) -> None:
+    """Star and fork counts, written only when one changed."""
+    found = {r["name"]: {"stars": r["stargazerCount"], "forks": r["forkCount"]} for r in nodes if r["name"] in COUNTED}
+    try:
+        with open(REPOS_OUT, encoding="utf-8") as f:
+            old = json.load(f)["repos"]
+    except Exception:  # noqa: BLE001
+        old = {}
+    repos = {**old, **found}
+    if repos == old:
+        return
+    with open(REPOS_OUT, "w", encoding="utf-8") as f:
+        json.dump({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "repos": repos}, f, indent=1)
+        f.write("\n")
+
+
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:
@@ -138,6 +159,7 @@ def main() -> None:
         prs_q = f"author:{LOGIN} is:pr is:merged is:public -user:{LOGIN}"
         data = gql(token, QUERY, {"login": LOGIN, "prs": prs_q})
         nodes = data["user"]["repositories"]["nodes"]
+        save_counts(nodes)
         repos = [r for r in nodes if keep(r)]
         if not repos:
             skip("no public repos returned")

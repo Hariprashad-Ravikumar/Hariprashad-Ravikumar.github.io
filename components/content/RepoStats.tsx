@@ -1,0 +1,105 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import achievements from "@/data/github-achievements.json";
+import saved from "@/data/github-repos.json";
+
+type Counts = { stars: number; forks: number };
+
+const OWNER = "Hariprashad-Ravikumar";
+const FRESH_MS = 10 * 60 * 1000;
+
+/** One request per repository, shared by every card on the page and kept for ten minutes. */
+const pending = new Map<string, Promise<Counts | null>>();
+function liveCounts(repo: string): Promise<Counts | null> {
+  const known = pending.get(repo);
+  if (known) return known;
+  const key = `repo-stats:${repo}`;
+  const request = (async () => {
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(key) ?? "null") as (Counts & { at: number }) | null;
+      if (kept && Date.now() - kept.at < FRESH_MS) return kept;
+    } catch {
+      /* storage can be off */
+    }
+    try {
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}`, {
+        headers: { Accept: "application/vnd.github+json" },
+        signal: AbortSignal.timeout(6000),
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as { stargazers_count?: unknown; forks_count?: unknown };
+      if (typeof data.stargazers_count !== "number" || typeof data.forks_count !== "number") return null;
+      const counts = { stars: data.stargazers_count, forks: data.forks_count };
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ ...counts, at: Date.now() }));
+      } catch {
+        /* storage can be off */
+      }
+      return counts;
+    } catch {
+      return null;
+    }
+  })();
+  pending.set(repo, request);
+  return request;
+}
+
+const count = (n: number, one: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : `${one}s`}`;
+
+// Star and fork: Octicons (MIT, Copyright (c) GitHub Inc.).
+function StarIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" className="h-4 w-4 text-[#e3a008]">
+      <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+    </svg>
+  );
+}
+function ForkIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" className="h-4 w-4 text-[var(--ink-500)]">
+      <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+    </svg>
+  );
+}
+
+/** Stars, forks and the Starstruck badge for one repository. The page is built
+ *  with the counts from the daily GitHub Action, and the browser then asks
+ *  GitHub for the current ones. If GitHub doesn't answer, the daily counts stay. */
+export default function RepoStats({ repo, className = "" }: { repo: string; className?: string }) {
+  const daily = (saved.repos as Record<string, Counts>)[repo];
+  const [counts, setCounts] = useState<Counts | null>(daily ?? null);
+  useEffect(() => {
+    let on = true;
+    void liveCounts(repo).then((now) => {
+      if (on && now) setCounts(now);
+    });
+    return () => {
+      on = false;
+    };
+  }, [repo]);
+
+  if (!counts) return null;
+  // GitHub gives Starstruck for a repository with 16 stars or more.
+  const badge = counts.stars >= 16 ? achievements.achievements.find((a) => a.slug === "starstruck") : undefined;
+  const link = "inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:underline";
+  return (
+    <div className={`flex flex-wrap items-center gap-x-5 text-sm font-medium tabular-nums text-[var(--ink-700)] ${className}`}>
+      <a href={`https://github.com/${OWNER}/${repo}/stargazers`} target="_blank" rel="noopener noreferrer" aria-label={`${count(counts.stars, "star")} on GitHub (opens in a new tab)`} className={link}>
+        <StarIcon />
+        {count(counts.stars, "star")}
+      </a>
+      <a href={`https://github.com/${OWNER}/${repo}/forks`} target="_blank" rel="noopener noreferrer" aria-label={`${count(counts.forks, "fork")} on GitHub (opens in a new tab)`} className={link}>
+        <ForkIcon />
+        {count(counts.forks, "fork")}
+      </a>
+      {badge && (
+        <a href={achievements.profileUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub achievement: Starstruck (opens in a new tab)" className={link}>
+          <Image src={badge.image} alt="" width={24} height={24} unoptimized className="h-6 w-6" />
+          {`Starstruck${badge.tier ? ` ${badge.tier}` : ""}`}
+        </a>
+      )}
+    </div>
+  );
+}

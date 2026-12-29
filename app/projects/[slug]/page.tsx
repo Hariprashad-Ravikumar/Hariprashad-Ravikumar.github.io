@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import RiseText, { RiseWords } from "@/components/ui/RiseText";
 import type { CSSProperties } from "react";
 import Container from "@/components/layout/Container";
+import RepoStats from "@/components/content/RepoStats";
 import Picture from "@/components/ui/Picture";
 import YouTubeLoop from "@/components/media/YouTubeLoop";
 import Link from "next/link";
@@ -130,6 +131,7 @@ function CaseStudyLead({ project }: { project: Project }) {
               </LinkButton>
             );
           })}
+          {project.repoStats && <RepoStats repo={project.repoStats} className="sm:ml-2" />}
         </div>
       )}
     </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import Tag from "@/components/ui/Tag";
+import RepoStats from "@/components/content/RepoStats";
 import ProjectCover from "@/components/media/ProjectCover";
 import type { Project } from "@/content/projects";
 import { GitHubIcon, GoogleCloudIcon, HuggingFaceIcon, LinkedInIcon, type IconKey } from "@/components/ui/brand-icons";
@@ -83,6 +84,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             <Tag key={tag}>{tag}</Tag>
           ))}
         </div>
+        {project.repoStats && <RepoStats repo={project.repoStats} className="relative z-10 self-start" />}
         {project.links.length > 0 && (
           <div
             className={`relative z-10 mt-auto pt-1 text-sm font-medium text-[var(--brand-500)] ${

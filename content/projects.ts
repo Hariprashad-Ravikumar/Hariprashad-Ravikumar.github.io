@@ -12,6 +12,8 @@ export type Project = {
   cover: CoverMode;
   /** Only these three get a full /projects/[slug] case-study page (§1, §10.4). */
   hasCaseStudy: boolean;
+  /** Repository whose live star and fork counts to show. */
+  repoStats?: string;
 };
 
 /**
@@ -165,6 +167,7 @@ export const PROJECTS: Project[] = [
       alt: "Open-OverLeaf screenshot: LaTeX source in the editor on the left and the compiled PDF on the right",
     },
     hasCaseStudy: true,
+    repoStats: "Open-OverLeaf",
   },
   {
     slug: "skyglass",
