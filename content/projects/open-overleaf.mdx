@@ -6,6 +6,8 @@ Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that 
 
 Co-authors can share one server and edit live, or each run their own copy (or plain git) and meet in one repository.
 
+It is now an open-source project with more than one contributor. <a className="text-[var(--brand-500)] underline" href="#contributors">See who has worked on it</a>.
+
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
   <MetricTile value="83" label="automated tests, plus checks with several people in real browsers" />
   <MetricTile value="0.78 s" label="from a small edit in a 24-page paper to the new PDF, on 4 cores" />
@@ -93,6 +95,12 @@ On Linux, every compile runs in a Landlock sandbox: a document can read its own 
 The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. A second job drives real browsers: three people typing at once, a reviewer whose edit gets accepted, a server restart and a phone. CI also builds the Docker image and compiles every template inside it.
 
 I also measured co-editing with the server and all the clients on one machine, so without any network delay. With 10 people typing, a keystroke reached the others in 1 ms (median). With 50 people it took 101 ms, and all 50 copies ended up the same.
+
+<h2 id="contributors" className="text-h2 mt-7 mb-2 scroll-mt-24 text-[var(--ink-900)]">Contributors</h2>
+
+I started Open-OverLeaf, and it now has code from someone else too. On December 29, 2026, I merged the first pull request from outside: <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/pull/11">ame-ml-ai's fix</a> for error messages that garbled accented and Greek letters. It comes with the first release after 0.2.1.
+
+If you'd like to add something, the <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/issues">open issues</a> are written as starting points, and the <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/blob/main/CONTRIBUTING.md">contributor guide</a> covers setup and tests.
 
 ## Limits
 

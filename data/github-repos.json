@@ -1,9 +1,10 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "repos": {
   "Open-OverLeaf": {
-   "stars": 35,
-   "forks": 8
+   "stars": 37,
+   "forks": 9,
+   "contributors": 2
   }
  }
 }
