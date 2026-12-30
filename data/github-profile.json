@@ -1,23 +1,23 @@
 {
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "publicRepos": 40,
  "recent": [
-  {
-   "name": "open-overleaf-apps",
-   "description": "Install Open-OverLeaf on Unraid and Umbrel",
-   "url": "https://github.com/Hariprashad-Ravikumar/open-overleaf-apps",
-   "language": null,
-   "color": null,
-   "pushed": "2026-12-29"
-  },
   {
    "name": "Open-OverLeaf",
    "description": "Open-source alternative to Overleaf™: a self-hosted LaTeX editor with real-time co-editing and GitHub sync. Not affiliated with or endorsed by Overleaf.",
    "url": "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf",
    "language": "TypeScript",
    "color": "#3178c6",
+   "pushed": "2026-12-30"
+  },
+  {
+   "name": "open-overleaf-apps",
+   "description": "Install Open-OverLeaf on Unraid and Umbrel",
+   "url": "https://github.com/Hariprashad-Ravikumar/open-overleaf-apps",
+   "language": null,
+   "color": null,
    "pushed": "2026-12-29"
   },
   {
@@ -73,7 +73,7 @@
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1181763294,
+  "totalBytes": 1181770133,
   "repos": 39,
   "languages": [
    {
@@ -93,7 +93,7 @@
    {
     "name": "Python",
     "color": "#3572A5",
-    "bytes": 806695,
+    "bytes": 807828,
     "repos": 11,
     "percent": 13.9
    },
@@ -114,7 +114,7 @@
    {
     "name": "TypeScript",
     "color": "#3178c6",
-    "bytes": 1562333,
+    "bytes": 1566552,
     "repos": 2,
     "percent": 4.3
    },
@@ -177,7 +177,7 @@
    {
     "name": "MDX",
     "color": "#fcb32c",
-    "bytes": 86611,
+    "bytes": 88098,
     "repos": 1,
     "percent": 0.2
    },
@@ -192,8 +192,8 @@
  },
  "activity": {
   "from": "2025-12-28",
-  "to": "2026-12-29",
-  "commits": 453,
+  "to": "2026-12-30",
+  "commits": 456,
   "pullRequests": 14,
   "issues": 10,
   "reviews": 0
