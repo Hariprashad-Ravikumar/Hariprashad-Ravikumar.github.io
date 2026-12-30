@@ -387,6 +387,19 @@ export default function LiveActivity() {
                 </Link>
                 <RepoStats repo="Open-OverLeaf" />
               </div>
+              <p className="text-xs text-[var(--ink-500)]">
+                Also in{" "}
+                <a
+                  href="https://ca.unraid.net/apps/open-overleaf-1gyq8fh0e3fnzd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Unraid Community Apps: Open-OverLeaf (opens in a new tab)"
+                  className="text-[var(--ink-700)] underline underline-offset-4 transition-colors hover:text-[var(--brand-500)]"
+                >
+                  Unraid Community Apps
+                </a>
+                , the app store for Unraid home servers
+              </p>
             </div>
 
             {profile.activity && <ActivityOverview activity={profile.activity} />}

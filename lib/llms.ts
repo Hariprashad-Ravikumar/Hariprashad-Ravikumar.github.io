@@ -22,6 +22,7 @@ export function llmsBody(): string {
   const more = PROJECTS.filter((p) => !p.hasCaseStudy);
   const code = (p: (typeof PROJECTS)[number]) => p.links.find((l) => l.label === "Code")?.href;
   const demo = (p: (typeof PROJECTS)[number]) => p.links.find((l) => l.label === "Live demo")?.href;
+  const unraid = (p: (typeof PROJECTS)[number]) => p.links.find((l) => l.label === "Install on Unraid")?.href;
   const scholar = getScholarStats();
   const contributions = getContributions();
   const achievements = getAchievements();
@@ -68,7 +69,7 @@ export function llmsBody(): string {
     "## Case studies",
     "",
     ...caseStudies.map((p) => {
-      const extra = [demo(p) && `demo: ${demo(p)}`, code(p) && `code: ${code(p)}`].filter(Boolean).join("; ");
+      const extra = [demo(p) && `demo: ${demo(p)}`, code(p) && `code: ${code(p)}`, unraid(p) && `Unraid Community Apps: ${unraid(p)}`].filter(Boolean).join("; ");
       return `- [${p.title}](${SITE_URL}/projects/${p.slug}/): ${p.oneLiner}${extra ? ` (${extra})` : ""}`;
     }),
     "",

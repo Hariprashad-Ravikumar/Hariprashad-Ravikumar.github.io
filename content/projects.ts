@@ -160,6 +160,7 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "Case study", href: "/projects/open-overleaf/" },
       { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf", icon: "github" },
+      { label: "Install on Unraid", href: "https://ca.unraid.net/apps/open-overleaf-1gyq8fh0e3fnzd" },
     ],
     cover: {
       mode: "generated",
