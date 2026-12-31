@@ -1,9 +1,9 @@
 {
   "source": "Google Scholar",
   "profileUrl": "https://scholar.google.com/citations?user=o6cDFRwAAAAJ&hl=en",
-  "updated": "2026-12-30",
-  "citations": 2,
-  "citationsSince": 2,
+  "updated": "2026-12-31",
+  "citations": 3,
+  "citationsSince": 3,
   "sinceYear": 2021,
   "hIndex": 1,
   "hIndexSince": 1,
@@ -12,14 +12,14 @@
   "citationsByYear": [
     {
       "year": 2026,
-      "citations": 2
+      "citations": 3
     }
   ],
   "papers": [
     {
       "title": "Interpolating conformal algebra in () dimensions between the instant form and the light-front form of relativistic dynamics",
       "publication": "Physical Review D 113 (9), 096018, 2026",
-      "citations": 1,
+      "citations": 2,
       "year": 2026
     },
     {
@@ -43,9 +43,9 @@
   ],
   "citingYears": {
     "17974202747515062595": {
-      "count": 1,
+      "count": 2,
       "years": {
-        "2026": 1
+        "2026": 2
       }
     },
     "5215128446692804525": {
