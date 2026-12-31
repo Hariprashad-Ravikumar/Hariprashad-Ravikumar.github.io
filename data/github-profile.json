@@ -1,7 +1,7 @@
 {
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "publicRepos": 40,
  "recent": [
   {
@@ -10,7 +10,7 @@
    "url": "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf",
    "language": "TypeScript",
    "color": "#3178c6",
-   "pushed": "2026-12-30"
+   "pushed": "2026-12-31"
   },
   {
    "name": "open-overleaf-apps",
@@ -192,7 +192,7 @@
  },
  "activity": {
   "from": "2025-12-28",
-  "to": "2026-12-30",
+  "to": "2026-12-31",
   "commits": 456,
   "pullRequests": 14,
   "issues": 10,
