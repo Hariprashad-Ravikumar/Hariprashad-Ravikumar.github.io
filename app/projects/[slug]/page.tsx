@@ -113,7 +113,7 @@ function CaseStudyLead({ project }: { project: Project }) {
         {launch ? (
           // Portrait, so its height is held to the screen to keep all of it in view.
           <video
-            className="block h-auto max-h-[80svh] w-auto max-w-full"
+            className="block h-auto max-h-[max(420px,calc(100svh-16rem))] w-auto max-w-full"
             width={launch.width}
             height={launch.height}
             autoPlay
