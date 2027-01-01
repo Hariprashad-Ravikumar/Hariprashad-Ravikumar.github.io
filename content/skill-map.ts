@@ -568,7 +568,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         label: "LaTeX",
         aliases: ["=LaTeX", "=LATEX", "=Latex"],
         proofs: [
-          { w: "overleaf", q: "a LaTeX editor that you run on your own machine or server" },
+          { w: "overleaf", q: "a LaTeX editor that you run yourself" },
           { w: "cvci", q: "GitHub Actions pipeline compiling my LaTeX CV to PDF and deploying on every push." },
         ],
       },
@@ -713,7 +713,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
           { w: "distill", q: "GitHub Actions runs the unit tests and a quick eval of the int8 model on every push." },
           { w: "skyglass", q: "GitHub Actions runs the engine tests, builds the APK, starts the app on an Android 14 emulator and saves screenshots on every push." },
           { w: "grammar", q: "CI runs lint, a manifest check and the tests on Node 22 and 24." },
-          { w: "overleaf", q: "83 tests run on every push, on Node 22 and 24." },
+          { w: "overleaf", q: "1,322 tests passed on version 0.3.0, and they run on every push, on Node 22 and 24." },
           { w: "forecast", q: "GitHub Actions builds the backend and deploys it to Azure on every push." },
           { w: "cvci", q: "GitHub Actions pipeline compiling my LaTeX CV to PDF and deploying on every push." },
         ],

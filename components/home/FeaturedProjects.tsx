@@ -4,7 +4,7 @@ import { PROJECTS } from "@/content/projects";
 import Section from "@/components/layout/Section";
 
 // The WD simulator already has its own section above, so it is not repeated here.
-const FEATURED_SLUGS = ["cost-aware-llm-router", "transformer-pretraining-from-scratch", "ai-datascience-lab"];
+const FEATURED_SLUGS = ["open-overleaf", "cost-aware-llm-router", "transformer-pretraining-from-scratch"];
 
 export default function FeaturedProjects() {
   const featured = FEATURED_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)!).filter(

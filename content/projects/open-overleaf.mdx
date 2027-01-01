@@ -2,30 +2,55 @@ import ResultsTable from "@/components/content/ResultsTable";
 import MetricTile from "@/components/ui/MetricTile";
 import Picture from "@/components/ui/Picture";
 
-Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that you run on your own machine or server. People pay Overleaf for more co-authors, tracked changes, the full history, longer compiles and git or GitHub sync. Open-OverLeaf has all of these for free, and the price is that you host it.
+Open-OverLeaf is an open-source alternative to Overleaf™: a LaTeX editor that you run yourself. It now combines my other two projects, <a className="text-[var(--brand-500)] underline" href="/projects/opengrammar/">OpenGrammar</a> and <a className="text-[var(--brand-500)] underline" href="/projects/ai-research-auditor/">AI Research Auditor</a>, into one final product.
 
-Co-authors can share one server and edit live, or each run their own copy (or plain git) and meet in one repository.
+People pay Overleaf for more co-authors, tracked changes, the full history, longer compiles and git or GitHub sync. Open-OverLeaf has all of these for free, and the price is that you host it. You can also <a className="text-[var(--brand-500)] underline" href="https://hariprashad-ravikumar.github.io/Open-OverLeaf/">try it in your browser</a> with nothing to install. Co-authors can share one server and edit live, or each run their own copy (or plain git) and meet in one repository.
 
 It is now an open-source project with more than one contributor. <a className="text-[var(--brand-500)] underline" href="#contributors">See who has worked on it</a>.
 
 <section className="grid grid-cols-2 gap-4 border-b border-[var(--line)] py-4 sm:grid-cols-4 sm:gap-8">
-  <MetricTile value="83" label="automated tests, plus checks with several people in real browsers" />
+  <MetricTile value="1,322" label="automated tests passing on Node 22 and 24, plus checks in real browsers" />
   <MetricTile value="0.78 s" label="from a small edit in a 24-page paper to the new PDF, on 4 cores" />
   <MetricTile value="1" label="command to run it with Docker, TeX Live included" />
   <MetricTile value="MIT" label="license, free to use and change" />
 </section>
 
+## Two of my projects, now in one
+
+I built OpenGrammar and AI Research Auditor as separate projects. Since version 0.3.0, what they were made for is also part of writing a paper in Open-OverLeaf. Both still exist on their own.
+
+### Writing checker, from OpenGrammar
+
+<a className="text-[var(--brand-500)] underline" href="/projects/opengrammar/">OpenGrammar</a> is my writing assistant for Chrome. Open-OverLeaf adapts its rules for wordy phrases, passive voice and long sentences to LaTeX papers, and uses <a className="text-[var(--brand-500)] underline" href="https://writewithharper.com">Harper</a>, by Automattic, for grammar and spelling. There is no extension to install and no server to start. It reads the words of a paper, leaves out formulas, commands, citations, tables and code, and runs in your browser, so the checker sends your text nowhere. It is off until you turn it on.
+
 <figure className="my-8">
 <Picture
-  src="/images/projects/open-overleaf/review"
-  alt="Tracked changes in Open-OverLeaf: a reviewer's edits marked in the LaTeX source, a list with accept and reject buttons, and the compiled paper on the right"
+  src="/images/projects/open-overleaf/writing"
+  alt="The writing checker in Open-OverLeaf: a list of spelling, grammar and clarity suggestions beside the LaTeX source, where the same words are underlined, and the compiled PDF"
   width={1440}
   height={860}
   widths={[640, 960, 1440]}
   sizes="(min-width: 1120px) 1072px, 100vw"
   className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
 />
-<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">A reviewer's three suggestions waiting for the author. This screenshot comes from the repository's automated screenshot run in a real Chromium browser, with a made-up paper.</figcaption>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The writing checker on a made-up paper with mistakes put in on purpose, in the browser edition.</figcaption>
+</figure>
+
+### Claims check, from AI Research Auditor
+
+<a className="text-[var(--brand-500)] underline" href="/projects/ai-research-auditor/">AI Research Auditor</a> answers questions about physics papers and checks each sentence and number against its source. I moved its number checks, which are plain code with no AI model, into Open-OverLeaf. Open **Submit**, then **Claims**, and the results in your abstract and conclusion are compared with the rest of the paper, and with the papers you cite. It compares numbers. It can't tell whether a claim is right.
+
+<figure className="my-8">
+<Picture
+  src="/images/projects/open-overleaf/claims"
+  alt="The Claims check in Open-OverLeaf: the abstract says g = 9.81 and the text says g = 9.18, shown side by side with their line numbers"
+  width={1440}
+  height={649}
+  widths={[640, 960, 1440]}
+  sizes="(min-width: 1120px) 1072px, 100vw"
+  className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
+/>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">Two digits swapped between the abstract and the results, on the same made-up paper.</figcaption>
 </figure>
 
 ## Next to Overleaf's plans
@@ -51,14 +76,27 @@ I read the limits and prices on Overleaf's own plans page and documentation on D
 ## What it does
 
 - **Reviewing.** Switch from Editing to Suggesting, and your edits wait for a co-author to accept or reject them. A reviewer can only suggest and comment, and the server checks that on every edit.
-- **Writing.** A CodeMirror 6 editor for the LaTeX source, and a visual editor for the same file that shows headings, equations and figures. There is a symbol palette, and you can find a paper by author or year inside `\cite{}`.
+- **Writing.** A CodeMirror 6 editor for the LaTeX source, and a visual editor for the same file that shows headings, equations and figures. Files open in tabs, one box finds files, headings and commands, and search and replace covers the whole project.
 - **References.** Add a paper from its DOI or arXiv number, or link a Zotero library or any address that serves a .bib file.
-- **Compiling.** latexmk runs BibTeX, Biber, indexes and glossaries. Errors come back with the file, the line and a plain hint. In a long thesis you can compile only the chapter you are in.
-- **Together.** Live co-editing with everyone's cursor, comments that stay attached to their text while it changes, and project chat.
-- **History.** Open-OverLeaf saves a version every few minutes while people edit. You can name a version, compare it with now, and restore one file or the whole project.
-- **Your own tools.** Sync with GitHub, `git clone` a project and push back to it, or keep it in step with a folder on the server.
+- **Compiling.** latexmk runs BibTeX, Biber, indexes and glossaries. Errors show on the line itself in plain words. In a long thesis you can compile only the chapter you are in.
+- **Before you submit.** It compiles the paper from scratch, names what arXiv is known to refuse and what a screen reader would miss, and packs the source without comments and unused files.
+- **Together.** Live co-editing with everyone's cursor, comments that stay attached to their text while it changes, project chat, and links that let someone edit without an account if the owner allows it.
+- **History.** A version is saved every few minutes while people edit. You can name one, compare it with now, and restore one file or the whole project.
+- **Your own tools.** Sync with GitHub, GitLab, Codeberg or your own git server, `git clone` a project and push back to it, keep it in step with a folder, or let an AI assistant that speaks MCP suggest edits.
 - **Optional AI help.** Point it at a model on your own machine or your own key. What it writes arrives as a suggestion, and it is off until you set it up.
 
+<figure className="my-8">
+<Picture
+  src="/images/projects/open-overleaf/review"
+  alt="Tracked changes in Open-OverLeaf: a reviewer's edits marked in the LaTeX source, a list with accept and reject buttons, and the compiled paper on the right"
+  width={1440}
+  height={860}
+  widths={[640, 960, 1440]}
+  sizes="(min-width: 1120px) 1072px, 100vw"
+  className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
+/>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">A reviewer's three suggestions waiting for the author.</figcaption>
+</figure>
 <figure className="my-8">
 <Picture
   src="/images/projects/open-overleaf/visual"
@@ -69,8 +107,14 @@ I read the limits and prices on Overleaf's own plans page and documentation on D
   sizes="(min-width: 1120px) 1072px, 100vw"
   className="h-auto w-full rounded-[var(--r-md)] border border-[var(--line)]"
 />
-<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The visual editor. The file underneath stays plain LaTeX, so a co-author can edit the source at the same time.</figcaption>
+<figcaption className="text-small mt-2 text-center text-[var(--ink-500)]">The visual editor. The file underneath stays plain LaTeX, so a co-author can edit the source at the same time. These two screenshots come from the repository's automated screenshot run in a real Chromium browser, with a made-up paper.</figcaption>
 </figure>
+
+## Three ways to run it
+
+- **In the browser.** A folder of plain files where LaTeX runs inside the page, through WebAssembly. Projects stay on your device, and after the first compile it works without a connection. Sharing a project live takes a relay that you bring. Chat, git sync, XeLaTeX, LuaLaTeX and Biber need a server.
+- **As a desktop app.** For macOS, Windows and Linux, for one person on one computer. It needs TeX installed to compile.
+- **On a server.** With Docker, or with Node.js and TeX, for a lab or a group that writes together.
 
 ## How the GitHub sync works
 
@@ -82,7 +126,7 @@ The automatic history snapshots live on their own git ref, so they never reach t
 
 ## How it's built
 
-The server is TypeScript on Node.js 22: Express for the API, `ws` for websockets, SQLite through Node's built-in `node:sqlite` for accounts and sharing, and the system `git` and `latexmk` for the real work. Each open text file is a Yjs document that the server keeps in step with the file on disk and with every connected browser, using the y-websocket protocol. The browser app is React with Vite, CodeMirror 6 through `y-codemirror.next`, and pdf.js.
+The server is TypeScript on Node.js 22: Express for the API, `ws` for websockets, SQLite through Node's built-in `node:sqlite` for accounts and sharing, and the system `git` and `latexmk` for the real work. Each open text file is a Yjs document that the server keeps in step with the file on disk and with every connected browser, using the y-websocket protocol. The browser app is React with Vite, CodeMirror 6 through `y-codemirror.next`, and pdf.js. The browser edition runs pdfTeX, BibTeX and makeindex compiled to WebAssembly, and the desktop apps are built with Electron.
 
 Tracked changes live inside the shared document as marks on the text, so they move with it while other people type. The server replays each reviewer's edit on a trial copy first and refuses it if anything but a suggestion changed.
 
@@ -90,7 +134,7 @@ On Linux, every compile runs in a Landlock sandbox: a document can read its own 
 
 ## Testing
 
-83 tests run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and try to break out of the compile sandbox. Random edits from several people check that tracked changes always settle to the same text for everyone. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled.
+1,322 tests passed on version 0.3.0, and they run on every push, on Node 22 and 24. They compile all the templates, check SyncTeX in both directions, read error lines and hints out of real TeX logs, and try to break out of the compile sandbox. Random edits from several people check that tracked changes always settle to the same text for everyone. One test restarts the server under an open editor and checks that nothing typed offline is lost or doubled.
 
 The sync tests start two separate Open-OverLeaf servers and pass a paper back and forth through one bare repository, with clean merges, a conflict fixed by hand, keep theirs and cancel. A second job drives real browsers: three people typing at once, a reviewer whose edit gets accepted, a server restart and a phone. CI also builds the Docker image and compiles every template inside it.
 
@@ -98,20 +142,22 @@ I also measured co-editing with the server and all the clients on one machine, s
 
 <h2 id="contributors" className="text-h2 mt-7 mb-2 scroll-mt-24 text-[var(--ink-900)]">Contributors</h2>
 
-I started Open-OverLeaf, and it now has code from someone else too. On December 29, 2026, I merged the first pull request from outside: <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/pull/11">ame-ml-ai's fix</a> for error messages that garbled accented and Greek letters. It comes with the first release after 0.2.1.
+I started Open-OverLeaf, and it now has code from someone else too. On December 29, 2026, I merged the first pull request from outside: <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/pull/11">ame-ml-ai's fix</a> for error messages that garbled accented and Greek letters. It shipped in version 0.3.0.
 
 If you'd like to add something, the <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/issues">open issues</a> are written as starting points, and the <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/blob/main/CONTRIBUTING.md">contributor guide</a> covers setup and tests.
 
 ## Limits
 
 - **Testing so far.** The tests use real browsers and real servers, but I haven't yet written a real paper in it with a co-author. DOI, arXiv and Zotero lookups were tested against stand-in servers.
-- **You host it.** There is no hosted version, and no single sign-on or audit log.
+- **Devices.** The browser edition was tested in Chromium, Firefox and WebKit on Linux, not yet on a real iPhone, iPad or Mac. The server was tested on Linux.
+- **Desktop apps.** They aren't signed, so your system warns you the first time. They were tested on GitHub's machines and not yet on a computer outside GitHub.
+- **The checkers.** The writing checker is for English and is sometimes wrong. The Claims check compares numbers and can miss a right number that is tied to the wrong thing.
+- **You host it.** There is no hosted server with accounts, and no single sign-on or audit log.
 - **One TeX for everyone.** All projects on a server share one TeX installation.
-- **Platforms.** It runs on Linux. macOS should work the same way, and Windows hasn't been tested. I tested the Unraid app's Docker settings, but not on an Unraid server.
 
 ## Try it
 
-With Docker, one command downloads and starts it. TeX Live is inside, so the image is about 3 GB.
+The quickest look is the <a className="text-[var(--brand-500)] underline" href="https://hariprashad-ravikumar.github.io/Open-OverLeaf/">browser edition</a>, and the desktop apps are on the <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/latest">release page</a>. For a server with Docker, one command downloads and starts it. TeX Live is inside, so the image is about 3 GB.
 
 ```bash
 docker run -d --name open-overleaf -p 127.0.0.1:3210:3210 -v ool-data:/data ghcr.io/hariprashad-ravikumar/open-overleaf
@@ -120,7 +166,7 @@ docker run -d --name open-overleaf -p 127.0.0.1:3210:3210 -v ool-data:/data ghcr
 Then open `localhost:3210` and create the first account. If you already have Node.js 22.13 or newer and TeX on your computer, you can skip Docker:
 
 ```bash
-npx --yes https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/download/v0.2.1/open-overleaf-0.2.1.tgz --single-user --open
+npx --yes https://github.com/Hariprashad-Ravikumar/Open-OverLeaf/releases/download/v0.3.0/open-overleaf-0.3.0.tgz --single-user --open
 ```
 
 On an Unraid server, install it from <a className="text-[var(--brand-500)] underline" href="https://ca.unraid.net/apps/open-overleaf-1gyq8fh0e3fnzd">Community Apps</a>. On Umbrel, add <a className="text-[var(--brand-500)] underline" href="https://github.com/Hariprashad-Ravikumar/open-overleaf-apps">my app store</a> under Community App Stores in the App Store menu.

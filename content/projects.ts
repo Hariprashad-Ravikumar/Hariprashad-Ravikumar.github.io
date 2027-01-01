@@ -24,6 +24,26 @@ export type Project = {
  */
 export const PROJECTS: Project[] = [
   {
+    slug: "open-overleaf",
+    title: "Open-OverLeaf",
+    oneLiner:
+      "Free, open-source alternative to Overleaf™ that combines my two earlier projects in one product: OpenGrammar's writing rules and AI Research Auditor's number checks. Live co-editing, tracked changes and git sync.",
+    tags: ["TypeScript", "Yjs", "CodeMirror", "WebAssembly", "TeX Live", "Docker"],
+    links: [
+      { label: "Case study", href: "/projects/open-overleaf/" },
+      { label: "Live demo", href: "https://hariprashad-ravikumar.github.io/Open-OverLeaf/" },
+      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf", icon: "github" },
+      { label: "Install on Unraid", href: "https://ca.unraid.net/apps/open-overleaf-1gyq8fh0e3fnzd" },
+    ],
+    cover: {
+      mode: "generated",
+      src: "/images/bundle/projects/open-overleaf-cover",
+      alt: "Open-OverLeaf screenshot: the writing checker beside the LaTeX source and PDF, with the Claims check laid over it showing two different values of g",
+    },
+    hasCaseStudy: true,
+    repoStats: "Open-OverLeaf",
+  },
+  {
     slug: "cost-aware-llm-router",
     title: "Cost-Aware Multi-Agent LLM Router",
     oneLiner:
@@ -150,25 +170,6 @@ export const PROJECTS: Project[] = [
       alt: "OpenGrammar screenshot: a text box with underlined mistakes next to the review panel listing a word repetition, a spelling mistake and a wordy phrase",
     },
     hasCaseStudy: true,
-  },
-  {
-    slug: "open-overleaf",
-    title: "Open-OverLeaf",
-    oneLiner:
-      "Free, open-source alternative to Overleaf™ that you host yourself: unlimited co-authors, tracked changes, a visual editor, full history, and git and GitHub sync.",
-    tags: ["TypeScript", "Yjs", "CodeMirror", "TeX Live", "Docker"],
-    links: [
-      { label: "Case study", href: "/projects/open-overleaf/" },
-      { label: "Code", href: "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf", icon: "github" },
-      { label: "Install on Unraid", href: "https://ca.unraid.net/apps/open-overleaf-1gyq8fh0e3fnzd" },
-    ],
-    cover: {
-      mode: "generated",
-      src: "/images/bundle/projects/open-overleaf-cover",
-      alt: "Open-OverLeaf screenshot: LaTeX source in the editor on the left and the compiled PDF on the right",
-    },
-    hasCaseStudy: true,
-    repoStats: "Open-OverLeaf",
   },
   {
     slug: "skyglass",
