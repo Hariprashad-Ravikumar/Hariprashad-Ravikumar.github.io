@@ -1,7 +1,7 @@
 {
  "login": "Hariprashad-Ravikumar",
  "profileUrl": "https://github.com/Hariprashad-Ravikumar",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "publicRepos": 40,
  "recent": [
   {
@@ -10,7 +10,7 @@
    "url": "https://github.com/Hariprashad-Ravikumar/Open-OverLeaf",
    "language": "TypeScript",
    "color": "#3178c6",
-   "pushed": "2026-12-31"
+   "pushed": "2027-01-01"
   },
   {
    "name": "open-overleaf-apps",
@@ -73,7 +73,7 @@
  ],
  "languageShare": {
   "method": "repo-weighted",
-  "totalBytes": 1181770133,
+  "totalBytes": 1186430133,
   "repos": 39,
   "languages": [
    {
@@ -114,14 +114,14 @@
    {
     "name": "TypeScript",
     "color": "#3178c6",
-    "bytes": 1566552,
+    "bytes": 5994675,
     "repos": 2,
-    "percent": 4.3
+    "percent": 4.4
    },
    {
     "name": "JavaScript",
     "color": "#f1e05a",
-    "bytes": 294535,
+    "bytes": 392502,
     "repos": 5,
     "percent": 3.0
    },
@@ -156,7 +156,7 @@
    {
     "name": "CSS",
     "color": "#663399",
-    "bytes": 105020,
+    "bytes": 234107,
     "repos": 4,
     "percent": 0.7
    },
@@ -177,7 +177,7 @@
    {
     "name": "MDX",
     "color": "#fcb32c",
-    "bytes": 88098,
+    "bytes": 92921,
     "repos": 1,
     "percent": 0.2
    },
@@ -192,9 +192,9 @@
  },
  "activity": {
   "from": "2025-12-28",
-  "to": "2026-12-31",
-  "commits": 456,
-  "pullRequests": 14,
+  "to": "2027-01-01",
+  "commits": 800,
+  "pullRequests": 15,
   "issues": 10,
   "reviews": 0
  },
