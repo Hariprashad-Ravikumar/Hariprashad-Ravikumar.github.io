@@ -59,6 +59,17 @@ const H1_OVERRIDES: Partial<Record<CaseStudySlug, { line1: string; line2: string
 // project's cover and its demo/code links under the title.
 const LEAD_SLUGS = new Set<string>(["tmd-pipeline", "ai-research-auditor", "ai-datascience-lab", "llm-distill-cpu", "drive-failure-ranking", "opengrammar", "skyglass", "open-overleaf"]);
 
+// A launch video that opens a case study, in place of its cover.
+const LEAD_VIDEOS: Record<string, { mp4: string; poster: string; label: string; width: number; height: number }> = {
+  "open-overleaf": {
+    mp4: "/video/open-overleaf-0.3.0.mp4",
+    poster: "/video/open-overleaf-0.3.0-poster.jpg",
+    label: "Launch video for Open-OverLeaf 0.3.0",
+    width: 1080,
+    height: 1350,
+  },
+};
+
 // Talk slides that go with a case study.
 const EXTRA_LINKS: Record<string, { label: string; href: string }[]> = {
   "tmd-pipeline": [
@@ -94,11 +105,29 @@ const LINK_ICONS = { github: GitHubIcon, googlecloud: GoogleCloudIcon, linkedin:
 
 function CaseStudyLead({ project }: { project: Project }) {
   const cover = project.cover;
+  const launch = LEAD_VIDEOS[project.slug];
   const links = [...project.links.filter((l) => !l.href.startsWith("/")), ...(EXTRA_LINKS[project.slug] ?? [])];
   return (
     <div className="mt-8">
-      <div className="overflow-hidden rounded-[var(--r-md)] border border-[var(--line)] shadow-sm">
-        {cover.mode === "video" ? (
+      <div className={`overflow-hidden rounded-[var(--r-md)] border border-[var(--line)] shadow-sm ${launch ? "mx-auto w-fit max-w-full" : ""}`}>
+        {launch ? (
+          // Portrait, so its height is held to the screen to keep all of it in view.
+          <video
+            className="block h-auto max-h-[80svh] w-auto max-w-full"
+            width={launch.width}
+            height={launch.height}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            poster={launch.poster}
+            aria-label={launch.label}
+          >
+            <source src={launch.mp4} type="video/mp4" />
+          </video>
+        ) : cover.mode === "video" ? (
           <video
             className="aspect-video h-auto w-full bg-[var(--terminal-bg)] object-cover"
             autoPlay
